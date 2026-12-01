@@ -42,10 +42,22 @@
     height: 100%;
     object-fit: cover;
   }
+  /* Captions are light text on the photo, so the frame is always ink
+     underneath. Without a photo the placeholder would otherwise take the
+     section ground (dawn) and the captions would disappear. */
+  .ssland-ritual-hero,
+  .ssland-ritual-tile {
+    background: #221f29;
+  }
+  #ssland-page .ssland-ritual-hero .placeholder-svg,
+  #ssland-page .ssland-ritual-tile .placeholder-svg {
+    background: #221f29;
+    fill: rgba(239, 233, 223, 0.18);
+  }
   .ssland-ritual-hero-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(21, 19, 26, 0.5), transparent);
+    background: linear-gradient(90deg, rgba(21, 19, 26, 0.65), transparent 75%);
   }
   /* Captions sit on photography, so they always use the ink-ground text
      colors, whatever the section ground is. */

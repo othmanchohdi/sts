@@ -146,6 +146,16 @@
   box-sizing: border-box;
 }
 
+/* The theme's base.css colors every h1–h6 with the global heading setting
+   (white on this store), which vanishes on paper, aluminum and dawn.
+   Headings here take their ground's text color instead. :where() keeps this
+   at element specificity, so the per-section heading color override and
+   each section's own heading classes still win. */
+:where(#ssland-page) :is(h1, h2, h3, h4, h5, h6) {
+  color: inherit;
+  letter-spacing: normal;
+}
+
 #ssland-page a {
   color: var(--ssl-accent);
   text-decoration: underline;
