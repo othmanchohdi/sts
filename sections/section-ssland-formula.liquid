@@ -1,7 +1,6 @@
 {% stylesheet %}
   .ssland-formula {
     position: relative;
-    border-top: 1px solid var(--ssl-hairline);
   }
   .ssland-formula-inner {
     position: relative;
@@ -11,21 +10,22 @@
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 24px;
     align-items: end;
-    margin-bottom: 40px;
+    margin-bottom: 48px;
   }
   .ssland-formula-heading {
     font-family: var(--ssl-font-display);
-    font-size: clamp(30px, 4vw, 48px);
-    line-height: 1.05;
-    font-weight: 300;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1;
+    font-weight: 400;
     letter-spacing: normal;
     margin: 0;
     text-wrap: balance;
   }
   .ssland-formula-subcopy {
     margin: 0;
-    font-size: 16px;
-    line-height: 1.6;
+    font-family: var(--ssl-font-serif);
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.3;
     font-weight: 400;
     color: var(--ssl-ink-muted);
   }
@@ -37,44 +37,36 @@
   .ssland-formula-card {
     min-width: 0;
     border-radius: var(--ssl-radius-card);
-    padding: 26px 22px;
+    padding: 32px 24px;
     background: var(--ssl-surface);
     border: 1px solid var(--ssl-hairline);
   }
   .ssland-formula-card--highlight {
     background: var(--ssl-surface);
-    border: 1px solid var(--ssl-signal);
-  }
-  .ssland-formula-num {
-    font-family: var(--ssl-font-mono);
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 0.04em;
-    color: var(--ssl-violet);
-    margin-bottom: 46px;
+    border: 1px solid var(--ssl-accent);
   }
   .ssland-formula-symbol {
-    font-family: var(--ssl-font-mono);
+    font-family: var(--ssl-font-body);
     font-size: 32px;
-    font-weight: 500;
-    letter-spacing: normal;
-    margin-bottom: 10px;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 48px;
     color: var(--ssl-ink-muted);
   }
   .ssland-formula-card--highlight .ssland-formula-symbol {
-    color: var(--ssl-signal);
+    color: var(--ssl-accent);
   }
   .ssland-formula-name {
-    font-family: var(--ssl-font-display);
-    font-size: 19px;
-    font-weight: 400;
-    letter-spacing: normal;
+    font-family: var(--ssl-font-body);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
     margin: 0 0 8px;
   }
   .ssland-formula-body {
-    margin: 0 0 10px;
-    font-size: 14px;
-    line-height: 1.55;
+    margin: 0 0 16px;
+    font-size: 16px;
+    line-height: 1.5;
     font-weight: 400;
     color: var(--ssl-ink-muted);
   }
@@ -82,15 +74,14 @@
     margin: 0;
   }
   .ssland-formula-tag {
-    font-family: var(--ssl-font-mono);
+    font-family: var(--ssl-font-body);
     font-size: 13px;
-    letter-spacing: 0.04em;
     text-transform: none;
-    font-weight: 400;
+    font-weight: 600;
     color: var(--ssl-ink-muted);
   }
   .ssland-formula-card--highlight .ssland-formula-tag {
-    color: var(--ssl-signal);
+    color: var(--ssl-accent);
   }
 {% endstylesheet %}
 
@@ -128,7 +119,7 @@
     {%- endif %}
   </style>
 {%- endif -%}
-<section class="ssland-formula section-{{ section.id }}">
+<section class="ssland-formula ssland-ground--{{ section.settings.ground | default: 'ink' }} section-{{ section.id }}">
   <div class="ssland-section-inner ssland-formula-inner">
 
     <div class="ssland-formula-head">
@@ -146,7 +137,6 @@
     <div class="ssland-formula-grid">
       {%- for block in section.blocks -%}
         <div class="ssland-formula-card {% if block.settings.highlight %}ssland-formula-card--highlight{% endif %}" {{ block.shopify_attributes }}>
-          <div class="ssland-formula-num">{{ block.settings.number }}</div>
           <div class="ssland-formula-symbol">{{ block.settings.symbol }}</div>
           <h3 class="ssland-formula-name">{{ block.settings.name }}</h3>
           <div class="ssland-formula-body">{{ block.settings.body }}</div>
@@ -175,13 +165,26 @@
         "type": "text",
         "id": "heading",
         "label": "Heading",
-        "default": "Five elements. Nothing else."
+        "default": "What is in the can."
       },
       {
         "type": "text",
         "id": "subcopy",
         "label": "Subcopy",
         "default": "Read the whole label in ten seconds. That's the point."
+      },
+      {
+        "type": "select",
+        "id": "ground",
+        "label": "Ground",
+        "info": "Alternate grounds down the page. Never more than two dark bands in a row. Dawn is for people and ritual only, never science or claims.",
+        "options": [
+          { "value": "ink", "label": "Ink (dark)" },
+          { "value": "paper", "label": "Paper" },
+          { "value": "aluminum", "label": "Aluminum" },
+          { "value": "dawn", "label": "Dawn (people and ritual)" }
+        ],
+        "default": "ink"
       },
       { "type": "header", "content": "Colors" },
       { "type": "paragraph", "content": "Leave blank to use the theme's default Star Sweat colors." },
@@ -196,12 +199,6 @@
         "type": "element",
         "name": "Element card",
         "settings": [
-          {
-            "type": "text",
-            "id": "number",
-            "label": "Number",
-            "default": "01"
-          },
           {
             "type": "text",
             "id": "symbol",
@@ -239,11 +236,11 @@
       {
         "name": "SS Landing: Formula",
         "blocks": [
-          { "type": "element", "settings": { "number": "01", "symbol": "H₂O", "name": "Purified Water", "body": "<p>The base, stripped clean so nothing competes with what we add back.</p>", "tag": "Clean slate", "highlight": false } },
-          { "type": "element", "settings": { "number": "02", "symbol": "H₂", "name": "Molecular Hydrogen", "body": "<p>Dissolved under pressure. The smallest molecule in existence. 2.2 ppm, independently tested.</p>", "tag": "2.2 ppm verified", "highlight": true } },
-          { "type": "element", "settings": { "number": "03", "symbol": "Mg", "name": "Magnesium", "body": "<p>The mineral most people are short on, in the thing they drink daily.</p>", "tag": "Electrolyte", "highlight": false } },
-          { "type": "element", "settings": { "number": "04", "symbol": "Au", "name": "Colloidal Gold", "body": "<p>A trace precious element, suspended. Part of what makes this elemental.</p>", "tag": "Au, trace", "highlight": false } },
-          { "type": "element", "settings": { "number": "05", "symbol": "Pt", "name": "Colloidal Platinum", "body": "<p>Rarer than gold — the reason for the name Star Sweat.</p>", "tag": "Pt, trace", "highlight": false } }
+          { "type": "element", "settings": { "symbol": "H₂O", "name": "Purified Water", "body": "<p>The base, stripped clean so nothing competes with what we add back.</p>", "tag": "Clean slate", "highlight": false } },
+          { "type": "element", "settings": { "symbol": "H₂", "name": "Molecular Hydrogen", "body": "<p>Dissolved under pressure and sealed in the can. The smallest molecule there is.</p>", "tag": "Sealed in", "highlight": true } },
+          { "type": "element", "settings": { "symbol": "Mg", "name": "Magnesium", "body": "<p>An essential mineral, in the thing you already drink every day.</p>", "tag": "Electrolyte", "highlight": false } },
+          { "type": "element", "settings": { "symbol": "Au", "name": "Colloidal Gold", "body": "<p>A trace precious element, suspended. Part of what makes this elemental.</p>", "tag": "Au, trace", "highlight": false } },
+          { "type": "element", "settings": { "symbol": "Pt", "name": "Colloidal Platinum", "body": "<p>Rarer than gold. Like gold, it was forged in stars.</p>", "tag": "Pt, trace", "highlight": false } }
         ]
       }
     ],

@@ -3,42 +3,139 @@
    Loaded only by layout/landing.liquid. Scoped to pages using that layout;
    does not affect the rest of the theme.
 
-   Brand: Star Sweat Brand Guidelines v1.0 (Nov 2026). Dark is the default
-   theme; .ssland-light-section is the "Aluminum" theme. Restraint first —
-   no shadows, glows or blurs anywhere; depth comes only from the base →
-   surface step.
+   Brand: Star Sweat Brand Guide (Nov 2026).
+   - Core palette from the can: Paper, Ink, Aluminum, Violet, Lavender.
+   - Accents with a reason: Gold (proof, craft), Dawn (people, ritual),
+     Hydrogen pink (one lit word on a dark ground).
+   - Type: Raitor (wordmark, big headlines, uppercase), Newsreader (the
+     human voice: story lines, quotes), Syne (body, labels, buttons).
+     No mono font, no numbered section labels.
+   - Long pages change the light: each section picks a ground (ink, paper,
+     aluminum, dawn) via .ssland-ground--*. Never more than two dark bands
+     in a row. Every text pair passes WCAG AA.
+   - One primary button per view. 6px corners. No shadows, no fake glow.
    ========================================================================== */
 
 :root {
-  /* Brand accents */
-  --ssl-solar: #f0a04b;
-  --ssl-solar-text: #f0a04b;
-  --ssl-signal: #4a98ff;
-  --ssl-violet: #b866da;
+  /* Core palette */
+  --ssl-paper: #f1ece3;
+  --ssl-ink-color: #15131a;
+  --ssl-aluminum: #d9dadc;
+  --ssl-violet: #5a2fa8;
+  --ssl-lavender: #b7a9e8;
 
-  /* Dark (default) theme tokens */
-  --ssl-base: #0c0d10;
-  --ssl-surface: #34363d;
-  --ssl-symbol-tonal: #16171b;
-  --ssl-ink: #e7e1d7;
-  --ssl-ink-muted: #b8b4ae;
-  --ssl-hairline: #2a2a2e;
-  --ssl-control-border: #858790;
+  /* Accents */
+  --ssl-gold: #c9a45c;
+  --ssl-dawn: #f0cdae;
+  --ssl-hydrogen: #ff4f9e;
 
-  /* Radius: 2px buttons/inputs, 4px cards, 0 images */
-  --ssl-radius-control: 2px;
+  /* Radius: 6px buttons/fields, 4px cards, 0 images */
+  --ssl-radius-control: 6px;
   --ssl-radius-card: 4px;
 
+  /* Spacing scale: 4, 8, 16, 24, 32, 48, 64, 96, 128 */
+  --ssl-gutter: 16px;
+
   /* Type */
-  --ssl-font-display: 'Jost', 'Helvetica Neue', Arial, sans-serif;
-  --ssl-font-body: 'Jost', 'Helvetica Neue', Arial, sans-serif;
-  --ssl-font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --ssl-font-display: 'Raitor', 'Syne', 'Helvetica Neue', Arial, sans-serif;
+  --ssl-font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --ssl-font-body: 'Syne', 'Helvetica Neue', Arial, sans-serif;
+}
+
+@media (min-width: 750px) {
+  :root {
+    --ssl-gutter: 32px;
+  }
+}
+
+/* ── Grounds ──
+   Each ground sets the role tokens from the guide's "Which color goes
+   where" table. Grounds nest: an ink card inside a paper section just adds
+   .ssland-ground--ink to the card. */
+#ssland-page,
+.ssland-ground--ink {
+  --ssl-base: #15131a;
+  --ssl-surface: #221f29;
+  --ssl-ink: #efe9df;
+  --ssl-ink-muted: #beb7c9;
+  --ssl-accent: var(--ssl-lavender);
+  --ssl-accent-tint: rgba(183, 169, 232, 0.08);
+  --ssl-gold-text: var(--ssl-gold);
+  --ssl-gold-line: var(--ssl-gold);
+  --ssl-hairline: rgba(239, 233, 223, 0.14);
+  --ssl-control-border: #7d768a;
+  --ssl-btn-bg: var(--ssl-paper);
+  --ssl-btn-text: #15131a;
+  --ssl-btn-hover: #ffffff;
+}
+
+.ssland-ground--paper {
+  --ssl-base: #f1ece3;
+  --ssl-surface: #e6dfd3;
+  --ssl-ink: #15131a;
+  --ssl-ink-muted: #4a4552;
+  --ssl-accent: var(--ssl-violet);
+  --ssl-accent-tint: rgba(90, 47, 168, 0.06);
+  --ssl-gold-text: #7a5f25;
+  --ssl-gold-line: var(--ssl-gold);
+  --ssl-hairline: rgba(21, 19, 26, 0.14);
+  --ssl-control-border: #6e6878;
+  --ssl-btn-bg: #15131a;
+  --ssl-btn-text: var(--ssl-paper);
+  --ssl-btn-hover: #000000;
+}
+
+/* Aluminum: gold is lines only, so gold-text falls back to quiet text. */
+.ssland-ground--aluminum,
+.ssland-light-section {
+  --ssl-base: #d9dadc;
+  --ssl-surface: #e8e8e9;
+  --ssl-ink: #15131a;
+  --ssl-ink-muted: #4a4552;
+  --ssl-accent: var(--ssl-violet);
+  --ssl-accent-tint: rgba(90, 47, 168, 0.06);
+  --ssl-gold-text: #4a4552;
+  --ssl-gold-line: var(--ssl-gold);
+  --ssl-hairline: rgba(21, 19, 26, 0.14);
+  --ssl-control-border: #6e6878;
+  --ssl-btn-bg: #15131a;
+  --ssl-btn-text: var(--ssl-paper);
+  --ssl-btn-hover: #000000;
+}
+
+/* Dawn: a ground for people and ritual, always with ink type. Never for
+   science or claims. Gold is not used on dawn. */
+.ssland-ground--dawn {
+  --ssl-base: #f0cdae;
+  --ssl-surface: #f5dcc4;
+  --ssl-ink: #15131a;
+  --ssl-ink-muted: #4a4552;
+  --ssl-accent: var(--ssl-violet);
+  --ssl-accent-tint: rgba(90, 47, 168, 0.06);
+  --ssl-gold-text: #4a4552;
+  --ssl-gold-line: rgba(21, 19, 26, 0.2);
+  --ssl-hairline: rgba(21, 19, 26, 0.16);
+  --ssl-control-border: #6e6878;
+  --ssl-btn-bg: #15131a;
+  --ssl-btn-text: var(--ssl-paper);
+  --ssl-btn-hover: #000000;
+}
+
+.ssland-ground--ink,
+.ssland-ground--paper,
+.ssland-ground--aluminum,
+.ssland-ground--dawn,
+.ssland-light-section {
+  background-color: var(--ssl-base);
+  color: var(--ssl-ink);
 }
 
 #ssland-page {
   background: var(--ssl-base);
   color: var(--ssl-ink);
   font-family: var(--ssl-font-body);
+  font-size: 16px;
+  line-height: 1.5;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -50,7 +147,7 @@
 }
 
 #ssland-page a {
-  color: var(--ssl-signal);
+  color: var(--ssl-accent);
   text-decoration: underline;
 }
 #ssland-page a:hover {
@@ -58,10 +155,10 @@
 }
 
 /* Safety net: any current or future button-style link (class containing
-   "-cta" or "btn-gold"/"btn-outline"/"btn-inverse") must never fall back
-   to the default underlined link look above, regardless of source order. */
-#ssland-page a[class*="-cta"],
-#ssland-page a[class*="ssland-btn"] {
+   "-cta" or "ssland-btn") must never fall back to the default underlined
+   link look above, regardless of source order. */
+#ssland-page a[class*='-cta'],
+#ssland-page a[class*='ssland-btn'] {
   text-decoration: none;
 }
 
@@ -71,39 +168,55 @@
   border-radius: 0;
 }
 
+/* Raitor: the wordmark and big headlines. Uppercase, short lines. */
 .ssland-font-display {
   font-family: var(--ssl-font-display);
-  font-weight: 300;
-}
-
-/* ── Layout ── */
-.ssland-section-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: clamp(52px, 7.5vw, 100px) 22px;
-}
-
-.ssland-eyebrow {
-  font-family: var(--ssl-font-mono);
-  font-size: 11px;
   font-weight: 400;
-  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ssl-ink-muted);
-  margin-bottom: 14px;
 }
 
-.ssland-light-section {
-  background: #d2d3d5;
-  color: #111214;
+/* Newsreader italic: the story line ("You were a star first."). */
+.ssland-story {
+  font-family: var(--ssl-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.15;
+  color: var(--ssl-accent);
+  margin: 0;
+  text-wrap: balance;
 }
-.ssland-light-section .ssland-eyebrow {
-  color: #50504c;
+
+/* Hydrogen pink: light, not paint. One word or one line, dark grounds
+   only. On light grounds it falls back to the accent. */
+.ssland-lit {
+  color: var(--ssl-accent);
+}
+#ssland-page .ssland-ground--ink .ssland-lit {
+  color: var(--ssl-hydrogen);
+}
+
+/* ── Layout ──
+   1280px max, 16px gutters on mobile, 32px on desktop. */
+.ssland-section-inner {
+  max-width: calc(1280px + 2 * var(--ssl-gutter));
+  margin: 0 auto;
+  padding: clamp(64px, 9vw, 128px) var(--ssl-gutter);
+}
+
+/* Labels use Syne semibold in sentence case, in the accent color. */
+.ssland-eyebrow {
+  font-family: var(--ssl-font-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ssl-accent);
+  margin-bottom: 16px;
 }
 
 /* ── Motion ──
-   Brand calls for restraint: no glow pulses, no decorative drifting orbs.
-   Only a plain fade/rise-in on content is kept. */
+   Restraint: no glow pulses, no drifting orbs. Only a plain rise-in. */
 @keyframes ssland-marquee {
   from {
     transform: translateX(0);
@@ -115,7 +228,7 @@
 @keyframes ssland-rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -138,19 +251,22 @@
 }
 
 /* ── Buttons ──
-   One solar button per view. Everything else is secondary, inverse or a
-   text link. 2px corners. No shadows, glows or blurs. */
+   Paper on ink, or ink on paper. One primary per view; everything else is
+   the outline button or a text link. 6px corners, no shadows.
+   Class names kept from v1 (.ssland-btn-gold = primary) so existing
+   sections and the per-section color overrides keep working. */
 #ssland-page .ssland-btn-gold,
 #ssland-page .ssland-btn-outline,
 #ssland-page .ssland-btn-inverse {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 15px 26px;
+  padding: 16px 24px;
   border-radius: var(--ssl-radius-control);
-  font-family: var(--ssl-font-display);
+  font-family: var(--ssl-font-body);
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
+  line-height: 1.2;
   letter-spacing: normal;
   text-transform: none;
   text-decoration: none;
@@ -159,14 +275,17 @@
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-#ssland-page .ssland-btn-gold {
-  background: var(--ssl-solar);
-  color: #0c0d10;
-  border: none;
+#ssland-page .ssland-btn-gold,
+#ssland-page .ssland-btn-inverse {
+  background: var(--ssl-btn-bg);
+  color: var(--ssl-btn-text);
+  border: 1px solid var(--ssl-btn-bg);
 }
-#ssland-page .ssland-btn-gold:hover {
-  background: #e79433;
-  color: #0c0d10;
+#ssland-page .ssland-btn-gold:hover,
+#ssland-page .ssland-btn-inverse:hover {
+  background: var(--ssl-btn-hover);
+  border-color: var(--ssl-btn-hover);
+  color: var(--ssl-btn-text);
 }
 
 #ssland-page .ssland-btn-outline {
@@ -176,68 +295,47 @@
 }
 #ssland-page .ssland-btn-outline:hover {
   border-color: var(--ssl-ink);
-}
-#ssland-page .ssland-light-section .ssland-btn-outline {
-  color: #111214;
-  border-color: #73736f;
-}
-#ssland-page .ssland-light-section .ssland-btn-outline:hover {
-  border-color: #111214;
+  color: var(--ssl-ink);
 }
 
-/* Inverse: ink fill, used on Aluminum sections when solar is already
-   spent elsewhere on the same screen. */
-#ssland-page .ssland-btn-inverse {
-  background: #111214;
-  color: #e7e1d7;
-  border: none;
-}
-#ssland-page .ssland-btn-inverse:hover {
-  background: #000000;
-}
-#ssland-page .ssland-light-section .ssland-btn-inverse {
-  background: #111214;
-  color: #d2d3d5;
+#ssland-page .ssland-btn-gold:focus-visible,
+#ssland-page .ssland-btn-outline:focus-visible,
+#ssland-page .ssland-btn-inverse:focus-visible {
+  outline: 2px solid var(--ssl-accent);
+  outline-offset: 2px;
 }
 
 /* ── Badges / data tags ──
-   Quiet bordered tags, DM Mono "data" style. Not uppercase, not bold. */
+   Syne semibold, sentence case. Numbers always carry their unit. */
 .ssland-badge {
   display: inline-flex;
   align-items: center;
-  padding: 6px 10px;
+  padding: 8px 12px;
   border-radius: var(--ssl-radius-card);
-  font-family: var(--ssl-font-mono);
+  font-family: var(--ssl-font-body);
   font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: normal;
   text-transform: none;
   border: 1px solid var(--ssl-hairline);
   color: var(--ssl-ink-muted);
 }
 .ssland-badge--accent {
-  border-color: rgba(184, 102, 218, 0.5);
-  color: var(--ssl-violet);
+  border-color: var(--ssl-accent);
+  color: var(--ssl-accent);
 }
 .ssland-badge--secondary {
   border-color: var(--ssl-control-border);
-  color: var(--ssl-ink-muted);
+  color: var(--ssl-ink);
 }
 .ssland-badge--default {
   border-color: var(--ssl-hairline);
   color: var(--ssl-ink-muted);
 }
-.ssland-light-section .ssland-badge {
-  border-color: #d9d9d5;
-  color: #50504c;
-}
-.ssland-light-section .ssland-badge--accent {
-  border-color: rgba(138, 43, 176, 0.45);
-  color: #8a2bb0;
-}
-.ssland-light-section .ssland-badge--secondary {
-  border-color: #73736f;
-  color: #50504c;
+/* Gold marks proof: a label, a rule, a seal. */
+.ssland-badge--gold {
+  border-color: var(--ssl-gold-line);
+  color: var(--ssl-gold-text);
 }
 
 /* ── Plan toggle (Subscribe vs Buy once) ──
@@ -250,32 +348,33 @@ html[data-ssland-plan='once'] [data-ssland-show='sub'] {
   display: none !important;
 }
 
-.ssland-plan-card {
+.ssland-plan-card,
+.ssland-mini-plan-card {
   border-radius: var(--ssl-radius-card);
-  padding: 28px;
   cursor: pointer;
   min-width: 0;
-  transition: border-color 0.18s ease, background-color 0.18s ease;
   outline: none;
   border: 1.5px solid var(--ssl-hairline);
   background: var(--ssl-surface);
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
-.ssland-plan-card:focus-visible {
-  border-color: var(--ssl-violet);
+.ssland-plan-card {
+  padding: 32px;
+}
+.ssland-mini-plan-card {
+  padding: 24px;
+  text-align: left;
+}
+.ssland-plan-card:focus-visible,
+.ssland-mini-plan-card:focus-visible {
+  border-color: var(--ssl-accent);
 }
 html[data-ssland-plan='sub'] .ssland-plan-card[data-ssland-plan-option='sub'],
-html[data-ssland-plan='once'] .ssland-plan-card[data-ssland-plan-option='once'] {
-  border-color: var(--ssl-violet);
-  background: rgba(184, 102, 218, 0.07);
-}
-.ssland-light-section .ssland-plan-card {
-  border-color: #d9d9d5;
-  background: #ffffff;
-}
-.ssland-light-section html[data-ssland-plan='sub'] .ssland-plan-card[data-ssland-plan-option='sub'],
-.ssland-light-section html[data-ssland-plan='once'] .ssland-plan-card[data-ssland-plan-option='once'] {
-  border-color: #8a2bb0;
-  background: rgba(138, 43, 176, 0.06);
+html[data-ssland-plan='once'] .ssland-plan-card[data-ssland-plan-option='once'],
+html[data-ssland-plan='sub'] .ssland-mini-plan-card[data-ssland-plan-option='sub'],
+html[data-ssland-plan='once'] .ssland-mini-plan-card[data-ssland-plan-option='once'] {
+  border-color: var(--ssl-accent);
+  background: linear-gradient(var(--ssl-accent-tint), var(--ssl-accent-tint)), var(--ssl-surface);
 }
 
 .ssland-plan-dot {
@@ -289,50 +388,36 @@ html[data-ssland-plan='once'] .ssland-plan-card[data-ssland-plan-option='once'] 
 }
 html[data-ssland-plan='sub'] [data-ssland-plan-option='sub'] .ssland-plan-dot,
 html[data-ssland-plan='once'] [data-ssland-plan-option='once'] .ssland-plan-dot {
-  border: 6px solid var(--ssl-violet);
+  border: 6px solid var(--ssl-accent);
 }
 
-.ssland-mini-plan-card {
-  border-radius: var(--ssl-radius-card);
-  padding: 20px;
-  cursor: pointer;
-  min-width: 0;
-  text-align: left;
-  border: 1.5px solid var(--ssl-hairline);
-  background: var(--ssl-surface);
-  transition: border-color 0.18s ease, background-color 0.18s ease;
-  outline: none;
-}
-html[data-ssland-plan='sub'] .ssland-mini-plan-card[data-ssland-plan-option='sub'],
-html[data-ssland-plan='once'] .ssland-mini-plan-card[data-ssland-plan-option='once'] {
-  border-color: var(--ssl-violet);
-  background: rgba(184, 102, 218, 0.08);
-}
-.ssland-light-section .ssland-mini-plan-card {
-  border-color: #d9d9d5;
-  background: #ffffff;
-}
-
+/* Founding member: a mark of craft, so it gets the gold rule. */
 .ssland-founding-badge {
-  padding: 18px;
-  border-radius: var(--ssl-radius-card);
-  border: 1px solid rgba(184, 102, 218, 0.35);
-  background: rgba(184, 102, 218, 0.06);
+  padding: 16px 0 0;
+  border-top: 1px solid var(--ssl-gold-line);
 }
-.ssland-light-section .ssland-founding-badge {
-  border-color: rgba(138, 43, 176, 0.3);
-  background: rgba(138, 43, 176, 0.05);
+.ssland-founding-badge-label {
+  font-family: var(--ssl-font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ssl-gold-text);
+  margin-bottom: 8px;
+}
+.ssland-founding-badge-items {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ssl-ink-muted);
 }
 
-/* ── FAQ / accordion (native <details>) ── */
+/* ── FAQ / accordion (native <details>) ──
+   Thin rules separate the items. */
 .ssland-faq-item {
   border-top: 1px solid var(--ssl-hairline);
 }
 .ssland-faq-item:last-child {
   border-bottom: 1px solid var(--ssl-hairline);
-}
-.ssland-light-section .ssland-faq-item {
-  border-color: #d9d9d5;
 }
 
 .ssland-faq-summary {
@@ -340,11 +425,13 @@ html[data-ssland-plan='once'] .ssland-mini-plan-card[data-ssland-plan-option='on
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 20px 0;
+  padding: 24px 0;
   cursor: pointer;
-  font-family: var(--ssl-font-display);
-  font-size: clamp(16px, 1.1vw, 18px);
-  font-weight: 500;
+  font-family: var(--ssl-font-body);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: none;
   color: inherit;
   list-style: none;
   user-select: none;
@@ -356,30 +443,26 @@ html[data-ssland-plan='once'] .ssland-mini-plan-card[data-ssland-plan-option='on
 .ssland-faq-icon {
   flex-shrink: 0;
   color: var(--ssl-ink-muted);
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1;
   font-weight: 400;
   transition: transform 0.2s ease;
-}
-.ssland-light-section .ssland-faq-icon {
-  color: #73736f;
 }
 .ssland-faq-item[open] .ssland-faq-icon {
   transform: rotate(45deg);
 }
 
 .ssland-faq-body {
-  padding-bottom: 22px;
   font-family: var(--ssl-font-body);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.5;
   font-weight: 400;
   color: var(--ssl-ink-muted);
-  max-width: 72ch;
-  margin: 0 0 22px;
+  max-width: 68ch;
+  margin: 0 0 24px;
 }
-.ssland-light-section .ssland-faq-body {
-  color: #50504c;
+.ssland-faq-body p {
+  margin: 0;
 }
 
 /* ── Sticky purchase bar ──
@@ -390,7 +473,7 @@ html[data-ssland-plan='once'] .ssland-mini-plan-card[data-ssland-plan-option='on
   right: 0;
   bottom: 0;
   z-index: 50;
-  padding: 12px 18px;
+  padding: 12px var(--ssl-gutter);
   background: var(--ssl-surface);
   border-top: 1px solid var(--ssl-hairline);
   display: none;
@@ -401,15 +484,15 @@ html[data-ssland-plan='once'] .ssland-mini-plan-card[data-ssland-plan-option='on
   }
 }
 
-/* ── Decorative: subtle star graphics only ──
-   symbol-tonal is for subtle star graphics; kept minimal, static, and
-   never a blur/glow bloom. No starfields, no orbital rings. */
-.ssland-grid-overlay {
-  display: none;
-}
-
-.ssland-orbital {
-  display: none;
+/* ── Wordmark ──
+   Use the supplied file. Black wordmark on light, white on dark; the
+   section picks which file. Minimum 72px wide on screen. The text
+   fallback is Raitor, never another font. */
+#ssland-page .ssland-wordmark {
+  display: block;
+  min-width: 72px;
+  max-width: 100%;
+  height: auto;
 }
 
 /* ── Placeholder image fallback ── */
@@ -417,7 +500,4 @@ html[data-ssland-plan='once'] .ssland-mini-plan-card[data-ssland-plan-option='on
   width: 100%;
   height: 100%;
   background: var(--ssl-surface);
-}
-#ssland-page .placeholder-svg--light {
-  background: #c3c4c6;
 }

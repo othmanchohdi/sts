@@ -5,54 +5,36 @@
   }
   .ssland-hero-inner {
     position: relative;
-    padding-top: clamp(14px, 3vw, 34px);
-    padding-bottom: clamp(48px, 7vw, 86px);
+    padding-top: clamp(16px, 3vw, 32px);
+    padding-bottom: clamp(64px, 8vw, 96px);
   }
   .ssland-hero-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: clamp(30px, 4.5vw, 64px);
+    gap: clamp(32px, 4.5vw, 64px);
     align-items: center;
   }
   .ssland-hero-copy {
     min-width: 0;
   }
-  .ssland-hero-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 0;
-    margin-bottom: 22px;
-  }
-  .ssland-hero-pill-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--ssl-violet);
-    flex-shrink: 0;
-  }
-  .ssland-hero-pill-text {
-    font-family: var(--ssl-font-mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ssl-ink-muted);
-  }
   .ssland-hero-headline {
     font-family: var(--ssl-font-display);
-    font-size: clamp(42px, 5.4vw, 72px);
-    line-height: 1.0;
-    font-weight: 300;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1;
+    font-weight: 400;
     letter-spacing: normal;
-    margin: 0 0 20px;
+    margin: 0 0 16px;
     text-wrap: balance;
   }
+  .ssland-hero-story {
+    margin-bottom: 24px;
+  }
   .ssland-hero-subcopy {
-    font-size: clamp(16px, 1.35vw, 18px);
-    line-height: 1.6;
+    font-size: 18px;
+    line-height: 1.5;
     font-weight: 400;
     color: var(--ssl-ink-muted);
-    margin: 0 0 28px;
+    margin: 0 0 32px;
     max-width: 44ch;
     text-wrap: pretty;
   }
@@ -76,12 +58,12 @@
     margin-bottom: 22px;
   }
   .ssland-hero-price-label {
-    font-family: var(--ssl-font-mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-family: var(--ssl-font-body);
+    font-size: 13px;
+    text-transform: none;
     color: var(--ssl-ink-muted);
     margin-bottom: 7px;
+    font-weight: 600;
   }
   .ssland-hero-price-row {
     display: flex;
@@ -91,22 +73,22 @@
   .ssland-hero-price {
     font-family: var(--ssl-font-display);
     font-size: clamp(32px, 3.6vw, 44px);
-    font-weight: 300;
+    font-weight: 400;
     letter-spacing: normal;
-    color: var(--ssl-solar-text);
+    color: var(--ssl-ink);
   }
   .ssland-hero-price-percan {
-    font-family: var(--ssl-font-mono);
+    font-family: var(--ssl-font-body);
     font-size: 13px;
-    letter-spacing: 0.04em;
-    color: var(--ssl-signal);
+    color: var(--ssl-accent);
+    font-weight: 600;
   }
   .ssland-hero-compare {
-    font-family: var(--ssl-font-mono);
+    font-family: var(--ssl-font-body);
     font-size: 13px;
-    letter-spacing: 0.04em;
     line-height: 1.5;
     color: var(--ssl-ink-muted);
+    font-weight: 600;
   }
   .ssland-hero-compare-price {
     text-decoration: line-through;
@@ -189,19 +171,22 @@
     {%- endif %}
   </style>
 {%- endif -%}
-<section class="ssland-hero section-{{ section.id }}">
+<section class="ssland-hero ssland-ground--{{ section.settings.ground | default: 'ink' }} section-{{ section.id }}">
   <div class="ssland-section-inner ssland-hero-inner">
     <div class="ssland-hero-grid">
 
       <div class="ssland-hero-copy ssland-animate-rise">
         {%- if section.settings.pill_text != blank -%}
-          <div class="ssland-hero-pill">
-            <span class="ssland-hero-pill-dot"></span>
-            <span class="ssland-hero-pill-text">{{ section.settings.pill_text }}</span>
-          </div>
+          <div class="ssland-eyebrow">{{ section.settings.pill_text }}</div>
         {%- endif -%}
 
         <h1 class="ssland-hero-headline ssland-font-display">{{ section.settings.headline }}</h1>
+
+        {%- if section.settings.story_line != blank -%}
+          <p class="ssland-story ssland-hero-story{% if section.settings.story_line_lit %} ssland-lit{% endif %}">
+            {{- section.settings.story_line -}}
+          </p>
+        {%- endif -%}
 
         {%- if section.settings.subcopy != blank -%}
           <div class="ssland-hero-subcopy">{{ section.settings.subcopy }}</div>
@@ -296,20 +281,34 @@
       {
         "type": "text",
         "id": "pill_text",
-        "label": "Eyebrow pill text",
+        "label": "Eyebrow text",
         "default": "Introducing Elemental Water"
       },
       {
         "type": "text",
         "id": "headline",
         "label": "Headline",
-        "default": "Drink the Water of the Future."
+        "default": "Drink the water of the future."
+      },
+      {
+        "type": "text",
+        "id": "story_line",
+        "label": "Story line",
+        "info": "Newsreader italic under the headline. The origin line is poetry, never a science claim.",
+        "default": "Every cell in your body once came from a star."
+      },
+      {
+        "type": "checkbox",
+        "id": "story_line_lit",
+        "label": "Light the story line in hydrogen pink",
+        "info": "Dark grounds only. One lit line per page.",
+        "default": false
       },
       {
         "type": "richtext",
         "id": "subcopy",
         "label": "Subcopy",
-        "default": "<p>Molecular hydrogen, magnesium, and trace gold and platinum, sealed in a 12 oz can. Independently tested at a minimum of 2.2 ppm dissolved H₂. One can a day.</p>"
+        "default": "<p>Purified water with molecular hydrogen, magnesium, and trace gold and platinum. A daily ritual in a 12 oz can, sold as a dietary supplement.</p>"
       },
       {
         "type": "header",
@@ -395,6 +394,19 @@
         "id": "thumb_image_3",
         "label": "Thumbnail 3"
       },
+      {
+        "type": "select",
+        "id": "ground",
+        "label": "Ground",
+        "info": "Alternate grounds down the page. Never more than two dark bands in a row. Dawn is for people and ritual only, never science or claims.",
+        "options": [
+          { "value": "ink", "label": "Ink (dark)" },
+          { "value": "paper", "label": "Paper" },
+          { "value": "aluminum", "label": "Aluminum" },
+          { "value": "dawn", "label": "Dawn (people and ritual)" }
+        ],
+        "default": "ink"
+      },
       { "type": "header", "content": "Colors" },
       { "type": "paragraph", "content": "Leave blank to use the theme's default Star Sweat colors." },
       { "type": "color", "id": "color_background", "label": "Background color" },
@@ -412,14 +424,15 @@
             "type": "text",
             "id": "text",
             "label": "Text",
-            "default": "H₂ 2.2 ppm"
+            "default": "Molecular hydrogen"
           },
           {
             "type": "select",
             "id": "style",
             "label": "Style",
             "options": [
-              { "value": "accent", "label": "Accent (purple)" },
+              { "value": "accent", "label": "Accent (lavender / violet)" },
+              { "value": "gold", "label": "Gold (proof and craft)" },
               { "value": "secondary", "label": "Secondary (outline)" },
               { "value": "default", "label": "Default (muted)" }
             ],
@@ -432,9 +445,9 @@
       {
         "name": "SS Landing: Hero",
         "blocks": [
-          { "type": "badge", "settings": { "text": "H₂ 2.2 ppm", "style": "accent" } },
-          { "type": "badge", "settings": { "text": "Gold + Platinum", "style": "secondary" } },
-          { "type": "badge", "settings": { "text": "Zero sugar", "style": "default" } }
+          { "type": "badge", "settings": { "text": "Molecular hydrogen", "style": "accent" } },
+          { "type": "badge", "settings": { "text": "Trace gold and platinum", "style": "gold" } },
+          { "type": "badge", "settings": { "text": "Tastes like plain water", "style": "default" } }
         ]
       }
     ],

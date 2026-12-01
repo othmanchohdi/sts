@@ -21,7 +21,7 @@
         "marquee_1": {
           "type": "marquee_item",
           "settings": {
-            "text": "The water of the future has arrived",
+            "text": "Drink the water of the future",
             "style": "accent"
           }
         },
@@ -35,7 +35,7 @@
         "marquee_3": {
           "type": "marquee_item",
           "settings": {
-            "text": "2.2 ppm H₂ verified",
+            "text": "Replenish your star",
             "style": "plain"
           }
         }
@@ -59,15 +59,15 @@
         "badge_1": {
           "type": "badge",
           "settings": {
-            "text": "H₂ 2.2 ppm",
+            "text": "Molecular hydrogen",
             "style": "accent"
           }
         },
         "badge_2": {
           "type": "badge",
           "settings": {
-            "text": "Gold + Platinum",
-            "style": "secondary"
+            "text": "Trace gold and platinum",
+            "style": "gold"
           }
         },
         "badge_3": {
@@ -86,8 +86,10 @@
       "name": "Hero",
       "settings": {
         "pill_text": "Introducing Elemental Water",
-        "headline": "Drink the Water of the Future.",
-        "subcopy": "<p>Molecular hydrogen, magnesium, and trace gold and platinum, sealed in a 12 oz can. Independently tested at a minimum of 2.2 ppm dissolved H₂. One can a day.</p>",
+        "headline": "Drink the water of the future.",
+        "story_line": "Every cell in your body once came from a star.",
+        "story_line_lit": false,
+        "subcopy": "<p>Purified water with molecular hydrogen, magnesium, and trace gold and platinum. A daily ritual in a 12 oz can, sold as a dietary supplement.</p>",
         "price_label": "30-pack, subscribe",
         "price": "$95.76",
         "price_per_can": "$3.19 / can",
@@ -105,49 +107,43 @@
         "b1": {
           "type": "benefit",
           "settings": {
-            "number": "01",
-            "title": "Cellular-level hydration",
-            "body": "<p>H₂ is the smallest molecule in existence. It goes where bulk water stops — reaching cells that ordinary water never touches.</p>"
+            "title": "Molecular hydrogen",
+            "body": "<p>Hydrogen-infused water. Molecular hydrogen is studied for its antioxidant properties.*</p>"
           }
         },
         "b2": {
           "type": "benefit",
           "settings": {
-            "number": "02",
-            "title": "Energy + focus",
-            "body": "<p>No caffeine, no sugar, no crash. Magnesium and molecular hydrogen, clean and cold.</p>"
+            "title": "Energy and recovery",
+            "body": "<p>Supports energy, recovery and the body's antioxidant defenses.* No caffeine, no sugar.</p>"
           }
         },
         "b3": {
           "type": "benefit",
           "settings": {
-            "number": "03",
-            "title": "Recovery support",
-            "body": "<p>The can you reach for after training, not another thing to mix. One daily ritual.</p>"
+            "title": "Magnesium",
+            "body": "<p>Magnesium supports muscle and nerve function.*</p>"
           }
         },
         "b4": {
           "type": "benefit",
           "settings": {
-            "number": "04",
-            "title": "Longevity thinking",
-            "body": "<p>The one input you take every single day — water — upgraded once and done.</p>"
+            "title": "A daily ritual",
+            "body": "<p>Before the inbox, before the noise. One can, one moment, every day.</p>"
           }
         },
         "b5": {
           "type": "benefit",
           "settings": {
-            "number": "05",
-            "title": "Antioxidant support",
-            "body": "<p>Molecular hydrogen selectively targets harmful free radicals, turning oxidative stress into water.</p>"
+            "title": "Tastes like water",
+            "body": "<p>Because it is water. No flavor, no fizz, no sugar, no caffeine.</p>"
           }
         },
         "b6": {
           "type": "benefit",
           "settings": {
-            "number": "06",
-            "title": "Deep vitality",
-            "body": "<p>Gold and platinum trace elements — rare, elemental, part of the larger formula for human performance.</p>"
+            "title": "Trace gold and platinum",
+            "body": "<p>Forged when stars collide, and now in the can. Rarity, craft and our origin story.</p>"
           }
         }
       },
@@ -162,9 +158,9 @@
       "name": "Benefits",
       "settings": {
         "eyebrow": "Why Star Sweat",
-        "heading": "Hydration, evolved.",
-        "subcopy": "<p>Water gets you to baseline. Elemental Water is built for the body you're building — molecular hydrogen small enough to move where water alone can't, magnesium, and trace precious elements.</p>",
-        "disclaimer": "These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."
+        "heading": "Your water hasn’t changed in a while. Ours did.",
+        "subcopy": "<p>Water is the most basic thing we take in, and it hasn't changed in a very long time. So we started there: purified water with molecular hydrogen, magnesium, and trace gold and platinum.</p>",
+        "disclaimer": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."
       }
     },
     "ssland_comparison": {
@@ -186,7 +182,7 @@
             "title": "Hydrogen Water",
             "style": "muted2",
             "badge": "",
-            "items": "+ Molecular hydrogen, in theory\n- Tablets, machines, pouches\n- H₂ escapes before you drink it\n- Concentration rarely published\n- No trace elements",
+            "items": "+ Molecular hydrogen\n- Tablets, machines or pouches\n- Mixed at home, every time\n- No magnesium added\n- No trace gold or platinum",
             "footnote": ""
           }
         },
@@ -196,7 +192,7 @@
             "title": "Star Sweat",
             "style": "featured",
             "badge": "Elemental",
-            "items": "+ 2.2 ppm H₂, independently tested\n+ Sealed aluminum, holds the hydrogen\n+ Magnesium\n+ Trace colloidal gold + platinum\n+ Zero sugar, zero caffeine, zero calories",
+            "items": "+ Molecular hydrogen\n+ Sealed in a 12 oz aluminum can\n+ Magnesium\n+ Trace gold and platinum\n+ Zero sugar, zero caffeine, zero calories",
             "footnote": "H₂ + Mg + Au + Pt"
           }
         }
@@ -209,7 +205,7 @@
       "name": "Comparison",
       "settings": {
         "eyebrow": "The difference",
-        "heading": "Three waters. One is engineered."
+        "heading": "Three waters, side by side."
       }
     },
     "ssland_formula": {
@@ -218,7 +214,6 @@
         "e1": {
           "type": "element",
           "settings": {
-            "number": "01",
             "symbol": "H₂O",
             "name": "Purified Water",
             "body": "<p>The base, stripped clean so nothing competes with what we add back.</p>",
@@ -229,21 +224,19 @@
         "e2": {
           "type": "element",
           "settings": {
-            "number": "02",
             "symbol": "H₂",
             "name": "Molecular Hydrogen",
-            "body": "<p>Dissolved under pressure. The smallest molecule in existence. 2.2 ppm, independently tested.</p>",
-            "tag": "2.2 ppm verified",
+            "body": "<p>Dissolved under pressure and sealed in the can. The smallest molecule there is.</p>",
+            "tag": "Sealed in",
             "highlight": true
           }
         },
         "e3": {
           "type": "element",
           "settings": {
-            "number": "03",
             "symbol": "Mg",
             "name": "Magnesium",
-            "body": "<p>The mineral most people are short on, in the thing they drink daily.</p>",
+            "body": "<p>An essential mineral, in the thing you already drink every day.</p>",
             "tag": "Electrolyte",
             "highlight": false
           }
@@ -251,7 +244,6 @@
         "e4": {
           "type": "element",
           "settings": {
-            "number": "04",
             "symbol": "Au",
             "name": "Colloidal Gold",
             "body": "<p>A trace precious element, suspended. Part of what makes this elemental.</p>",
@@ -262,10 +254,9 @@
         "e5": {
           "type": "element",
           "settings": {
-            "number": "05",
             "symbol": "Pt",
             "name": "Colloidal Platinum",
-            "body": "<p>Rarer than gold — the reason for the name Star Sweat.</p>",
+            "body": "<p>Rarer than gold. Like gold, it was forged in stars.</p>",
             "tag": "Pt, trace",
             "highlight": false
           }
@@ -281,7 +272,7 @@
       "name": "Formula",
       "settings": {
         "eyebrow": "The formula",
-        "heading": "Five elements. Nothing else.",
+        "heading": "What is in the can.",
         "subcopy": "Read the whole label in ten seconds. That's the point."
       }
     },
@@ -291,34 +282,30 @@
         "s1": {
           "type": "step",
           "settings": {
-            "number": "01",
             "title": "Seal",
-            "body": "<p>Hydrogen is dissolved into purified water under pressure and sealed in aluminum immediately. Plastic can't hold it — the can can.</p>",
+            "body": "<p>Hydrogen is dissolved into purified water under pressure and sealed in an aluminum can straight away.</p>",
             "highlight": false
           }
         },
         "s2": {
           "type": "step",
           "settings": {
-            "number": "02",
             "title": "Test",
-            "body": "<p>Every run is independently tested for dissolved hydrogen before it ships. Minimum 2.2 ppm. Under that, it doesn't go out.</p>",
+            "body": "<p>We are testing finished cans for hydrogen now. The results go on this page, with the method, once they are in. Until then, no numbers.</p>",
             "highlight": false
           }
         },
         "s3": {
           "type": "step",
           "settings": {
-            "number": "03",
             "title": "Drink Cold",
-            "body": "<p>One can a day, straight from the fridge. Once it's open, finish it within about 30 minutes — like anything with dissolved gas.</p>",
+            "body": "<p>One can a day, straight from the fridge. Once it's open, finish it within about 30 minutes, before the hydrogen escapes.</p>",
             "highlight": false
           }
         },
         "s4": {
           "type": "step",
           "settings": {
-            "number": "04",
             "title": "Repeat",
             "body": "<p>Thirty cans is thirty mornings. The next box arrives before you run out, so the decision gets made once.</p>",
             "highlight": true
@@ -373,7 +360,7 @@
         "heading": "One can. One ritual. Every day.",
         "subcopy": "Not a case in the garage. A month of mornings, already decided.",
         "hero_label": "Morning",
-        "hero_caption": "One can. One ritual."
+        "hero_caption": "Before the inbox, before the noise."
       }
     },
     "ssland_testimonials": {
@@ -383,27 +370,27 @@
           "type": "testimonial",
           "settings": {
             "label": "Early drinker",
-            "quote": "Cold out of the fridge it tastes like nothing at all, which is exactly what I wanted from water.",
-            "name": "Jordan L.",
-            "location": "Austin, TX"
+            "quote": "Placeholder. A real customer quote goes here.",
+            "name": "Placeholder name",
+            "location": "City, State"
           }
         },
         "t2": {
           "type": "testimonial",
           "settings": {
             "label": "Founding member",
-            "quote": "The box on the counter is what made it stick. One can with breakfast and I stopped thinking about it.",
-            "name": "Maya R.",
-            "location": "Los Angeles, CA"
+            "quote": "Placeholder. A real customer quote goes here.",
+            "name": "Placeholder name",
+            "location": "City, State"
           }
         },
         "t3": {
           "type": "testimonial",
           "settings": {
             "label": "Subscriber",
-            "quote": "I bought it because the can was the only version of this I could see myself drinking every day.",
-            "name": "Chris T.",
-            "location": "New York, NY"
+            "quote": "Placeholder. A real customer quote goes here.",
+            "name": "Placeholder name",
+            "location": "City, State"
           }
         }
       },
@@ -423,22 +410,22 @@
         "stat_1": {
           "type": "stat",
           "settings": {
-            "value": "2.2 ppm",
-            "label": "Minimum dissolved H₂, independently tested per run"
+            "value": "12 oz",
+            "label": "One sealed aluminum can, one a day"
           }
         },
         "stat_2": {
           "type": "stat",
           "settings": {
-            "value": "Aluminum",
-            "label": "The only packaging that holds hydrogen to the shelf"
+            "value": "In testing",
+            "label": "Finished-can hydrogen results publish here, with the method"
           }
         },
         "stat_3": {
           "type": "stat",
           "settings": {
             "value": "USA",
-            "label": "Copacked domestically, chosen for H₂ retention"
+            "label": "Copacked in the United States"
           }
         },
         "qa_1": {
@@ -473,10 +460,10 @@
       ],
       "name": "Science",
       "settings": {
-        "eyebrow": "Credibility",
+        "eyebrow": "The science",
         "heading": "Is it actually backed by anything?",
-        "subcopy": "<p>Short answer: the composition and the hydrogen concentration are measured facts. The biology is an active research area, and we'd rather say that than overstate it.</p>",
-        "disclaimer": "These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."
+        "subcopy": "<p>Short answer: what is in the can is a fact. What molecular hydrogen does in people is an active research area, and we'd rather say that than overstate it.</p>",
+        "disclaimer": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."
       }
     },
     "ssland_offer": {
@@ -512,35 +499,35 @@
           "type": "faq",
           "settings": {
             "question": "What is Elemental Water?",
-            "answer": "<p>A functional beverage: purified water as the base, with molecular hydrogen at 2.2 ppm minimum, magnesium, and trace colloidal gold and platinum. Five things, in a sealed 12 oz can.</p>"
+            "answer": "<p>Purified water with molecular hydrogen, magnesium, and trace gold and platinum, in a sealed 12 oz can. It is sold as a dietary supplement, made for one can a day.</p>"
           }
         },
         "f2": {
           "type": "faq",
           "settings": {
             "question": "How is it different from other hydrogen water?",
-            "answer": "<p>Most hydrogen water is a tablet you drop in a glass, a machine on a counter, or a pouch that's lost its hydrogen by the time you open it. Ours is sealed in aluminum, tested per run, and publishes the concentration. It also adds magnesium and trace gold and platinum, which plain hydrogen water doesn't.</p>"
+            "answer": "<p>Most hydrogen water is a tablet you drop in a glass, a machine on a counter, or a pouch. Ours is sealed in an aluminum can, and we'll publish finished-can test results here, with the method, once they're in. It also adds magnesium and trace gold and platinum.</p>"
           }
         },
         "f3": {
           "type": "faq",
           "settings": {
             "question": "How much hydrogen is in each can?",
-            "answer": "<p>A minimum of 2.2 ppm dissolved H₂, independently tested. If a run tests under that, it doesn't ship.</p>"
+            "answer": "<p>We'll publish a number once our own finished cans have been tested, not before. The results and the method will go on this page.</p>"
           }
         },
         "f4": {
           "type": "faq",
           "settings": {
             "question": "Does it taste different?",
-            "answer": "<p>Barely. Hydrogen has no taste. Cold, it drinks like clean water with a light crispness from the dissolved gas. Magnesium is the only thing you might notice, faintly.</p>"
+            "answer": "<p>No. It tastes like plain water. No flavor, no fizz.</p>"
           }
         },
         "f5": {
           "type": "faq",
           "settings": {
             "question": "How should I drink and store it?",
-            "answer": "<p>One can a day, cold. Store sealed cans cool and out of direct sun. Once open, finish within about 30 minutes — hydrogen leaves an open can the way carbonation does.</p>"
+            "answer": "<p>One can a day, cold. Store sealed cans cool and out of direct sun. Once open, finish within about 30 minutes, before the hydrogen escapes.</p>"
           }
         },
         "f6": {
@@ -561,7 +548,7 @@
           "type": "faq",
           "settings": {
             "question": "What does shipping cost, and where is it made?",
-            "answer": "<p>Subscriptions ship free, every order. One-time orders are $10. Made in the United States with a copacker chosen for hydrogen retention.</p>"
+            "answer": "<p>Subscriptions ship free, every order. One-time orders are $10. Made in the United States.</p>"
           }
         }
       },
@@ -586,7 +573,7 @@
       "settings": {
         "eyebrow": "From Earth to Mars",
         "heading": "We're made of the same elements as everything out there.",
-        "body": "<p>Star Sweat exists because the one thing every human takes in every single day — water — is the one thing nobody had bothered to engineer. Wherever people go next, they carry that problem with them.</p><p>I had a version of this on the market before. The copacker couldn't hold the hydrogen in the can, and shipping water that had already lost the one thing it was sold for wasn't something I could keep doing. So I stopped.</p><p>This is the restart. Tested before it ships, with the number printed where you can see it. If it tests low, it doesn't go out. That's the whole standard.</p>",
+        "body": "<p>Star Sweat exists because the one thing every human takes in every single day — water — is the one thing nobody had bothered to engineer. Wherever people go next, they carry that problem with them.</p><p>I had a version of this on the market before. The copacker couldn't hold the hydrogen in the can, and shipping water that had already lost the one thing it was sold for wasn't something I could keep doing. So I stopped.</p><p>This is the restart. We're testing finished cans now, and the results go where you can see them, with the method attached. That's the standard.</p>",
         "signature": "Mark Ragno — Founder, Star Sweat"
       }
     },
@@ -594,8 +581,9 @@
       "type": "section-ssland-final-cta",
       "name": "Final CTA",
       "settings": {
-        "heading": "Your cells are calling. Answer with Star Sweat.",
-        "subcopy": "<p>Every run is tested before it ships. When one sells through, the next is about three weeks out. No countdown — just how long it takes to make more.</p>",
+        "heading": "Replenish your star.",
+        "story_line": "You were a star first.",
+        "subcopy": "<p>We make it in small runs. When one sells through, the next is about three weeks out. No countdown, just how long it takes to make more.</p>",
         "sub_label": "Subscribe & save",
         "sub_price": "$95.76",
         "sub_subtext": "$3.19 / can · free shipping",
@@ -611,7 +599,7 @@
       "name": "Footer",
       "settings": {
         "logo_text": "Star Sweat",
-        "legal_text": "Star Sweat, LLC. Elemental Water is a functional beverage. These statements have not been evaluated by the Food and Drug Administration and this product is not intended to diagnose, treat, cure, or prevent any disease. Hydrogen concentration reflects independent testing of sealed cans at a minimum of 2.2 ppm. Cans cannot be returned once shipped. Subscriptions renew every 30 days and can be skipped, paused or cancelled from your account at any time."
+        "legal_text": "Star Sweat, LLC. Elemental Water is purified water sold as a dietary supplement. These statements have not been evaluated by the Food and Drug Administration and this product is not intended to diagnose, treat, cure, or prevent any disease. Cans cannot be returned once shipped. Subscriptions renew every 30 days and can be skipped, paused or cancelled from your account at any time."
       }
     },
     "ssland_sticky_bar": {

@@ -1,28 +1,28 @@
 {% stylesheet %}
   .ssland-benefits {
     position: relative;
-    border-top: 1px solid var(--ssl-hairline);
   }
   .ssland-benefits-inner {
     position: relative;
   }
   .ssland-benefits-head {
-    max-width: 640px;
-    margin-bottom: 40px;
+    max-width: 680px;
+    margin-bottom: 48px;
   }
   .ssland-benefits-heading {
     font-family: var(--ssl-font-display);
-    font-size: clamp(30px, 4vw, 48px);
-    line-height: 1.05;
-    font-weight: 300;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1;
+    font-weight: 400;
     letter-spacing: normal;
     margin: 0 0 16px;
     text-wrap: balance;
   }
   .ssland-benefits-subcopy {
     margin: 0;
-    font-size: 16px;
-    line-height: 1.6;
+    max-width: 62ch;
+    font-size: 18px;
+    line-height: 1.5;
     font-weight: 400;
     color: var(--ssl-ink-muted);
   }
@@ -39,29 +39,21 @@
     overflow: hidden;
   }
   .ssland-benefit-card {
-    padding: 30px 26px;
+    padding: 32px 24px;
     background: var(--ssl-surface);
     min-width: 0;
   }
-  .ssland-benefit-num {
-    font-family: var(--ssl-font-mono);
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 0.04em;
-    color: var(--ssl-violet);
-    margin-bottom: 18px;
-  }
   .ssland-benefit-title {
-    font-family: var(--ssl-font-display);
+    font-family: var(--ssl-font-body);
     font-size: 20px;
-    font-weight: 400;
-    letter-spacing: normal;
-    margin: 0 0 10px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 8px;
   }
   .ssland-benefit-body {
     margin: 0;
-    font-size: 15px;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.5;
     font-weight: 400;
     color: var(--ssl-ink-muted);
   }
@@ -112,7 +104,7 @@
     {%- endif %}
   </style>
 {%- endif -%}
-<section class="ssland-benefits section-{{ section.id }}">
+<section class="ssland-benefits ssland-ground--{{ section.settings.ground | default: 'paper' }} section-{{ section.id }}">
   <div class="ssland-section-inner ssland-benefits-inner">
 
     <div class="ssland-benefits-head">
@@ -129,8 +121,7 @@
       <div class="ssland-benefits-grid">
         {%- for block in section.blocks -%}
           <div class="ssland-benefit-card" {{ block.shopify_attributes }}>
-            <div class="ssland-benefit-num">{{ block.settings.number }}</div>
-            <h3 class="ssland-benefit-title ssland-font-display">{{ block.settings.title }}</h3>
+            <h3 class="ssland-benefit-title">{{ block.settings.title }}</h3>
             <div class="ssland-benefit-body">{{ block.settings.body }}</div>
           </div>
         {%- endfor -%}
@@ -159,19 +150,32 @@
         "type": "text",
         "id": "heading",
         "label": "Heading",
-        "default": "Hydration, evolved."
+        "default": "Your water hasn’t changed in a while. Ours did."
       },
       {
         "type": "richtext",
         "id": "subcopy",
         "label": "Subcopy",
-        "default": "<p>Water gets you to baseline. Elemental Water is built for the body you're building — molecular hydrogen small enough to move where water alone can't, magnesium, and trace precious elements.</p>"
+        "default": "<p>Water is the most basic thing we take in, and it hasn't changed in a very long time. So we started there: purified water with molecular hydrogen, magnesium, and trace gold and platinum.</p>"
       },
       {
         "type": "text",
         "id": "disclaimer",
         "label": "Disclaimer",
         "default": "These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."
+      },
+      {
+        "type": "select",
+        "id": "ground",
+        "label": "Ground",
+        "info": "Alternate grounds down the page. Never more than two dark bands in a row. Dawn is for people and ritual only, never science or claims.",
+        "options": [
+          { "value": "ink", "label": "Ink (dark)" },
+          { "value": "paper", "label": "Paper" },
+          { "value": "aluminum", "label": "Aluminum" },
+          { "value": "dawn", "label": "Dawn (people and ritual)" }
+        ],
+        "default": "paper"
       },
       { "type": "header", "content": "Colors" },
       { "type": "paragraph", "content": "Leave blank to use the theme's default Star Sweat colors." },
@@ -188,21 +192,15 @@
         "settings": [
           {
             "type": "text",
-            "id": "number",
-            "label": "Number",
-            "default": "01"
-          },
-          {
-            "type": "text",
             "id": "title",
             "label": "Title",
-            "default": "Cellular-level hydration"
+            "default": "Molecular hydrogen"
           },
           {
             "type": "richtext",
             "id": "body",
             "label": "Body",
-            "default": "<p>H₂ is the smallest molecule in existence. It goes where bulk water stops — reaching cells that ordinary water never touches.</p>"
+            "default": "<p>Hydrogen-infused water. Molecular hydrogen is studied for its antioxidant properties.*</p>"
           }
         ]
       }
@@ -211,12 +209,12 @@
       {
         "name": "SS Landing: Benefits",
         "blocks": [
-          { "type": "benefit", "settings": { "number": "01", "title": "Cellular-level hydration", "body": "<p>H₂ is the smallest molecule in existence. It goes where bulk water stops — reaching cells that ordinary water never touches.</p>" } },
-          { "type": "benefit", "settings": { "number": "02", "title": "Energy + focus", "body": "<p>No caffeine, no sugar, no crash. Magnesium and molecular hydrogen, clean and cold.</p>" } },
-          { "type": "benefit", "settings": { "number": "03", "title": "Recovery support", "body": "<p>The can you reach for after training, not another thing to mix. One daily ritual.</p>" } },
-          { "type": "benefit", "settings": { "number": "04", "title": "Longevity thinking", "body": "<p>The one input you take every single day — water — upgraded once and done.</p>" } },
-          { "type": "benefit", "settings": { "number": "05", "title": "Antioxidant support", "body": "<p>Molecular hydrogen selectively targets harmful free radicals, turning oxidative stress into water.</p>" } },
-          { "type": "benefit", "settings": { "number": "06", "title": "Deep vitality", "body": "<p>Gold and platinum trace elements — rare, elemental, part of the larger formula for human performance.</p>" } }
+          { "type": "benefit", "settings": { "title": "Molecular hydrogen", "body": "<p>Hydrogen-infused water. Molecular hydrogen is studied for its antioxidant properties.*</p>" } },
+          { "type": "benefit", "settings": { "title": "Energy and recovery", "body": "<p>Supports energy, recovery and the body's antioxidant defenses.* No caffeine, no sugar.</p>" } },
+          { "type": "benefit", "settings": { "title": "Magnesium", "body": "<p>Magnesium supports muscle and nerve function.*</p>" } },
+          { "type": "benefit", "settings": { "title": "A daily ritual", "body": "<p>Before the inbox, before the noise. One can, one moment, every day.</p>" } },
+          { "type": "benefit", "settings": { "title": "Tastes like water", "body": "<p>Because it is water. No flavor, no fizz, no sugar, no caffeine.</p>" } },
+          { "type": "benefit", "settings": { "title": "Trace gold and platinum", "body": "<p>Forged when stars collide, and now in the can. Rarity, craft and our origin story.</p>" } }
         ]
       }
     ],

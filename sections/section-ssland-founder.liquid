@@ -2,7 +2,6 @@
   .ssland-founder {
     position: relative;
     overflow: clip;
-    border-top: 1px solid var(--ssl-hairline);
   }
   .ssland-founder-inner {
     position: relative;
@@ -10,30 +9,32 @@
   .ssland-founder-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: clamp(26px, 4vw, 56px);
+    gap: clamp(32px, 4vw, 64px);
     align-items: center;
   }
   .ssland-founder-heading {
     font-family: var(--ssl-font-display);
-    font-size: clamp(28px, 3.6vw, 48px);
-    line-height: 1.05;
-    font-weight: 300;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1;
+    font-weight: 400;
     letter-spacing: normal;
-    margin: 0 0 20px;
+    margin: 0 0 24px;
     text-wrap: balance;
+  }
+  .ssland-founder-body {
+    max-width: 62ch;
   }
   .ssland-founder-body p {
     margin: 0 0 16px;
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 18px;
+    line-height: 1.5;
     font-weight: 400;
     color: var(--ssl-ink-muted);
   }
   .ssland-founder-signature {
-    font-family: var(--ssl-font-mono);
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 0.04em;
+    font-family: var(--ssl-font-body);
+    font-size: 15px;
+    font-weight: 600;
     color: var(--ssl-ink-muted);
   }
   .ssland-founder-media {
@@ -84,7 +85,7 @@
     {%- endif %}
   </style>
 {%- endif -%}
-<section class="ssland-founder section-{{ section.id }}">
+<section class="ssland-founder ssland-ground--{{ section.settings.ground | default: 'dawn' }} section-{{ section.id }}">
   <div class="ssland-section-inner ssland-founder-inner">
     <div class="ssland-founder-grid">
       <div>
@@ -133,7 +134,7 @@
         "type": "richtext",
         "id": "body",
         "label": "Body",
-        "default": "<p>Star Sweat exists because the one thing every human takes in every single day — water — is the one thing nobody had bothered to engineer. Wherever people go next, they carry that problem with them.</p><p>I had a version of this on the market before. The copacker couldn't hold the hydrogen in the can, and shipping water that had already lost the one thing it was sold for wasn't something I could keep doing. So I stopped.</p><p>This is the restart. Tested before it ships, with the number printed where you can see it. If it tests low, it doesn't go out. That's the whole standard.</p>"
+        "default": "<p>Star Sweat exists because the one thing every human takes in every single day — water — is the one thing nobody had bothered to engineer. Wherever people go next, they carry that problem with them.</p><p>I had a version of this on the market before. The copacker couldn't hold the hydrogen in the can, and shipping water that had already lost the one thing it was sold for wasn't something I could keep doing. So I stopped.</p><p>This is the restart. We're testing finished cans now, and the results go where you can see them, with the method attached. That's the standard.</p>"
       },
       {
         "type": "text",
@@ -145,6 +146,19 @@
         "type": "image_picker",
         "id": "image",
         "label": "Image"
+      },
+      {
+        "type": "select",
+        "id": "ground",
+        "label": "Ground",
+        "info": "Alternate grounds down the page. Never more than two dark bands in a row. Dawn is for people and ritual only, never science or claims.",
+        "options": [
+          { "value": "ink", "label": "Ink (dark)" },
+          { "value": "paper", "label": "Paper" },
+          { "value": "aluminum", "label": "Aluminum" },
+          { "value": "dawn", "label": "Dawn (people and ritual)" }
+        ],
+        "default": "dawn"
       },
       { "type": "header", "content": "Colors" },
       { "type": "paragraph", "content": "Leave blank to use the theme's default Star Sweat colors." },

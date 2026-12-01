@@ -1,7 +1,5 @@
 {% stylesheet %}
   .ssland-testimonials {
-    border-top: 1px solid var(--ssl-hairline);
-    background: var(--ssl-base);
   }
   .ssland-testimonials-head {
     display: flex;
@@ -9,13 +7,13 @@
     gap: 16px;
     align-items: baseline;
     justify-content: space-between;
-    margin-bottom: 34px;
+    margin-bottom: 48px;
   }
   .ssland-testimonials-heading {
     font-family: var(--ssl-font-display);
-    font-size: clamp(28px, 3.4vw, 42px);
-    line-height: 1.05;
-    font-weight: 300;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1;
+    font-weight: 400;
     letter-spacing: normal;
     margin: 0;
   }
@@ -27,32 +25,29 @@
   .ssland-testimonial-card {
     min-width: 0;
     border-radius: var(--ssl-radius-card);
-    padding: 30px 26px;
+    padding: 32px 24px;
     border: 1px solid var(--ssl-hairline);
     background: var(--ssl-surface);
   }
   .ssland-testimonial-label {
-    font-family: var(--ssl-font-mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ssl-ink-muted);
+    font-family: var(--ssl-font-body);
+    font-size: 13px;
+    text-transform: none;
     margin-bottom: 16px;
-    font-weight: 400;
+    font-weight: 600;
+    color: var(--ssl-accent);
   }
   .ssland-testimonial-quote {
-    font-family: var(--ssl-font-display);
-    margin: 0 0 20px;
-    font-size: 19px;
-    line-height: 1.4;
+    font-family: var(--ssl-font-serif);
+    margin: 0 0 24px;
+    font-size: 22px;
+    line-height: 1.35;
     font-weight: 400;
-    letter-spacing: normal;
   }
   .ssland-testimonial-byline {
-    font-family: var(--ssl-font-mono);
+    font-family: var(--ssl-font-body);
     font-size: 13px;
-    letter-spacing: 0.04em;
-    font-weight: 400;
+    font-weight: 600;
     color: var(--ssl-ink-muted);
   }
 {% endstylesheet %}
@@ -91,11 +86,11 @@
     {%- endif %}
   </style>
 {%- endif -%}
-<section class="ssland-testimonials section-{{ section.id }}">
+<section class="ssland-testimonials ssland-ground--{{ section.settings.ground | default: 'ink' }} section-{{ section.id }}">
   <div class="ssland-section-inner">
 
     <div class="ssland-testimonials-head">
-      <h2 class="ssland-testimonials-heading">{{ section.settings.heading }}</h2>
+      <h2 class="ssland-testimonials-heading ssland-font-display">{{ section.settings.heading }}</h2>
     </div>
 
     <div class="ssland-testimonials-grid">
@@ -124,6 +119,19 @@
         "label": "Heading",
         "default": "What early drinkers say"
       },
+      {
+        "type": "select",
+        "id": "ground",
+        "label": "Ground",
+        "info": "Alternate grounds down the page. Never more than two dark bands in a row. Dawn is for people and ritual only, never science or claims.",
+        "options": [
+          { "value": "ink", "label": "Ink (dark)" },
+          { "value": "paper", "label": "Paper" },
+          { "value": "aluminum", "label": "Aluminum" },
+          { "value": "dawn", "label": "Dawn (people and ritual)" }
+        ],
+        "default": "ink"
+      },
       { "type": "header", "content": "Colors" },
       { "type": "paragraph", "content": "Leave blank to use the theme's default Star Sweat colors." },
       { "type": "color", "id": "color_background", "label": "Background color" },
@@ -147,19 +155,19 @@
             "type": "textarea",
             "id": "quote",
             "label": "Quote",
-            "default": "Cold out of the fridge it tastes like nothing at all, which is exactly what I wanted from water."
+            "default": "Placeholder. A real customer quote goes here."
           },
           {
             "type": "text",
             "id": "name",
             "label": "Name",
-            "default": "Jordan L."
+            "default": "Placeholder name"
           },
           {
             "type": "text",
             "id": "location",
             "label": "Location",
-            "default": "Austin, TX"
+            "default": "City, State"
           }
         ]
       }
@@ -168,9 +176,9 @@
       {
         "name": "SS Landing: Testimonials",
         "blocks": [
-          { "type": "testimonial", "settings": { "label": "Early drinker", "quote": "Cold out of the fridge it tastes like nothing at all, which is exactly what I wanted from water.", "name": "Jordan L.", "location": "Austin, TX" } },
-          { "type": "testimonial", "settings": { "label": "Founding member", "quote": "The box on the counter is what made it stick. One can with breakfast and I stopped thinking about it.", "name": "Maya R.", "location": "Los Angeles, CA" } },
-          { "type": "testimonial", "settings": { "label": "Subscriber", "quote": "I bought it because the can was the only version of this I could see myself drinking every day.", "name": "Chris T.", "location": "New York, NY" } }
+          { "type": "testimonial", "settings": { "label": "Early drinker", "quote": "Placeholder. A real customer quote goes here.", "name": "Placeholder name", "location": "City, State" } },
+          { "type": "testimonial", "settings": { "label": "Founding member", "quote": "Placeholder. A real customer quote goes here.", "name": "Placeholder name", "location": "City, State" } },
+          { "type": "testimonial", "settings": { "label": "Subscriber", "quote": "Placeholder. A real customer quote goes here.", "name": "Placeholder name", "location": "City, State" } }
         ]
       }
     ],

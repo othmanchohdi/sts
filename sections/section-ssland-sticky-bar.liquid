@@ -4,21 +4,21 @@
     margin: 0 auto;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
   }
   .ssland-sticky-bar-info {
     min-width: 0;
     flex: 1;
   }
   .ssland-sticky-bar-label {
-    font-family: var(--ssl-font-mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-family: var(--ssl-font-body);
+    font-size: 13px;
+    text-transform: none;
     color: var(--ssl-ink-muted);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    font-weight: 600;
   }
   .ssland-sticky-bar-price-row {
     display: flex;
@@ -28,19 +28,20 @@
   }
   .ssland-sticky-bar-price {
     font-family: var(--ssl-font-display);
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 400;
-    color: var(--ssl-solar-text);
+    text-transform: uppercase;
+    color: var(--ssl-ink);
   }
   .ssland-sticky-bar-percan {
-    font-family: var(--ssl-font-mono);
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    color: var(--ssl-signal);
+    font-family: var(--ssl-font-body);
+    font-size: 13px;
+    color: var(--ssl-accent);
+    font-weight: 600;
   }
   .ssland-sticky-bar-cta {
-    padding: 14px 20px;
-    font-size: 13px;
+    padding: 12px 16px;
+    font-size: 15px;
   }
 {% endstylesheet %}
 
@@ -78,7 +79,7 @@
     {%- endif %}
   </style>
 {%- endif -%}
-<div class="ssland-sticky-bar section-{{ section.id }}">
+<div class="ssland-sticky-bar ssland-ground--{{ section.settings.ground | default: 'ink' }} section-{{ section.id }}">
   <div class="ssland-sticky-bar-inner">
     <div class="ssland-sticky-bar-info">
       <div class="ssland-sticky-bar-label">
@@ -157,6 +158,19 @@
         "type": "url",
         "id": "cta_url",
         "label": "CTA link"
+      },
+      {
+        "type": "select",
+        "id": "ground",
+        "label": "Ground",
+        "info": "Alternate grounds down the page. Never more than two dark bands in a row. Dawn is for people and ritual only, never science or claims.",
+        "options": [
+          { "value": "ink", "label": "Ink (dark)" },
+          { "value": "paper", "label": "Paper" },
+          { "value": "aluminum", "label": "Aluminum" },
+          { "value": "dawn", "label": "Dawn (people and ritual)" }
+        ],
+        "default": "ink"
       },
       { "type": "header", "content": "Colors" },
       { "type": "paragraph", "content": "Leave blank to use the theme's default Star Sweat colors." },

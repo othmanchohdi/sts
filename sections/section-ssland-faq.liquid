@@ -1,18 +1,16 @@
 {% stylesheet %}
   .ssland-faq-section {
-    border-top: 1px solid var(--ssl-hairline);
-    background: var(--ssl-base);
   }
   .ssland-faq-inner {
     max-width: 920px;
   }
   .ssland-faq-heading {
     font-family: var(--ssl-font-display);
-    font-size: clamp(28px, 3.6vw, 44px);
-    line-height: 1.05;
-    font-weight: 300;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1;
+    font-weight: 400;
     letter-spacing: normal;
-    margin: 0 0 30px;
+    margin: 0 0 32px;
   }
 {% endstylesheet %}
 
@@ -50,10 +48,10 @@
     {%- endif %}
   </style>
 {%- endif -%}
-<section class="ssland-faq-section section-{{ section.id }}">
+<section class="ssland-faq-section ssland-ground--{{ section.settings.ground | default: 'paper' }} section-{{ section.id }}">
   <div class="ssland-section-inner ssland-faq-inner">
 
-    <h2 class="ssland-faq-heading">{{ section.settings.heading }}</h2>
+    <h2 class="ssland-faq-heading ssland-font-display">{{ section.settings.heading }}</h2>
 
     {%- for block in section.blocks -%}
       <details class="ssland-faq-item" {{ block.shopify_attributes }}>
@@ -79,6 +77,19 @@
         "label": "Heading",
         "default": "Questions, answered"
       },
+      {
+        "type": "select",
+        "id": "ground",
+        "label": "Ground",
+        "info": "Alternate grounds down the page. Never more than two dark bands in a row. Dawn is for people and ritual only, never science or claims.",
+        "options": [
+          { "value": "ink", "label": "Ink (dark)" },
+          { "value": "paper", "label": "Paper" },
+          { "value": "aluminum", "label": "Aluminum" },
+          { "value": "dawn", "label": "Dawn (people and ritual)" }
+        ],
+        "default": "paper"
+      },
       { "type": "header", "content": "Colors" },
       { "type": "paragraph", "content": "Leave blank to use the theme's default Star Sweat colors." },
       { "type": "color", "id": "color_background", "label": "Background color" },
@@ -102,7 +113,7 @@
             "type": "richtext",
             "id": "answer",
             "label": "Answer",
-            "default": "<p>A functional beverage: purified water as the base, with molecular hydrogen at 2.2 ppm minimum, magnesium, and trace colloidal gold and platinum.</p>"
+            "default": "<p>Purified water with molecular hydrogen, magnesium, and trace gold and platinum, in a sealed 12 oz can. It is sold as a dietary supplement.</p>"
           }
         ]
       }
@@ -111,14 +122,14 @@
       {
         "name": "SS Landing: FAQ",
         "blocks": [
-          { "type": "faq", "settings": { "question": "What is Elemental Water?", "answer": "<p>A functional beverage: purified water as the base, with molecular hydrogen at 2.2 ppm minimum, magnesium, and trace colloidal gold and platinum. Five things, in a sealed 12 oz can.</p>" } },
-          { "type": "faq", "settings": { "question": "How is it different from other hydrogen water?", "answer": "<p>Most hydrogen water is a tablet you drop in a glass, a machine on a counter, or a pouch that's lost its hydrogen by the time you open it. Ours is sealed in aluminum, tested per run, and publishes the concentration. It also adds magnesium and trace gold and platinum, which plain hydrogen water doesn't.</p>" } },
-          { "type": "faq", "settings": { "question": "How much hydrogen is in each can?", "answer": "<p>A minimum of 2.2 ppm dissolved H₂, independently tested. If a run tests under that, it doesn't ship.</p>" } },
-          { "type": "faq", "settings": { "question": "Does it taste different?", "answer": "<p>Barely. Hydrogen has no taste. Cold, it drinks like clean water with a light crispness from the dissolved gas. Magnesium is the only thing you might notice, faintly.</p>" } },
-          { "type": "faq", "settings": { "question": "How should I drink and store it?", "answer": "<p>One can a day, cold. Store sealed cans cool and out of direct sun. Once open, finish within about 30 minutes — hydrogen leaves an open can the way carbonation does.</p>" } },
+          { "type": "faq", "settings": { "question": "What is Elemental Water?", "answer": "<p>Purified water with molecular hydrogen, magnesium, and trace gold and platinum, in a sealed 12 oz can. It is sold as a dietary supplement, made for one can a day.</p>" } },
+          { "type": "faq", "settings": { "question": "How is it different from other hydrogen water?", "answer": "<p>Most hydrogen water is a tablet you drop in a glass, a machine on a counter, or a pouch. Ours is sealed in an aluminum can, and we'll publish finished-can test results here, with the method, once they're in. It also adds magnesium and trace gold and platinum.</p>" } },
+          { "type": "faq", "settings": { "question": "How much hydrogen is in each can?", "answer": "<p>We'll publish a number once our own finished cans have been tested, not before. The results and the method will go on this page.</p>" } },
+          { "type": "faq", "settings": { "question": "Does it taste different?", "answer": "<p>No. It tastes like plain water. No flavor, no fizz.</p>" } },
+          { "type": "faq", "settings": { "question": "How should I drink and store it?", "answer": "<p>One can a day, cold. Store sealed cans cool and out of direct sun. Once open, finish within about 30 minutes, before the hydrogen escapes.</p>" } },
           { "type": "faq", "settings": { "question": "How does the subscription work?", "answer": "<p>One 30-pack ships monthly at $95.76 with free shipping, renewing every 30 days. Skip, pause or change frequency from your account. We email before each charge.</p>" } },
           { "type": "faq", "settings": { "question": "Can I cancel anytime?", "answer": "<p>Yes — two clicks in your account, including before your second box. No email, no phone call. Cans already shipped can't be returned.</p>" } },
-          { "type": "faq", "settings": { "question": "What does shipping cost, and where is it made?", "answer": "<p>Subscriptions ship free, every order. One-time orders are $10. Made in the United States with a copacker chosen for hydrogen retention.</p>" } }
+          { "type": "faq", "settings": { "question": "What does shipping cost, and where is it made?", "answer": "<p>Subscriptions ship free, every order. One-time orders are $10. Made in the United States.</p>" } }
         ]
       }
     ],

@@ -8,18 +8,18 @@
 
 {% stylesheet %}
   .ssland-comparison-head {
-    max-width: 620px;
-    margin-bottom: 40px;
+    max-width: 680px;
+    margin-bottom: 48px;
   }
   .ssland-comparison-heading {
     font-family: var(--ssl-font-display);
-    font-size: clamp(30px, 4vw, 48px);
-    line-height: 1.05;
-    font-weight: 300;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1;
+    font-weight: 400;
     letter-spacing: normal;
     margin: 0;
     text-wrap: balance;
-    color: #111214;
+    color: var(--ssl-ink);
   }
   .ssland-comparison-grid {
     display: grid;
@@ -30,32 +30,29 @@
   .ssland-comparison-card {
     min-width: 0;
     border-radius: var(--ssl-radius-card);
-    padding: 30px 26px;
-    border: 1px solid #d9d9d5;
+    padding: 32px 24px;
+    border: 1px solid var(--ssl-hairline);
   }
-  .ssland-comparison-card--muted {
-    background: #ffffff;
-  }
+  .ssland-comparison-card--muted,
   .ssland-comparison-card--muted2 {
-    background: #ffffff;
+    background: var(--ssl-surface);
   }
   .ssland-comparison-card--featured {
     position: relative;
     background: var(--ssl-base);
     color: var(--ssl-ink);
-    border: 1.5px solid var(--ssl-violet);
+    border-color: var(--ssl-base);
   }
   .ssland-comparison-card-content {
     position: relative;
   }
   .ssland-comparison-card-title {
-    font-family: var(--ssl-font-mono);
-    font-size: 11px;
-    font-weight: 400;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #50504c;
-    margin-bottom: 20px;
+    font-family: var(--ssl-font-body);
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: none;
+    color: var(--ssl-ink);
+    margin-bottom: 24px;
   }
   .ssland-comparison-card--featured .ssland-comparison-card-title {
     display: flex;
@@ -63,14 +60,14 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    color: var(--ssl-violet);
+    color: var(--ssl-accent);
   }
   .ssland-comparison-list {
     display: grid;
-    gap: 11px;
-    font-size: 15px;
+    gap: 12px;
+    font-size: 16px;
     font-weight: 400;
-    color: #50504c;
+    color: var(--ssl-ink-muted);
   }
   .ssland-comparison-card--featured .ssland-comparison-list {
     color: var(--ssl-ink-muted);
@@ -84,21 +81,20 @@
   }
   .ssland-comparison-card--muted .ssland-comparison-item--yes span:first-child,
   .ssland-comparison-card--muted2 .ssland-comparison-item--yes span:first-child {
-    color: #174fa8;
+    color: var(--ssl-accent);
   }
   .ssland-comparison-card--featured .ssland-comparison-item span:first-child {
-    color: var(--ssl-violet);
+    color: var(--ssl-accent);
     flex-shrink: 0;
   }
   .ssland-comparison-footnote {
-    margin-top: 22px;
-    padding-top: 18px;
+    margin-top: 24px;
+    padding-top: 16px;
     border-top: 1px solid var(--ssl-hairline);
-    font-family: var(--ssl-font-mono);
+    font-family: var(--ssl-font-body);
     font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 0.04em;
-    color: var(--ssl-violet);
+    font-weight: 600;
+    color: var(--ssl-accent);
   }
 {% endstylesheet %}
 
@@ -136,7 +132,7 @@
     {%- endif %}
   </style>
 {%- endif -%}
-<section id="different" class="ssland-light-section section-{{ section.id }}">
+<section id="different" class="ssland-ground--{{ section.settings.ground | default: 'aluminum' }} section-{{ section.id }}">
   <div class="ssland-section-inner">
 
     <div class="ssland-comparison-head">
@@ -148,7 +144,10 @@
 
     <div class="ssland-comparison-grid">
       {%- for block in section.blocks -%}
-        <div class="ssland-comparison-card ssland-comparison-card--{{ block.settings.style }}" {{ block.shopify_attributes }}>
+        <div
+          class="ssland-comparison-card ssland-comparison-card--{{ block.settings.style }}{% if block.settings.style == 'featured' %} ssland-ground--ink{% endif %}"
+          {{ block.shopify_attributes }}
+        >
           <div class="ssland-comparison-card-content">
             <div class="ssland-comparison-card-title">
               {{ block.settings.title }}
@@ -205,7 +204,20 @@
         "type": "text",
         "id": "heading",
         "label": "Heading",
-        "default": "Three waters. One is engineered."
+        "default": "Three waters, side by side."
+      },
+      {
+        "type": "select",
+        "id": "ground",
+        "label": "Ground",
+        "info": "Alternate grounds down the page. Never more than two dark bands in a row. Dawn is for people and ritual only, never science or claims.",
+        "options": [
+          { "value": "ink", "label": "Ink (dark)" },
+          { "value": "paper", "label": "Paper" },
+          { "value": "aluminum", "label": "Aluminum" },
+          { "value": "dawn", "label": "Dawn (people and ritual)" }
+        ],
+        "default": "aluminum"
       },
       { "type": "header", "content": "Colors" },
       { "type": "paragraph", "content": "Leave blank to use the theme's default Star Sweat colors." },
@@ -273,7 +285,7 @@
             "settings": {
               "title": "Hydrogen Water",
               "style": "muted2",
-              "items": "+ Molecular hydrogen, in theory\n- Tablets, machines, pouches\n- H₂ escapes before you drink it\n- Concentration rarely published\n- No trace elements"
+              "items": "+ Molecular hydrogen\n- Tablets, machines or pouches\n- Mixed at home, every time\n- No magnesium added\n- No trace gold or platinum"
             }
           },
           {
@@ -282,7 +294,7 @@
               "title": "Star Sweat",
               "style": "featured",
               "badge": "Elemental",
-              "items": "+ 2.2 ppm H₂, independently tested\n+ Sealed aluminum, holds the hydrogen\n+ Magnesium\n+ Trace colloidal gold + platinum\n+ Zero sugar, zero caffeine, zero calories",
+              "items": "+ Molecular hydrogen\n+ Sealed in a 12 oz aluminum can\n+ Magnesium\n+ Trace gold and platinum\n+ Zero sugar, zero caffeine, zero calories",
               "footnote": "H₂ + Mg + Au + Pt"
             }
           }

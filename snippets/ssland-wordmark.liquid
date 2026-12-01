@@ -1,0 +1,49 @@
+{% doc %}
+  Star Sweat wordmark for the landing page. Brand rule: use the supplied
+  files, white wordmark on dark grounds and black on light. Never redraw,
+  recolor or retype it.
+
+  Defaults to the brand SVGs bundled in assets/ (ssland-wordmark-white.svg,
+  ssland-wordmark-black.svg, copied from the Logos folder). An image set in
+  the section's wordmark settings overrides them.
+
+  @param {string} ground - Section ground: ink, paper, aluminum or dawn
+  @param {object} [image_on_dark] - Override for the white wordmark, used on ink
+  @param {object} [image_on_light] - Override for the black wordmark, used on light grounds
+  @param {string} [text] - Accessible name for the wordmark
+  @param {number} [width] - Display width in px (minimum 72)
+
+  @example
+  {% render 'ssland-wordmark', ground: 'ink', image_on_dark: section.settings.logo_on_dark, image_on_light: section.settings.logo_on_light, text: 'Star Sweat', width: 132 %}
+{% enddoc %}
+{%- liquid
+  assign wordmark_width = width | default: 132 | at_least: 72
+  assign wordmark_alt = text | default: 'Star Sweat'
+  if ground == 'ink' or ground == blank
+    assign wordmark = image_on_dark
+    assign wordmark_asset = 'ssland-wordmark-white.svg'
+  else
+    assign wordmark = image_on_light
+    assign wordmark_asset = 'ssland-wordmark-black.svg'
+  endif
+  comment
+    Source SVGs are 2079.5 x 653.4.
+  endcomment
+  assign wordmark_height = wordmark_width | times: 653.4 | divided_by: 2079.5 | round
+-%}
+{%- if wordmark != blank -%}
+  {{
+    wordmark
+    | image_url: width: 480
+    | image_tag: class: 'ssland-wordmark', width: wordmark_width, alt: wordmark_alt, loading: 'eager'
+  }}
+{%- else -%}
+  <img
+    class="ssland-wordmark"
+    src="{{ wordmark_asset | asset_url }}"
+    alt="{{ wordmark_alt | escape }}"
+    width="{{ wordmark_width }}"
+    height="{{ wordmark_height }}"
+    loading="eager"
+  >
+{%- endif -%}

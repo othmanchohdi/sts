@@ -3,58 +3,60 @@
     max-width: 1000px;
   }
   .ssland-science-head {
-    max-width: 640px;
-    margin-bottom: 34px;
+    max-width: 680px;
+    margin-bottom: 32px;
   }
   .ssland-science-heading {
     font-family: var(--ssl-font-display);
-    font-size: clamp(28px, 3.6vw, 44px);
-    line-height: 1.05;
-    font-weight: 300;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1;
+    font-weight: 400;
     letter-spacing: normal;
     margin: 0 0 16px;
     text-wrap: balance;
-    color: #111214;
+    color: var(--ssl-ink);
   }
   .ssland-science-subcopy {
     margin: 0;
-    font-size: 16px;
-    line-height: 1.6;
+    max-width: 62ch;
+    font-size: 18px;
+    line-height: 1.5;
     font-weight: 400;
-    color: #50504c;
+    color: var(--ssl-ink-muted);
   }
   .ssland-science-stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 14px;
-    margin-bottom: 26px;
+    gap: 16px;
+    margin-bottom: 32px;
   }
   .ssland-stat-card {
-    padding: 24px 22px;
+    padding: 24px;
     border-radius: var(--ssl-radius-card);
-    background: #ffffff;
-    border: 1px solid #d9d9d5;
+    background: var(--ssl-surface);
+    border-top: 2px solid var(--ssl-gold-line);
   }
   .ssland-stat-value {
     font-family: var(--ssl-font-display);
-    font-size: clamp(26px, 3vw, 32px);
-    font-weight: 300;
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.1;
+    font-weight: 400;
     letter-spacing: normal;
     margin-bottom: 8px;
-    color: #111214;
+    color: var(--ssl-ink);
   }
   .ssland-stat-label {
     font-size: 14px;
     line-height: 1.5;
     font-weight: 400;
-    color: #50504c;
+    color: var(--ssl-ink-muted);
   }
   .ssland-science-disclaimer {
-    margin: 22px 0 0;
+    margin: 24px 0 0;
     font-size: 13px;
     line-height: 1.5;
     font-weight: 400;
-    color: #50504c;
+    color: var(--ssl-ink-muted);
   }
 {% endstylesheet %}
 
@@ -92,7 +94,7 @@
     {%- endif %}
   </style>
 {%- endif -%}
-<section class="ssland-light-section section-{{ section.id }}">
+<section class="ssland-ground--{{ section.settings.ground | default: 'aluminum' }} section-{{ section.id }}">
   <div class="ssland-section-inner ssland-science-inner">
 
     <div class="ssland-science-head">
@@ -156,13 +158,26 @@
         "type": "richtext",
         "id": "subcopy",
         "label": "Subcopy",
-        "default": "<p>Short answer: the composition and the hydrogen concentration are measured facts. The biology is an active research area, and we'd rather say that than overstate it.</p>"
+        "default": "<p>Short answer: what is in the can is a fact. What molecular hydrogen does in people is an active research area, and we'd rather say that than overstate it.</p>"
       },
       {
         "type": "text",
         "id": "disclaimer",
         "label": "Disclaimer",
         "default": "These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."
+      },
+      {
+        "type": "select",
+        "id": "ground",
+        "label": "Ground",
+        "info": "Alternate grounds down the page. Never more than two dark bands in a row. Dawn is for people and ritual only, never science or claims.",
+        "options": [
+          { "value": "ink", "label": "Ink (dark)" },
+          { "value": "paper", "label": "Paper" },
+          { "value": "aluminum", "label": "Aluminum" },
+          { "value": "dawn", "label": "Dawn (people and ritual)" }
+        ],
+        "default": "aluminum"
       },
       { "type": "header", "content": "Colors" },
       { "type": "paragraph", "content": "Leave blank to use the theme's default Star Sweat colors." },
@@ -181,13 +196,13 @@
             "type": "text",
             "id": "value",
             "label": "Value",
-            "default": "2.2 ppm"
+            "default": "12 oz"
           },
           {
             "type": "text",
             "id": "label",
             "label": "Label",
-            "default": "Minimum dissolved H₂, independently tested per run"
+            "default": "One sealed aluminum can, one a day"
           }
         ]
       },
@@ -214,9 +229,9 @@
       {
         "name": "SS Landing: Science",
         "blocks": [
-          { "type": "stat", "settings": { "value": "2.2 ppm", "label": "Minimum dissolved H₂, independently tested per run" } },
-          { "type": "stat", "settings": { "value": "Aluminum", "label": "The only packaging that holds hydrogen to the shelf" } },
-          { "type": "stat", "settings": { "value": "USA", "label": "Copacked domestically, chosen for H₂ retention" } },
+          { "type": "stat", "settings": { "value": "12 oz", "label": "One sealed aluminum can, one a day" } },
+          { "type": "stat", "settings": { "value": "In testing", "label": "Finished-can hydrogen results publish here, with the method" } },
+          { "type": "stat", "settings": { "value": "USA", "label": "Copacked in the United States" } },
           { "type": "qa", "settings": { "question": "What molecular hydrogen actually is", "answer": "<p>H₂ is two hydrogen atoms bound together — the smallest, lightest molecule in existence. Dissolve it into water under pressure and you have hydrogen water. The water doesn't change; what changes is that a measurable amount of hydrogen gas is now in it. It's volatile and escapes quickly, which is why packaging decides whether any of it reaches you.</p>" } },
           { "type": "qa", "settings": { "question": "What the research does and doesn't show", "answer": "<p>Molecular hydrogen has been the subject of a few hundred published papers, most of them small and early. Researchers are still establishing what it does in people, at what dose, over what timeframe. We're not going to tell you it fixes anything. When our own results are in and reviewed, they go on this page with the methodology attached.</p>" } },
           { "type": "qa", "settings": { "question": "Gold and platinum, and why they're here", "answer": "<p>Both are present as trace colloidal elements — suspended particles, not dissolved salts. They're part of the Elemental Water formulation. Specific concentrations and the sourcing detail drop in here once we're cleared to publish them.</p>" } }

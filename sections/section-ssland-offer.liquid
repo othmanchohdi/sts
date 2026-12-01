@@ -8,36 +8,34 @@
 {% stylesheet %}
   .ssland-offer {
     position: relative;
-    border-top: 1px solid var(--ssl-hairline);
-    background: var(--ssl-base);
   }
   .ssland-offer-head {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 22px;
+    gap: 24px;
     align-items: end;
-    margin-bottom: 32px;
+    margin-bottom: 48px;
   }
   .ssland-offer-heading {
     font-family: var(--ssl-font-display);
-    font-size: clamp(28px, 3.6vw, 44px);
-    line-height: 1.05;
-    font-weight: 300;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1;
+    font-weight: 400;
     letter-spacing: normal;
     margin: 0;
     text-wrap: balance;
   }
   .ssland-offer-subcopy {
     margin: 0;
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 18px;
+    line-height: 1.5;
     font-weight: 400;
     color: var(--ssl-ink-muted);
   }
   .ssland-offer-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 16px;
   }
   .ssland-offer-card-head {
     display: flex;
@@ -53,10 +51,9 @@
     gap: 13px;
   }
   .ssland-offer-card-title {
-    font-family: var(--ssl-font-display);
+    font-family: var(--ssl-font-body);
     font-size: 20px;
-    font-weight: 400;
-    letter-spacing: normal;
+    font-weight: 600;
   }
   .ssland-offer-price-row {
     display: flex;
@@ -66,33 +63,34 @@
   }
   .ssland-offer-price {
     font-family: var(--ssl-font-display);
-    font-size: clamp(32px, 3.4vw, 42px);
-    font-weight: 300;
+    font-size: clamp(32px, 3.4vw, 44px);
+    text-transform: uppercase;
+    font-weight: 400;
     letter-spacing: normal;
-    color: var(--ssl-solar-text);
+    color: var(--ssl-ink);
   }
   .ssland-offer-percan {
-    font-family: var(--ssl-font-mono);
+    font-family: var(--ssl-font-body);
     font-size: 13px;
-    letter-spacing: 0.04em;
+    font-weight: 600;
   }
   .ssland-offer-card[data-ssland-plan-option='sub'] .ssland-offer-percan {
-    color: var(--ssl-signal);
+    color: var(--ssl-accent);
   }
   .ssland-offer-card[data-ssland-plan-option='once'] .ssland-offer-percan {
     color: var(--ssl-ink-muted);
   }
   .ssland-offer-note {
-    font-family: var(--ssl-font-mono);
-    font-size: 12px;
-    letter-spacing: 0.04em;
+    font-family: var(--ssl-font-body);
+    font-size: 13px;
     color: var(--ssl-ink-muted);
-    margin: 7px 0 20px;
+    margin: 8px 0 24px;
+    font-weight: 600;
   }
   .ssland-offer-features {
     display: grid;
-    gap: 10px;
-    font-size: 15px;
+    gap: 8px;
+    font-size: 16px;
     font-weight: 400;
   }
   .ssland-offer-card[data-ssland-plan-option='sub'] .ssland-offer-features {
@@ -110,7 +108,7 @@
     opacity: 0.4;
   }
   .ssland-offer-card[data-ssland-plan-option='sub'] .ssland-offer-feature--yes span:first-child {
-    color: var(--ssl-violet);
+    color: var(--ssl-accent);
   }
   .ssland-offer-card[data-ssland-plan-option='once'] .ssland-offer-feature--yes span:first-child {
     color: var(--ssl-control-border);
@@ -119,8 +117,8 @@
     flex-shrink: 0;
   }
   .ssland-offer-once-note {
-    margin-top: 22px;
-    padding: 18px;
+    margin-top: 24px;
+    padding: 16px;
     border-radius: var(--ssl-radius-card);
     border: 1px dashed var(--ssl-control-border);
     font-size: 13px;
@@ -130,14 +128,14 @@
   }
   .ssland-offer-footer {
     max-width: 620px;
-    margin: 26px auto 0;
+    margin: 32px auto 0;
     text-align: center;
   }
   .ssland-offer-footer .ssland-btn-gold {
     width: 100%;
   }
   .ssland-offer-disclaimer {
-    margin: 14px 0 0;
+    margin: 16px 0 0;
     font-size: 13px;
     line-height: 1.55;
     font-weight: 400;
@@ -179,7 +177,7 @@
     {%- endif %}
   </style>
 {%- endif -%}
-<section id="offer" class="ssland-offer section-{{ section.id }}">
+<section id="offer" class="ssland-offer ssland-ground--{{ section.settings.ground | default: 'ink' }} section-{{ section.id }}">
   <div class="ssland-section-inner">
 
     <div class="ssland-offer-head">
@@ -243,11 +241,11 @@
           {%- endfor -%}
         </div>
         {%- if section.settings.founding_badge_label != blank -%}
-          <div class="ssland-founding-badge" style="margin-top: 22px;">
-            <div style="font-family: var(--ssl-font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ssl-violet); margin-bottom: 11px;">
+          <div class="ssland-founding-badge" style="margin-top: 24px;">
+            <div class="ssland-founding-badge-label">
               {{ section.settings.founding_badge_label }}
             </div>
-            <div style="display: grid; gap: 8px; font-size: 14px; line-height: 1.5; font-weight: 400; color: var(--ssl-ink-muted);">
+            <div class="ssland-founding-badge-items">
               {%- assign founding_badge_lines = section.settings.founding_badge_items | split: "\n" -%}
               {%- for line in founding_badge_lines -%}
                 {%- assign line = line | strip -%}
@@ -457,6 +455,19 @@
         "id": "disclaimer",
         "label": "Disclaimer",
         "default": "Cancel anytime in two clicks. Cans can't be returned once shipped, so the first box is the only commitment."
+      },
+      {
+        "type": "select",
+        "id": "ground",
+        "label": "Ground",
+        "info": "Alternate grounds down the page. Never more than two dark bands in a row. Dawn is for people and ritual only, never science or claims.",
+        "options": [
+          { "value": "ink", "label": "Ink (dark)" },
+          { "value": "paper", "label": "Paper" },
+          { "value": "aluminum", "label": "Aluminum" },
+          { "value": "dawn", "label": "Dawn (people and ritual)" }
+        ],
+        "default": "ink"
       },
       { "type": "header", "content": "Colors" },
       { "type": "paragraph", "content": "Leave blank to use the theme's default Star Sweat colors." },
