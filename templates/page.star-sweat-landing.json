@@ -22,7 +22,8 @@
           "type": "marquee_item",
           "settings": {
             "text": "Drink the water of the future",
-            "style": "accent"
+            "style": "accent",
+            "subs_only": false
           }
         },
         "marquee_2": {
@@ -37,7 +38,8 @@
           "type": "marquee_item",
           "settings": {
             "text": "Replenish your star",
-            "style": "plain"
+            "style": "plain",
+            "subs_only": false
           }
         }
       },
@@ -51,7 +53,13 @@
         "logo_text": "Star Sweat",
         "nav_label": "Elemental Water",
         "cta_label": "Get Star Sweat",
-        "cta_url": "shopify://collections/frontpage"
+        "cta_url": "shopify://collections/frontpage",
+        "ground": "ink",
+        "color_background": "",
+        "color_heading": "",
+        "color_text": "",
+        "color_text_muted": "",
+        "color_button_text": ""
       }
     },
     "ssland_hero": {
@@ -96,10 +104,24 @@
         "price_per_can": "$3.19 / can",
         "compare_price": "$119.70 one-time",
         "note_text": "Free shipping · skip or cancel anytime",
+        "once_price_label": "30-pack, one-time",
+        "once_price": "$119.70",
+        "once_price_per_can": "$3.99 / can",
+        "once_note_text": "Shipping $10 · no renewal",
         "primary_cta_label": "Get Star Sweat",
         "primary_cta_url": "",
         "secondary_cta_label": "See why",
-        "secondary_cta_url": ""
+        "secondary_cta_url": "",
+        "main_image": "shopify://shop_images/5.png",
+        "ground": "ink",
+        "bg_image_mobile": "shopify://shop_images/Star_Sweat_Dawn.jpg",
+        "bg_overlay_color": "#15131a",
+        "bg_overlay_opacity": 30,
+        "color_background": "",
+        "color_heading": "",
+        "color_text": "",
+        "color_text_muted": "",
+        "color_button_text": ""
       }
     },
     "ssland_benefits": {
@@ -161,7 +183,15 @@
         "eyebrow": "Why Star Sweat",
         "heading": "Your water hasn’t changed in a while. Ours did.",
         "subcopy": "<p>Water is the most basic thing we take in, and it hasn't changed in a very long time. So we started there: purified water with molecular hydrogen, magnesium, and trace gold and platinum.</p>",
-        "disclaimer": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."
+        "disclaimer": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
+        "ground": "paper",
+        "bg_overlay_color": "#15131a",
+        "bg_overlay_opacity": 30,
+        "color_background": "",
+        "color_heading": "",
+        "color_text": "",
+        "color_text_muted": "",
+        "color_button_text": ""
       }
     },
     "ssland_comparison": {
@@ -206,7 +236,15 @@
       "name": "Comparison",
       "settings": {
         "eyebrow": "The difference",
-        "heading": "Three waters, side by side."
+        "heading": "Three waters, side by side.",
+        "ground": "aluminum",
+        "bg_overlay_color": "#15131a",
+        "bg_overlay_opacity": 30,
+        "color_background": "",
+        "color_heading": "",
+        "color_text": "",
+        "color_text_muted": "",
+        "color_button_text": ""
       }
     },
     "ssland_formula": {
@@ -274,7 +312,15 @@
       "settings": {
         "eyebrow": "The formula",
         "heading": "What is in the can.",
-        "subcopy": "Read the whole label in ten seconds. That's the point."
+        "subcopy": "Read the whole label in ten seconds. That's the point.",
+        "ground": "ink",
+        "bg_overlay_color": "#15131a",
+        "bg_overlay_opacity": 30,
+        "color_background": "",
+        "color_heading": "",
+        "color_text": "",
+        "color_text_muted": "",
+        "color_button_text": ""
       }
     },
     "ssland_how_it_works": {
@@ -322,7 +368,15 @@
       "name": "How it works",
       "settings": {
         "eyebrow": "How it works",
-        "heading": "Open. Drink. Repeat tomorrow."
+        "heading": "Open. Drink. Repeat tomorrow.",
+        "ground": "paper",
+        "bg_overlay_color": "#15131a",
+        "bg_overlay_opacity": 30,
+        "color_background": "",
+        "color_heading": "",
+        "color_text": "",
+        "color_text_muted": "",
+        "color_button_text": ""
       }
     },
     "ssland_ritual": {
@@ -361,7 +415,15 @@
         "heading": "One can. One ritual. Every day.",
         "subcopy": "Not a case in the garage. A month of mornings, already decided.",
         "hero_label": "Morning",
-        "hero_caption": "Before the inbox, before the noise."
+        "hero_caption": "Before the inbox, before the noise.",
+        "ground": "dawn",
+        "bg_overlay_color": "#15131a",
+        "bg_overlay_opacity": 30,
+        "color_background": "",
+        "color_heading": "",
+        "color_text": "",
+        "color_text_muted": "",
+        "color_button_text": ""
       }
     },
     "ssland_testimonials": {
@@ -402,7 +464,15 @@
       ],
       "name": "Testimonials",
       "settings": {
-        "heading": "What early drinkers say"
+        "heading": "What early drinkers say",
+        "ground": "ink",
+        "bg_overlay_color": "#15131a",
+        "bg_overlay_opacity": 30,
+        "color_background": "",
+        "color_heading": "",
+        "color_text": "",
+        "color_text_muted": "",
+        "color_button_text": ""
       }
     },
     "ssland_science": {
@@ -464,7 +534,15 @@
         "eyebrow": "The science",
         "heading": "Is it actually backed by anything?",
         "subcopy": "<p>Short answer: what is in the can is a fact. What molecular hydrogen does in people is an active research area, and we'd rather say that than overstate it.</p>",
-        "disclaimer": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease."
+        "disclaimer": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
+        "ground": "aluminum",
+        "bg_overlay_color": "#15131a",
+        "bg_overlay_opacity": 30,
+        "color_background": "",
+        "color_heading": "",
+        "color_text": "",
+        "color_text_muted": "",
+        "color_button_text": ""
       }
     },
     "ssland_offer": {
@@ -488,9 +566,19 @@
         "once_note": "One 30-pack, shipping $10",
         "once_features": "+ One box, no renewal\n+ $129.70 delivered\n- No locked price\n- No founding member batch number",
         "once_note_box": "Good if you want to taste it first. You can switch to a subscription later at the going rate.",
+        "once_only_subcopy": "One 30-pack, thirty cans. Order once, no renewal.",
+        "once_only_disclaimer": "Cans can't be returned once shipped.",
         "cta_label_sub": "Get Star Sweat — $95.76 / month",
         "cta_label_once": "Get one 30-pack — $119.70",
-        "disclaimer": "Cancel anytime in two clicks. Cans can't be returned once shipped, so the first box is the only commitment."
+        "disclaimer": "Cancel anytime in two clicks. Cans can't be returned once shipped, so the first box is the only commitment.",
+        "ground": "ink",
+        "bg_overlay_color": "#15131a",
+        "bg_overlay_opacity": 30,
+        "color_background": "",
+        "color_heading": "",
+        "color_text": "",
+        "color_text_muted": "",
+        "color_button_text": ""
       }
     },
     "ssland_faq": {
@@ -500,35 +588,40 @@
           "type": "faq",
           "settings": {
             "question": "What is Elemental Water?",
-            "answer": "<p>Purified water with molecular hydrogen, magnesium, and trace gold and platinum, in a sealed 12 oz can. It is sold as a dietary supplement, made for one can a day.</p>"
+            "answer": "<p>Purified water with molecular hydrogen, magnesium, and trace gold and platinum, in a sealed 12 oz can. It is sold as a dietary supplement, made for one can a day.</p>",
+            "subs_only": false
           }
         },
         "f2": {
           "type": "faq",
           "settings": {
             "question": "How is it different from other hydrogen water?",
-            "answer": "<p>Most hydrogen water is a tablet you drop in a glass, a machine on a counter, or a pouch. Ours is sealed in an aluminum can, and we'll publish finished-can test results here, with the method, once they're in. It also adds magnesium and trace gold and platinum.</p>"
+            "answer": "<p>Most hydrogen water is a tablet you drop in a glass, a machine on a counter, or a pouch. Ours is sealed in an aluminum can, and we'll publish finished-can test results here, with the method, once they're in. It also adds magnesium and trace gold and platinum.</p>",
+            "subs_only": false
           }
         },
         "f3": {
           "type": "faq",
           "settings": {
             "question": "How much hydrogen is in each can?",
-            "answer": "<p>We'll publish a number once our own finished cans have been tested, not before. The results and the method will go on this page.</p>"
+            "answer": "<p>We'll publish a number once our own finished cans have been tested, not before. The results and the method will go on this page.</p>",
+            "subs_only": false
           }
         },
         "f4": {
           "type": "faq",
           "settings": {
             "question": "Does it taste different?",
-            "answer": "<p>No. It tastes like plain water. No flavor, no fizz.</p>"
+            "answer": "<p>No. It tastes like plain water. No flavor, no fizz.</p>",
+            "subs_only": false
           }
         },
         "f5": {
           "type": "faq",
           "settings": {
             "question": "How should I drink and store it?",
-            "answer": "<p>One can a day, cold. Store sealed cans cool and out of direct sun. Once open, finish within about 30 minutes, before the hydrogen escapes.</p>"
+            "answer": "<p>One can a day, cold. Store sealed cans cool and out of direct sun. Once open, finish within about 30 minutes, before the hydrogen escapes.</p>",
+            "subs_only": false
           }
         },
         "f6": {
@@ -551,7 +644,8 @@
           "type": "faq",
           "settings": {
             "question": "What does shipping cost, and where is it made?",
-            "answer": "<p>Subscriptions ship free, every order. One-time orders are $10. Made in the United States.</p>"
+            "answer": "<p>Subscriptions ship free, every order. One-time orders are $10. Made in the United States.</p>",
+            "subs_only": false
           }
         }
       },
@@ -567,7 +661,15 @@
       ],
       "name": "FAQ",
       "settings": {
-        "heading": "Questions, answered"
+        "heading": "Questions, answered",
+        "ground": "paper",
+        "bg_overlay_color": "#15131a",
+        "bg_overlay_opacity": 30,
+        "color_background": "",
+        "color_heading": "",
+        "color_text": "",
+        "color_text_muted": "",
+        "color_button_text": ""
       }
     },
     "ssland_founder": {
@@ -577,7 +679,15 @@
         "eyebrow": "From Earth to Mars",
         "heading": "We're made of the same elements as everything out there.",
         "body": "<p>Star Sweat exists because the one thing every human takes in every single day — water — is the one thing nobody had bothered to engineer. Wherever people go next, they carry that problem with them.</p><p>I had a version of this on the market before. The copacker couldn't hold the hydrogen in the can, and shipping water that had already lost the one thing it was sold for wasn't something I could keep doing. So I stopped.</p><p>This is the restart. We're testing finished cans now, and the results go where you can see them, with the method attached. That's the standard.</p>",
-        "signature": "Mark Ragno — Founder, Star Sweat"
+        "signature": "Mark Ragno — Founder, Star Sweat",
+        "ground": "dawn",
+        "bg_overlay_color": "#15131a",
+        "bg_overlay_opacity": 30,
+        "color_background": "",
+        "color_heading": "",
+        "color_text": "",
+        "color_text_muted": "",
+        "color_button_text": ""
       }
     },
     "ssland_final_cta": {
@@ -594,7 +704,15 @@
         "once_price": "$119.70",
         "once_subtext": "$3.99 / can · $10 shipping",
         "cta_label_sub": "Get Star Sweat — $95.76 / month",
-        "cta_label_once": "Get one 30-pack — $119.70"
+        "cta_label_once": "Get one 30-pack — $119.70",
+        "ground": "ink",
+        "bg_overlay_color": "#15131a",
+        "bg_overlay_opacity": 30,
+        "color_background": "",
+        "color_heading": "",
+        "color_text": "",
+        "color_text_muted": "",
+        "color_button_text": ""
       }
     },
     "ssland_footer": {
@@ -603,7 +721,15 @@
       "settings": {
         "logo_text": "Star Sweat",
         "legal_text": "Star Sweat, LLC. Elemental Water is purified water sold as a dietary supplement. These statements have not been evaluated by the Food and Drug Administration and this product is not intended to diagnose, treat, cure, or prevent any disease. Cans cannot be returned once shipped.",
-        "subscription_legal_text": "Subscriptions renew every 30 days and can be skipped, paused or cancelled from your account at any time."
+        "subscription_legal_text": "Subscriptions renew every 30 days and can be skipped, paused or cancelled from your account at any time.",
+        "ground": "ink",
+        "bg_overlay_color": "#15131a",
+        "bg_overlay_opacity": 30,
+        "color_background": "",
+        "color_heading": "",
+        "color_text": "",
+        "color_text_muted": "",
+        "color_button_text": ""
       }
     },
     "ssland_sticky_bar": {
@@ -617,7 +743,13 @@
         "once_price": "$119.70",
         "once_price_per_can": "$3.99 / can",
         "cta_label": "Get Star Sweat",
-        "cta_url": ""
+        "cta_url": "",
+        "ground": "ink",
+        "color_background": "",
+        "color_heading": "",
+        "color_text": "",
+        "color_text_muted": "",
+        "color_button_text": ""
       }
     }
   },
