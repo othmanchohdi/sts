@@ -40,6 +40,16 @@
     max-width: 560px;
     margin: 0 auto 24px;
   }
+  .ssland-final-cta-minis--single {
+    max-width: 280px;
+  }
+  .ssland-final-cta-minis--single .ssland-mini-plan-card {
+    cursor: default;
+    text-align: center;
+  }
+  .ssland-final-cta-minis--single .ssland-mini-plan-card .ssland-final-cta-mini-label {
+    color: var(--ssl-accent);
+  }
   .ssland-final-cta-mini-label {
     font-family: var(--ssl-font-body);
     font-size: 13px;
@@ -106,7 +116,8 @@
     {%- endif %}
   </style>
 {%- endif -%}
-<section class="ssland-final-cta ssland-ground--{{ section.settings.ground | default: 'ink' }} section-{{ section.id }}">
+<section class="ssland-final-cta ssland-ground--{{ section.settings.ground | default: 'ink' }} section-{{ section.id }}{% if section.settings.bg_image != blank or section.settings.bg_image_mobile != blank %} ssland-has-bg{% endif %}">
+  {%- render 'ssland-section-bg', section: section -%}
   <div class="ssland-final-cta-inner">
     <h2 class="ssland-final-cta-heading ssland-font-display">{{ section.settings.heading }}</h2>
     {%- if section.settings.story_line != blank -%}
@@ -116,20 +127,27 @@
       <div class="ssland-final-cta-subcopy">{{ section.settings.subcopy }}</div>
     {%- endif -%}
 
-    <div class="ssland-final-cta-minis">
+    {%- assign subs_on = settings.ssland_subscriptions_enabled -%}
+    <div class="ssland-final-cta-minis{% unless subs_on %} ssland-final-cta-minis--single{% endunless %}">
+      {%- if subs_on -%}
       <div class="ssland-mini-plan-card" data-ssland-plan-option="sub" data-ssland-plan-trigger="sub" role="button" tabindex="0">
         <div class="ssland-final-cta-mini-label">{{ section.settings.sub_label }}</div>
         <div class="ssland-final-cta-mini-price">{{ section.settings.sub_price }}</div>
         <div class="ssland-final-cta-mini-sub">{{ section.settings.sub_subtext }}</div>
       </div>
-      <div class="ssland-mini-plan-card" data-ssland-plan-option="once" data-ssland-plan-trigger="once" role="button" tabindex="0">
+      {%- endif -%}
+      <div
+        class="ssland-mini-plan-card"
+        data-ssland-plan-option="once"
+        {%- if subs_on %} data-ssland-plan-trigger="once" role="button" tabindex="0"{% endif %}
+      >
         <div class="ssland-final-cta-mini-label">{{ section.settings.once_label }}</div>
         <div class="ssland-final-cta-mini-price">{{ section.settings.once_price }}</div>
         <div class="ssland-final-cta-mini-sub">{{ section.settings.once_subtext }}</div>
       </div>
     </div>
 
-    <button type="button" class="ssland-btn-gold ssland-final-cta-button" data-ssland-plan-trigger="sub">
+    <button type="button" class="ssland-btn-gold ssland-final-cta-button" data-ssland-plan-trigger="{% if subs_on %}sub{% else %}once{% endif %}">
       <span data-ssland-show="sub">{{ section.settings.cta_label_sub }}</span>
       <span data-ssland-show="once">{{ section.settings.cta_label_once }}</span>
     </button>
@@ -163,6 +181,10 @@
       {
         "type": "header",
         "content": "Subscribe mini card"
+      },
+      {
+        "type": "paragraph",
+        "content": "Hidden when subscriptions are off (Theme settings > Star Sweat landing)."
       },
       {
         "type": "text",
@@ -233,6 +255,12 @@
         ],
         "default": "ink"
       },
+      { "type": "header", "content": "Background image" },
+      { "type": "paragraph", "content": "Optional full-bleed photo behind the section. Set the focal point on the image to control the crop. The ground above still sets the text colors: use Ink for dark photos, Paper or Dawn for light ones." },
+      { "type": "image_picker", "id": "bg_image", "label": "Background image" },
+      { "type": "image_picker", "id": "bg_image_mobile", "label": "Mobile background image", "info": "Optional. Used on screens under 750px. Portrait images work best." },
+      { "type": "color", "id": "bg_overlay_color", "label": "Overlay color", "default": "#15131a" },
+      { "type": "range", "id": "bg_overlay_opacity", "label": "Overlay opacity", "info": "Darken or lighten the photo so text stays readable.", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 30 },
       { "type": "header", "content": "Colors" },
       { "type": "paragraph", "content": "Leave blank to use the theme's default Star Sweat colors." },
       { "type": "color", "id": "color_background", "label": "Background color" },

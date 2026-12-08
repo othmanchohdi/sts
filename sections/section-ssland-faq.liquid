@@ -48,12 +48,16 @@
     {%- endif %}
   </style>
 {%- endif -%}
-<section class="ssland-faq-section ssland-ground--{{ section.settings.ground | default: 'paper' }} section-{{ section.id }}">
+<section class="ssland-faq-section ssland-ground--{{ section.settings.ground | default: 'paper' }} section-{{ section.id }}{% if section.settings.bg_image != blank or section.settings.bg_image_mobile != blank %} ssland-has-bg{% endif %}">
+  {%- render 'ssland-section-bg', section: section -%}
   <div class="ssland-section-inner ssland-faq-inner">
 
     <h2 class="ssland-faq-heading ssland-font-display">{{ section.settings.heading }}</h2>
 
     {%- for block in section.blocks -%}
+      {%- if block.settings.subs_only and settings.ssland_subscriptions_enabled != true -%}
+        {%- continue -%}
+      {%- endif -%}
       <details class="ssland-faq-item" {{ block.shopify_attributes }}>
         <summary class="ssland-faq-summary">
           {{ block.settings.question }}
@@ -90,6 +94,12 @@
         ],
         "default": "paper"
       },
+      { "type": "header", "content": "Background image" },
+      { "type": "paragraph", "content": "Optional full-bleed photo behind the section. Set the focal point on the image to control the crop. The ground above still sets the text colors: use Ink for dark photos, Paper or Dawn for light ones." },
+      { "type": "image_picker", "id": "bg_image", "label": "Background image" },
+      { "type": "image_picker", "id": "bg_image_mobile", "label": "Mobile background image", "info": "Optional. Used on screens under 750px. Portrait images work best." },
+      { "type": "color", "id": "bg_overlay_color", "label": "Overlay color", "default": "#15131a" },
+      { "type": "range", "id": "bg_overlay_opacity", "label": "Overlay opacity", "info": "Darken or lighten the photo so text stays readable.", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 30 },
       { "type": "header", "content": "Colors" },
       { "type": "paragraph", "content": "Leave blank to use the theme's default Star Sweat colors." },
       { "type": "color", "id": "color_background", "label": "Background color" },
@@ -114,6 +124,13 @@
             "id": "answer",
             "label": "Answer",
             "default": "<p>Purified water with molecular hydrogen, magnesium, and trace gold and platinum, in a sealed 12 oz can. It is sold as a dietary supplement.</p>"
+          },
+          {
+            "type": "checkbox",
+            "id": "subs_only",
+            "label": "Only show when subscriptions are on",
+            "info": "Theme settings > Star Sweat landing > Enable subscriptions.",
+            "default": false
           }
         ]
       }
@@ -127,8 +144,8 @@
           { "type": "faq", "settings": { "question": "How much hydrogen is in each can?", "answer": "<p>We'll publish a number once our own finished cans have been tested, not before. The results and the method will go on this page.</p>" } },
           { "type": "faq", "settings": { "question": "Does it taste different?", "answer": "<p>No. It tastes like plain water. No flavor, no fizz.</p>" } },
           { "type": "faq", "settings": { "question": "How should I drink and store it?", "answer": "<p>One can a day, cold. Store sealed cans cool and out of direct sun. Once open, finish within about 30 minutes, before the hydrogen escapes.</p>" } },
-          { "type": "faq", "settings": { "question": "How does the subscription work?", "answer": "<p>One 30-pack ships monthly at $95.76 with free shipping, renewing every 30 days. Skip, pause or change frequency from your account. We email before each charge.</p>" } },
-          { "type": "faq", "settings": { "question": "Can I cancel anytime?", "answer": "<p>Yes — two clicks in your account, including before your second box. No email, no phone call. Cans already shipped can't be returned.</p>" } },
+          { "type": "faq", "settings": { "subs_only": true, "question": "How does the subscription work?", "answer": "<p>One 30-pack ships monthly at $95.76 with free shipping, renewing every 30 days. Skip, pause or change frequency from your account. We email before each charge.</p>" } },
+          { "type": "faq", "settings": { "subs_only": true, "question": "Can I cancel anytime?", "answer": "<p>Yes — two clicks in your account, including before your second box. No email, no phone call. Cans already shipped can't be returned.</p>" } },
           { "type": "faq", "settings": { "question": "What does shipping cost, and where is it made?", "answer": "<p>Subscriptions ship free, every order. One-time orders are $10. Made in the United States.</p>" } }
         ]
       }

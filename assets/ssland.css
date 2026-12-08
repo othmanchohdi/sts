@@ -511,3 +511,34 @@ html[data-ssland-plan='once'] [data-ssland-plan-option='once'] .ssland-plan-dot 
   height: 100%;
   background: var(--ssl-surface);
 }
+
+/* ── Section background image ──
+   Any section can take a full-bleed photo (snippets/ssland-section-bg.liquid).
+   The photo sits on z-index -1 inside an isolated stacking context, so it
+   paints above the ground color but under every child, with no changes to
+   the section's own markup. The ground still sets the type colors, so pick
+   Ink for dark photos and Paper or Dawn for light ones. */
+.ssland-has-bg {
+  position: relative;
+  isolation: isolate;
+}
+.ssland-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ssland-bg picture {
+  display: contents;
+}
+#ssland-page .ssland-bg-image {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.ssland-bg-overlay {
+  position: absolute;
+  inset: 0;
+}

@@ -29,7 +29,8 @@
           "type": "marquee_item",
           "settings": {
             "text": "Free shipping on subscriptions",
-            "style": "silver"
+            "style": "silver",
+            "subs_only": true
           }
         },
         "marquee_3": {
@@ -534,14 +535,16 @@
           "type": "faq",
           "settings": {
             "question": "How does the subscription work?",
-            "answer": "<p>One 30-pack ships monthly at $95.76 with free shipping, renewing every 30 days. Skip, pause or change frequency from your account. We email before each charge.</p>"
+            "answer": "<p>One 30-pack ships monthly at $95.76 with free shipping, renewing every 30 days. Skip, pause or change frequency from your account. We email before each charge.</p>",
+            "subs_only": true
           }
         },
         "f7": {
           "type": "faq",
           "settings": {
             "question": "Can I cancel anytime?",
-            "answer": "<p>Yes — two clicks in your account, including before your second box. No email, no phone call. Cans already shipped can't be returned.</p>"
+            "answer": "<p>Yes — two clicks in your account, including before your second box. No email, no phone call. Cans already shipped can't be returned.</p>",
+            "subs_only": true
           }
         },
         "f8": {
@@ -599,7 +602,8 @@
       "name": "Footer",
       "settings": {
         "logo_text": "Star Sweat",
-        "legal_text": "Star Sweat, LLC. Elemental Water is purified water sold as a dietary supplement. These statements have not been evaluated by the Food and Drug Administration and this product is not intended to diagnose, treat, cure, or prevent any disease. Cans cannot be returned once shipped. Subscriptions renew every 30 days and can be skipped, paused or cancelled from your account at any time."
+        "legal_text": "Star Sweat, LLC. Elemental Water is purified water sold as a dietary supplement. These statements have not been evaluated by the Food and Drug Administration and this product is not intended to diagnose, treat, cure, or prevent any disease. Cans cannot be returned once shipped.",
+        "subscription_legal_text": "Subscriptions renew every 30 days and can be skipped, paused or cancelled from your account at any time."
       }
     },
     "ssland_sticky_bar": {

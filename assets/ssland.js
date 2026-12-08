@@ -2,12 +2,16 @@
  * Star Sweat Landing — subscribe vs. buy-once plan toggle.
  * All visual state driven by a single `data-ssland-plan` attribute on
  * <html> (see ssland.css attribute selectors). This just owns the value.
+ * When subscriptions are turned off in theme settings, the layout sets
+ * data-ssland-subs="off" and the plan stays locked to 'once'.
  */
 (function () {
   var STORAGE_KEY = 'ss-plan';
   var root = document.documentElement;
+  var subsOff = root.getAttribute('data-ssland-subs') === 'off';
 
   function applyPlan(plan) {
+    if (subsOff) plan = 'once';
     if (plan !== 'sub' && plan !== 'once') plan = 'sub';
     root.setAttribute('data-ssland-plan', plan);
     try {

@@ -1,0 +1,71 @@
+{% doc %}
+  Full-bleed background image for a Star Sweat landing section, with an
+  optional mobile image and a tint overlay for text contrast. Renders nothing
+  when no image is set. Place it as the first child of the section root and
+  add the ssland-has-bg class to that root (see ssland.css).
+
+  The image's focal point (set in the Shopify image picker) drives the crop.
+
+  @param {object} section - The section whose bg_* settings are used
+
+  @example
+  {% render 'ssland-section-bg', section: section %}
+{% enddoc %}
+{%- liquid
+  assign bg = section.settings.bg_image
+  assign bg_mobile = section.settings.bg_image_mobile
+  if bg == blank and bg_mobile != blank
+    assign bg = bg_mobile
+    assign bg_mobile = blank
+  endif
+  assign bg_loading = 'lazy'
+  if section.index <= 2
+    assign bg_loading = 'eager'
+  endif
+-%}
+{%- if bg != blank -%}
+  <style>
+    .section-{{ section.id }} .ssland-bg-image {
+      object-position: {{ bg.presentation.focal_point }};
+    }
+    {%- if bg_mobile != blank %}
+    @media (max-width: 749px) {
+      .section-{{ section.id }} .ssland-bg-image {
+        object-position: {{ bg_mobile.presentation.focal_point }};
+      }
+    }
+    {%- endif %}
+  </style>
+  <div class="ssland-bg" aria-hidden="true">
+    <picture>
+      {%- if bg_mobile != blank -%}
+        <source
+          media="(max-width: 749px)"
+          srcset="
+            {{ bg_mobile | image_url: width: 500 }} 500w,
+            {{ bg_mobile | image_url: width: 750 }} 750w,
+            {{ bg_mobile | image_url: width: 1100 }} 1100w,
+            {{ bg_mobile | image_url: width: 1500 }} 1500w
+          "
+          sizes="100vw"
+        >
+      {%- endif -%}
+      {{
+        bg
+        | image_url: width: 3000
+        | image_tag:
+          loading: bg_loading,
+          widths: '750, 1100, 1500, 2000, 2500, 3000',
+          sizes: '100vw',
+          alt: '',
+          class: 'ssland-bg-image'
+      }}
+    </picture>
+    {%- if section.settings.bg_overlay_opacity > 0 -%}
+      <div
+        class="ssland-bg-overlay"
+        style="background-color: {{ section.settings.bg_overlay_color | default: '#15131a' }}; opacity: {{ section.settings.bg_overlay_opacity | divided_by: 100.0 }};"
+      ></div>
+    {%- endif -%}
+  </div>
+{%- endif -%}

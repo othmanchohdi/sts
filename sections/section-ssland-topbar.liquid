@@ -109,6 +109,9 @@
         {%- for i in (1..2) -%}
           <div class="ssland-topbar-marquee-group">
             {%- for block in section.blocks -%}
+              {%- if block.settings.subs_only and settings.ssland_subscriptions_enabled != true -%}
+                {%- continue -%}
+              {%- endif -%}
               <span
                 class="ssland-topbar-marquee-item--{{ block.settings.style }}"
                 {{ block.shopify_attributes }}
@@ -229,6 +232,13 @@
               { "value": "plain", "label": "Quiet text" }
             ],
             "default": "accent"
+          },
+          {
+            "type": "checkbox",
+            "id": "subs_only",
+            "label": "Only show when subscriptions are on",
+            "info": "Theme settings > Star Sweat landing > Enable subscriptions.",
+            "default": false
           }
         ]
       }
@@ -238,7 +248,7 @@
         "name": "SS Landing: Top bar",
         "blocks": [
           { "type": "marquee_item", "settings": { "text": "Drink the water of the future", "style": "accent" } },
-          { "type": "marquee_item", "settings": { "text": "Free shipping on subscriptions", "style": "silver" } },
+          { "type": "marquee_item", "settings": { "text": "Free shipping on subscriptions", "style": "silver", "subs_only": true } },
           { "type": "marquee_item", "settings": { "text": "Replenish your star", "style": "plain" } }
         ]
       }

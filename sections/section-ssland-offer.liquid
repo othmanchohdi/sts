@@ -1,7 +1,9 @@
 {% comment %}
   Feature-list settings (sub_features / once_features) are textareas, one item
   per line. Prefix a line with "+" for a check mark, "-" for an x mark
-  (default: check). Clicking either card or the CTA sets the shared
+  (default: check). With subscriptions off (theme settings), only the Buy Once
+  card renders, without its "-" lines or note box, which compare it against
+  the subscription. Clicking either card or the CTA sets the shared
   [data-ssland-plan] state on <html> — see assets/ssland.js / ssland.css.
 {% endcomment %}
 
@@ -36,6 +38,24 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 16px;
+  }
+  .ssland-offer-cards--single {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+  .ssland-offer-cards--single .ssland-plan-card {
+    cursor: default;
+  }
+  .ssland-offer-cards--single .ssland-plan-dot {
+    display: none;
+  }
+  /* The lone Buy Once card is the offer, not the lesser option. */
+  .ssland-offer-cards--single .ssland-offer-card .ssland-offer-features {
+    color: var(--ssl-ink);
+  }
+  .ssland-offer-cards--single .ssland-offer-card .ssland-offer-percan,
+  .ssland-offer-cards--single .ssland-offer-card .ssland-offer-feature--yes span:first-child {
+    color: var(--ssl-accent);
   }
   .ssland-offer-card-head {
     display: flex;
@@ -177,7 +197,18 @@
     {%- endif %}
   </style>
 {%- endif -%}
-<section id="offer" class="ssland-offer ssland-ground--{{ section.settings.ground | default: 'ink' }} section-{{ section.id }}">
+{%- liquid
+  assign subs_on = settings.ssland_subscriptions_enabled
+  if subs_on
+    assign offer_subcopy = section.settings.subcopy
+    assign offer_disclaimer = section.settings.disclaimer
+  else
+    assign offer_subcopy = section.settings.once_only_subcopy
+    assign offer_disclaimer = section.settings.once_only_disclaimer
+  endif
+-%}
+<section id="offer" class="ssland-offer ssland-ground--{{ section.settings.ground | default: 'ink' }} section-{{ section.id }}{% if section.settings.bg_image != blank or section.settings.bg_image_mobile != blank %} ssland-has-bg{% endif %}">
+  {%- render 'ssland-section-bg', section: section -%}
   <div class="ssland-section-inner">
 
     <div class="ssland-offer-head">
@@ -187,13 +218,14 @@
         {%- endif -%}
         <h2 class="ssland-offer-heading ssland-font-display">{{ section.settings.heading }}</h2>
       </div>
-      {%- if section.settings.subcopy != blank -%}
-        <p class="ssland-offer-subcopy">{{ section.settings.subcopy }}</p>
+      {%- if offer_subcopy != blank -%}
+        <p class="ssland-offer-subcopy">{{ offer_subcopy }}</p>
       {%- endif -%}
     </div>
 
-    <div class="ssland-offer-cards">
+    <div class="ssland-offer-cards{% unless subs_on %} ssland-offer-cards--single{% endunless %}">
 
+      {%- if subs_on -%}
       <div
         class="ssland-plan-card ssland-offer-card"
         data-ssland-plan-option="sub"
@@ -257,13 +289,16 @@
           </div>
         {%- endif -%}
       </div>
+      {%- endif -%}
 
       <div
         class="ssland-plan-card ssland-offer-card"
         data-ssland-plan-option="once"
-        data-ssland-plan-trigger="once"
-        role="button"
-        tabindex="0"
+        {%- if subs_on %}
+          data-ssland-plan-trigger="once"
+          role="button"
+          tabindex="0"
+        {%- endif %}
       >
         <div class="ssland-offer-card-head">
           <div class="ssland-offer-card-head-left">
@@ -280,8 +315,11 @@
           {%- assign once_feature_lines = section.settings.once_features | split: "\n" -%}
           {%- for line in once_feature_lines -%}
             {%- assign line = line | strip -%}
+            {%- assign first_char = line | slice: 0 -%}
+            {%- if first_char == '-' and subs_on != true -%}
+              {%- continue -%}
+            {%- endif -%}
             {%- if line != blank -%}
-              {%- assign first_char = line | slice: 0 -%}
               {%- if first_char == '-' -%}
                 {%- assign is_ok = false -%}
                 {%- assign label = line | slice: 1, 999 | strip -%}
@@ -299,7 +337,7 @@
             {%- endif -%}
           {%- endfor -%}
         </div>
-        {%- if section.settings.once_note_box != blank -%}
+        {%- if subs_on and section.settings.once_note_box != blank -%}
           <div class="ssland-offer-once-note">{{ section.settings.once_note_box }}</div>
         {%- endif -%}
       </div>
@@ -307,12 +345,12 @@
     </div>
 
     <div class="ssland-offer-footer">
-      <button type="button" class="ssland-btn-gold" data-ssland-plan-trigger="sub">
+      <button type="button" class="ssland-btn-gold" data-ssland-plan-trigger="{% if subs_on %}sub{% else %}once{% endif %}">
         <span data-ssland-show="sub">{{ section.settings.cta_label_sub }}</span>
         <span data-ssland-show="once">{{ section.settings.cta_label_once }}</span>
       </button>
-      {%- if section.settings.disclaimer != blank -%}
-        <p class="ssland-offer-disclaimer">{{ section.settings.disclaimer }}</p>
+      {%- if offer_disclaimer != blank -%}
+        <p class="ssland-offer-disclaimer">{{ offer_disclaimer }}</p>
       {%- endif -%}
     </div>
 
@@ -432,7 +470,28 @@
         "type": "text",
         "id": "once_note_box",
         "label": "Note box",
+        "info": "Shown only when subscriptions are on.",
         "default": "Good if you want to taste it first. You can switch to a subscription later at the going rate."
+      },
+      {
+        "type": "header",
+        "content": "When subscriptions are off"
+      },
+      {
+        "type": "paragraph",
+        "content": "Theme settings > Star Sweat landing > Enable subscriptions. When off, only the Buy Once card shows, without its \"-\" feature lines or note box, and these replace the subcopy and disclaimer."
+      },
+      {
+        "type": "text",
+        "id": "once_only_subcopy",
+        "label": "Subcopy",
+        "default": "One 30-pack, thirty cans. Order once, no renewal."
+      },
+      {
+        "type": "text",
+        "id": "once_only_disclaimer",
+        "label": "Disclaimer",
+        "default": "Cans can't be returned once shipped."
       },
       {
         "type": "header",
@@ -469,6 +528,12 @@
         ],
         "default": "ink"
       },
+      { "type": "header", "content": "Background image" },
+      { "type": "paragraph", "content": "Optional full-bleed photo behind the section. Set the focal point on the image to control the crop. The ground above still sets the text colors: use Ink for dark photos, Paper or Dawn for light ones." },
+      { "type": "image_picker", "id": "bg_image", "label": "Background image" },
+      { "type": "image_picker", "id": "bg_image_mobile", "label": "Mobile background image", "info": "Optional. Used on screens under 750px. Portrait images work best." },
+      { "type": "color", "id": "bg_overlay_color", "label": "Overlay color", "default": "#15131a" },
+      { "type": "range", "id": "bg_overlay_opacity", "label": "Overlay opacity", "info": "Darken or lighten the photo so text stays readable.", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 30 },
       { "type": "header", "content": "Colors" },
       { "type": "paragraph", "content": "Leave blank to use the theme's default Star Sweat colors." },
       { "type": "color", "id": "color_background", "label": "Background color" },

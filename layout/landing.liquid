@@ -5,7 +5,14 @@
 {% endcomment %}
 {% comment %}theme-check-disable NestedSnippet{% endcomment %}
 <!doctype html>
-<html class="no-js" lang="{{ request.locale.iso_code }}" data-ssland-plan="sub">
+{%- comment -%}
+  Theme settings > Star Sweat landing > Enable subscriptions. When off, the
+  page is locked to the buy-once plan (data-ssland-subs="off", see ssland.js).
+{%- endcomment -%}
+<html
+  class="no-js"
+  lang="{{ request.locale.iso_code }}"
+  {% if settings.ssland_subscriptions_enabled %}data-ssland-plan="sub"{% else %}data-ssland-plan="once" data-ssland-subs="off"{% endif %}>
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">

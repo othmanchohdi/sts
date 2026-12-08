@@ -3050,5 +3050,17 @@
         "default": true
       }
     ]
+  },
+  {
+    "name": "Star Sweat landing",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "ssland_subscriptions_enabled",
+        "label": "Enable subscriptions",
+        "info": "Off: the landing page sells single purchases only. Subscribe cards, prices and buttons are hidden, along with any FAQ item or marquee item marked \"Only show when subscriptions are on\".",
+        "default": false
+      }
+    ]
   }
 ]

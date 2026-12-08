@@ -171,7 +171,8 @@
     {%- endif %}
   </style>
 {%- endif -%}
-<section class="ssland-hero ssland-ground--{{ section.settings.ground | default: 'ink' }} section-{{ section.id }}">
+<section class="ssland-hero ssland-ground--{{ section.settings.ground | default: 'ink' }} section-{{ section.id }}{% if section.settings.bg_image != blank or section.settings.bg_image_mobile != blank %} ssland-has-bg{% endif %}">
+  {%- render 'ssland-section-bg', section: section -%}
   <div class="ssland-section-inner ssland-hero-inner">
     <div class="ssland-hero-grid">
 
@@ -202,17 +203,34 @@
           </div>
         {%- endif -%}
 
+        {%- comment -%}
+          Subscribe and buy-once prices both render; [data-ssland-show] keeps
+          the one matching the current plan (always buy-once when
+          subscriptions are off in theme settings).
+        {%- endcomment -%}
         <div class="ssland-hero-priceblock">
           <div>
-            <div class="ssland-hero-price-label">{{ section.settings.price_label }}</div>
+            <div class="ssland-hero-price-label">
+              <span data-ssland-show="sub">{{ section.settings.price_label }}</span>
+              <span data-ssland-show="once">{{ section.settings.once_price_label }}</span>
+            </div>
             <div class="ssland-hero-price-row">
-              <span class="ssland-hero-price ssland-font-display">{{ section.settings.price }}</span>
-              <span class="ssland-hero-price-percan">{{ section.settings.price_per_can }}</span>
+              <span class="ssland-hero-price ssland-font-display">
+                <span data-ssland-show="sub">{{ section.settings.price }}</span>
+                <span data-ssland-show="once">{{ section.settings.once_price }}</span>
+              </span>
+              <span class="ssland-hero-price-percan">
+                <span data-ssland-show="sub">{{ section.settings.price_per_can }}</span>
+                <span data-ssland-show="once">{{ section.settings.once_price_per_can }}</span>
+              </span>
             </div>
           </div>
           <div class="ssland-hero-compare">
-            <div class="ssland-hero-compare-price">{{ section.settings.compare_price }}</div>
-            <div>{{ section.settings.note_text }}</div>
+            <div data-ssland-show="sub">
+              <div class="ssland-hero-compare-price">{{ section.settings.compare_price }}</div>
+              <div>{{ section.settings.note_text }}</div>
+            </div>
+            <div data-ssland-show="once">{{ section.settings.once_note_text }}</div>
           </div>
         </div>
 
@@ -312,7 +330,7 @@
       },
       {
         "type": "header",
-        "content": "Price block"
+        "content": "Price block: subscribe"
       },
       {
         "type": "text",
@@ -343,6 +361,38 @@
         "id": "note_text",
         "label": "Note under compare price",
         "default": "Free shipping · skip or cancel anytime"
+      },
+      {
+        "type": "header",
+        "content": "Price block: buy once"
+      },
+      {
+        "type": "paragraph",
+        "content": "Shown when buy once is selected, and always when subscriptions are off (Theme settings > Star Sweat landing)."
+      },
+      {
+        "type": "text",
+        "id": "once_price_label",
+        "label": "Price label",
+        "default": "30-pack, one-time"
+      },
+      {
+        "type": "text",
+        "id": "once_price",
+        "label": "Price",
+        "default": "$119.70"
+      },
+      {
+        "type": "text",
+        "id": "once_price_per_can",
+        "label": "Price per can",
+        "default": "$3.99 / can"
+      },
+      {
+        "type": "text",
+        "id": "once_note_text",
+        "label": "Note",
+        "default": "Shipping $10 · no renewal"
       },
       {
         "type": "header",
@@ -407,6 +457,12 @@
         ],
         "default": "ink"
       },
+      { "type": "header", "content": "Background image" },
+      { "type": "paragraph", "content": "Optional full-bleed photo behind the section. Set the focal point on the image to control the crop. The ground above still sets the text colors: use Ink for dark photos, Paper or Dawn for light ones." },
+      { "type": "image_picker", "id": "bg_image", "label": "Background image" },
+      { "type": "image_picker", "id": "bg_image_mobile", "label": "Mobile background image", "info": "Optional. Used on screens under 750px. Portrait images work best." },
+      { "type": "color", "id": "bg_overlay_color", "label": "Overlay color", "default": "#15131a" },
+      { "type": "range", "id": "bg_overlay_opacity", "label": "Overlay opacity", "info": "Darken or lighten the photo so text stays readable.", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 30 },
       { "type": "header", "content": "Colors" },
       { "type": "paragraph", "content": "Leave blank to use the theme's default Star Sweat colors." },
       { "type": "color", "id": "color_background", "label": "Background color" },

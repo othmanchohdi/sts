@@ -86,7 +86,8 @@
     {%- endif %}
   </style>
 {%- endif -%}
-<section class="ssland-testimonials ssland-ground--{{ section.settings.ground | default: 'ink' }} section-{{ section.id }}">
+<section class="ssland-testimonials ssland-ground--{{ section.settings.ground | default: 'ink' }} section-{{ section.id }}{% if section.settings.bg_image != blank or section.settings.bg_image_mobile != blank %} ssland-has-bg{% endif %}">
+  {%- render 'ssland-section-bg', section: section -%}
   <div class="ssland-section-inner">
 
     <div class="ssland-testimonials-head">
@@ -132,6 +133,12 @@
         ],
         "default": "ink"
       },
+      { "type": "header", "content": "Background image" },
+      { "type": "paragraph", "content": "Optional full-bleed photo behind the section. Set the focal point on the image to control the crop. The ground above still sets the text colors: use Ink for dark photos, Paper or Dawn for light ones." },
+      { "type": "image_picker", "id": "bg_image", "label": "Background image" },
+      { "type": "image_picker", "id": "bg_image_mobile", "label": "Mobile background image", "info": "Optional. Used on screens under 750px. Portrait images work best." },
+      { "type": "color", "id": "bg_overlay_color", "label": "Overlay color", "default": "#15131a" },
+      { "type": "range", "id": "bg_overlay_opacity", "label": "Overlay opacity", "info": "Darken or lighten the photo so text stays readable.", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 30 },
       { "type": "header", "content": "Colors" },
       { "type": "paragraph", "content": "Leave blank to use the theme's default Star Sweat colors." },
       { "type": "color", "id": "color_background", "label": "Background color" },
