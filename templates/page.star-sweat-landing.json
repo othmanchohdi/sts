@@ -97,7 +97,7 @@
         "pill_text": "Introducing Elemental Water",
         "headline": "Drink the water of the future.",
         "story_line": "Every cell in your body once came from a star.",
-        "story_line_lit": false,
+        "story_line_lit": true,
         "subcopy": "<p>Purified water with molecular hydrogen, magnesium, and trace gold and platinum. A daily ritual in a 12 oz can, sold as a dietary supplement.</p>",
         "price_label": "30-pack, subscribe",
         "price": "$95.76",
