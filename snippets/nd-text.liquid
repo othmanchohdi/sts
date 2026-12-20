@@ -54,15 +54,26 @@
     assign once_per_can = once | times: 1.0 | divided_by: cans | round
     assign once_delivered = once | plus: shipping
 
-    assign text = text | replace: '[sub_per_can]', sub_per_can | money_without_trailing_zeros
-    assign text = text | replace: '[once_per_can]', once_per_can | money_without_trailing_zeros
-    assign text = text | replace: '[once_delivered]', once_delivered | money_without_trailing_zeros
-    assign text = text | replace: '[sub]', sub | money_without_trailing_zeros
-    assign text = text | replace: '[once]', once | money_without_trailing_zeros
-    assign text = text | replace: '[shipping]', shipping | money_without_trailing_zeros
-    assign text = text | replace: '[savings]', savings | money_without_trailing_zeros
-    assign text = text | replace: '[percent]', percent
-    assign text = text | replace: '[cans]', cans
+    # Format first: a filter inside a filter argument would apply to the whole text.
+    assign f_sub_per_can = sub_per_can | money_without_trailing_zeros
+    assign f_once_per_can = once_per_can | money_without_trailing_zeros
+    assign f_once_delivered = once_delivered | money_without_trailing_zeros
+    assign f_sub = sub | money_without_trailing_zeros
+    assign f_once = once | money_without_trailing_zeros
+    assign f_shipping = shipping | money_without_trailing_zeros
+    assign f_savings = savings | money_without_trailing_zeros
+
+    assign text = text | replace: '[sub_per_can]', f_sub_per_can
+    assign text = text | replace: '[once_per_can]', f_once_per_can
+    assign text = text | replace: '[once_delivered]', f_once_delivered
+    assign text = text | replace: '[sub]', f_sub
+    assign text = text | replace: '[once]', f_once
+    assign text = text | replace: '[shipping]', f_shipping
+    assign text = text | replace: '[savings]', f_savings
+    assign f_percent = percent | append: ''
+    assign f_cans = cans | append: ''
+    assign text = text | replace: '[percent]', f_percent
+    assign text = text | replace: '[cans]', f_cans
   endif
   echo text
 -%}
