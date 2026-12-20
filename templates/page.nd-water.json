@@ -3,7 +3,9 @@
   "sections": {
     "product": {
       "type": "nd-water-stage",
-      "settings": {}
+      "settings": {
+        "product": "star-sweat-elemental-water"
+      }
     },
     "chapters": {
       "type": "nd-chapter-links",
@@ -155,7 +157,9 @@
     },
     "delivery": {
       "type": "nd-delivery-guide",
-      "settings": {}
+      "settings": {
+        "product": "star-sweat-elemental-water"
+      }
     }
   },
   "order": [

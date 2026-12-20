@@ -2,19 +2,27 @@
   Purchase configuration read by assets/nd-purchase.js. Labels and terms
   come from Theme settings > Star Sweat new design, with price tokens
   resolved from the selected product and selling plan.
+
+  @param {object} [source] - Product chosen on the section (overrides the theme setting)
+  @param {string} [plan] - Selling plan ID chosen on the section (blank = first plan)
+  @param {boolean} [scoped] - Output as a section-scoped config instead of the page default
 {% enddoc %}
 {%- liquid
-  assign product = settings.nd_product
+  assign nd_source = settings.nd_product
+  assign wanted_plan = settings.nd_selling_plan_id | strip
+  if source != blank
+    assign nd_source = source
+    assign wanted_plan = plan | strip
+  endif
   assign variant_id = null
   assign selling_plan_id = null
   assign available = false
   assign requires_plan = false
-  if product != blank
-    assign variant = product.selected_or_first_available_variant
+  if nd_source != blank
+    assign variant = nd_source.selected_or_first_available_variant
     assign variant_id = variant.id
     assign available = variant.available
     assign requires_plan = variant.requires_selling_plan
-    assign wanted_plan = settings.nd_selling_plan_id | strip
     for allocation in variant.selling_plan_allocations
       assign plan_id = allocation.selling_plan.id | append: ''
       if wanted_plan == blank or plan_id == wanted_plan
@@ -24,12 +32,12 @@
     endfor
   endif
 -%}
-{%- capture label_sub_quick -%}{% render 'nd-text', text: settings.nd_label_sub_quick %}{%- endcapture -%}
-{%- capture label_sub -%}{% render 'nd-text', text: settings.nd_label_sub %}{%- endcapture -%}
-{%- capture label_once -%}{% render 'nd-text', text: settings.nd_label_once %}{%- endcapture -%}
-{%- capture terms_sub -%}{% render 'nd-text', text: settings.nd_terms_sub %}{%- endcapture -%}
-{%- capture terms_once -%}{% render 'nd-text', text: settings.nd_terms_once %}{%- endcapture -%}
-<script type="application/json" id="nd-purchase-data">
+{%- capture label_sub_quick -%}{% render 'nd-text', text: settings.nd_label_sub_quick, source: source, plan: plan %}{%- endcapture -%}
+{%- capture label_sub -%}{% render 'nd-text', text: settings.nd_label_sub, source: source, plan: plan %}{%- endcapture -%}
+{%- capture label_once -%}{% render 'nd-text', text: settings.nd_label_once, source: source, plan: plan %}{%- endcapture -%}
+{%- capture terms_sub -%}{% render 'nd-text', text: settings.nd_terms_sub, source: source, plan: plan %}{%- endcapture -%}
+{%- capture terms_once -%}{% render 'nd-text', text: settings.nd_terms_once, source: source, plan: plan %}{%- endcapture -%}
+<script type="application/json" {% if scoped %}data-nd-purchase{% else %}id="nd-purchase-data"{% endif %}>
   {
     "variantId": {{ variant_id | json }},
     "sellingPlanId": {{ selling_plan_id | json }},

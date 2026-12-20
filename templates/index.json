@@ -8,7 +8,8 @@
     "hero": {
       "type": "nd-hero",
       "settings": {
-        "after_link_url": "/pages/the-water"
+        "after_link_url": "/pages/the-water",
+        "product": "star-sweat-elemental-water"
       }
     },
     "benefits": {
@@ -172,7 +173,9 @@
     },
     "offer": {
       "type": "nd-offer",
-      "settings": {}
+      "settings": {
+        "product": "star-sweat-elemental-water"
+      }
     },
     "faq": {
       "type": "nd-faq",

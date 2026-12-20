@@ -2,31 +2,32 @@
   Quick purchase selector shared by the Home hero and The Water.
   Behaviour lives in assets/nd-purchase.js.
 
-  @param {object} s - Section settings (practical, legend, sub_title, sub_detail, once_title, once_detail, after_link_label, after_link_url, care)
+  @param {object} s - Section settings (product, selling_plan_id, practical, legend, sub_title, sub_detail, once_title, once_detail, after_link_label, after_link_url, care)
   @param {string} [class] - Extra class on the wrapper
   @param {string} [id] - Wrapper id
 {% enddoc %}
-<div class="hero-purchase{% if class != blank %} {{ class }}{% endif %}"{% if id != blank %} id="{{ id }}"{% endif %}>
+<div class="hero-purchase{% if class != blank %} {{ class }}{% endif %}"{% if id != blank %} id="{{ id }}"{% endif %} data-nd-purchase-root>
+  {%- render 'nd-purchase-data', source: s.product, plan: s.selling_plan_id, scoped: true -%}
   <p class="hero-practical">{{ s.practical }}</p>
   <fieldset class="quick-plans">
-    <legend>{% render 'nd-text', text: s.legend %}</legend>
+    <legend>{% render 'nd-text', text: s.legend, source: s.product, plan: s.selling_plan_id %}</legend>
     <label
       ><input checked name="quick-plan" type="radio" value="sub"
       ><span
-        ><strong>{% render 'nd-text', text: s.sub_title %}</strong
-        ><small>{% render 'nd-text', text: s.sub_detail %}</small></span
-      ><b>{% render 'nd-text', text: '[sub]' %}</b></label
+        ><strong>{% render 'nd-text', text: s.sub_title, source: s.product, plan: s.selling_plan_id %}</strong
+        ><small>{% render 'nd-text', text: s.sub_detail, source: s.product, plan: s.selling_plan_id %}</small></span
+      ><b>{% render 'nd-text', text: '[sub]', source: s.product, plan: s.selling_plan_id %}</b></label
     >
     <label
       ><input name="quick-plan" type="radio" value="once"
       ><span
-        ><strong>{% render 'nd-text', text: s.once_title %}</strong
-        ><small>{% render 'nd-text', text: s.once_detail %}</small></span
-      ><b>{% render 'nd-text', text: '[once]' %}</b></label
+        ><strong>{% render 'nd-text', text: s.once_title, source: s.product, plan: s.selling_plan_id %}</strong
+        ><small>{% render 'nd-text', text: s.once_detail, source: s.product, plan: s.selling_plan_id %}</small></span
+      ><b>{% render 'nd-text', text: '[once]', source: s.product, plan: s.selling_plan_id %}</b></label
     >
   </fieldset>
-  <button class="ssland-btn-gold primary-purchase quick-buy" data-order type="button"><span data-order-label>{% render 'nd-text', text: settings.nd_label_sub_quick %}</span><span aria-hidden="true">↗</span></button>
-  <p class="micro terms" data-quick-terms>{% render 'nd-text', text: settings.nd_terms_sub %}</p>
+  <button class="ssland-btn-gold primary-purchase quick-buy" data-order type="button"><span data-order-label>{% render 'nd-text', text: settings.nd_label_sub_quick, source: s.product, plan: s.selling_plan_id %}</span><span aria-hidden="true">↗</span></button>
+  <p class="micro terms" data-quick-terms>{% render 'nd-text', text: settings.nd_terms_sub, source: s.product, plan: s.selling_plan_id %}</p>
   <p class="micro" data-nd-status role="status" aria-live="polite"></p>
   {%- if s.care != blank -%}
     <p class="purchase-care">{{ s.care }}</p>

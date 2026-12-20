@@ -6,21 +6,21 @@
   <div class="delivery-comparison">
     <article>
       <span class="delivery-label">{{ s.sub_label }}</span>
-      <h3>{% render 'nd-text', text: '[sub]' %} <small>{{ s.sub_unit }}</small></h3>
-      <p>{% render 'nd-text', text: s.sub_note %}</p>
+      <h3>{% render 'nd-text', text: '[sub]', source: s.product, plan: s.selling_plan_id %} <small>{{ s.sub_unit }}</small></h3>
+      <p>{% render 'nd-text', text: s.sub_note, source: s.product, plan: s.selling_plan_id %}</p>
       <ul>
         {%- assign items = s.sub_list | newline_to_br | split: '<br />' -%}
-        {%- for item in items -%}{%- assign item = item | strip -%}{%- if item != blank -%}<li>{% render 'nd-text', text: item %}</li>{%- endif -%}{%- endfor -%}
+        {%- for item in items -%}{%- assign item = item | strip -%}{%- if item != blank -%}<li>{% render 'nd-text', text: item, source: s.product, plan: s.selling_plan_id %}</li>{%- endif -%}{%- endfor -%}
       </ul>
       <a class="ssland-btn-gold" data-select-plan="sub" href="#buy">{{ s.sub_button }} <span aria-hidden="true">↗</span></a>
     </article>
     <article>
       <span class="delivery-label">{{ s.once_label }}</span>
-      <h3>{% render 'nd-text', text: '[once]' %} <small>{% render 'nd-text', text: s.once_unit %}</small></h3>
-      <p>{% render 'nd-text', text: s.once_note %}</p>
+      <h3>{% render 'nd-text', text: '[once]', source: s.product, plan: s.selling_plan_id %} <small>{% render 'nd-text', text: s.once_unit, source: s.product, plan: s.selling_plan_id %}</small></h3>
+      <p>{% render 'nd-text', text: s.once_note, source: s.product, plan: s.selling_plan_id %}</p>
       <ul>
         {%- assign items = s.once_list | newline_to_br | split: '<br />' -%}
-        {%- for item in items -%}{%- assign item = item | strip -%}{%- if item != blank -%}<li>{% render 'nd-text', text: item %}</li>{%- endif -%}{%- endfor -%}
+        {%- for item in items -%}{%- assign item = item | strip -%}{%- if item != blank -%}<li>{% render 'nd-text', text: item, source: s.product, plan: s.selling_plan_id %}</li>{%- endif -%}{%- endfor -%}
       </ul>
       <a class="text-link" data-select-plan="once" href="#buy">{{ s.once_button }} <span aria-hidden="true">↗</span></a>
     </article>
@@ -34,6 +34,10 @@
   "tag": "div",
   "settings": [
     { "type": "paragraph", "content": "Price tokens: [sub], [once], [once_delivered], [shipping], [savings], [percent], [sub_per_can], [once_per_can], [cans]." },
+    { "type": "header", "content": "Product" },
+    { "type": "product", "id": "product", "label": "Product", "info": "Prices use this product. Choose the same product as the Water product section. Leave empty to use Theme settings > Star Sweat new design." },
+    { "type": "text", "id": "selling_plan_id", "label": "Subscription selling plan ID", "info": "Optional. Blank uses the product's first selling plan." },
+    { "type": "header", "content": "Content" },
     { "type": "text", "id": "anchor", "label": "Anchor", "default": "delivery-choice" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "04 / CHOOSE HOW IT ARRIVES" },
     { "type": "text", "id": "heading", "label": "Heading", "info": "HTML allowed.", "default": "The same water.<br/><em>Two ways to order.</em>" },

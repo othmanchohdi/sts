@@ -13,9 +13,11 @@
     [once_per_can]    [once] divided by cans per box
     [cans]            cans per box
 
-  Until a product is chosen, the reference figures are shown.
+  Until a product is chosen (on the section or in theme settings), the reference figures are shown.
 
   @param {string} text - Copy that may contain tokens
+  @param {object} [source] - Product chosen on the section (overrides the theme setting)
+  @param {string} [plan] - Selling plan ID chosen on the section (blank = first plan)
 {% enddoc %}
 {%- liquid
   if text contains '['
@@ -24,12 +26,16 @@
     assign once = 11970
     assign sub = 9576
 
-    assign product = settings.nd_product
-    if product != blank
-      assign variant = product.selected_or_first_available_variant
+    assign nd_source = settings.nd_product
+    assign wanted_plan = settings.nd_selling_plan_id | strip
+    if source != blank
+      assign nd_source = source
+      assign wanted_plan = plan | strip
+    endif
+    if nd_source != blank
+      assign variant = nd_source.selected_or_first_available_variant
       assign once = variant.price
       assign sub = once
-      assign wanted_plan = settings.nd_selling_plan_id | strip
       for allocation in variant.selling_plan_allocations
         assign plan_id = allocation.selling_plan.id | append: ''
         if wanted_plan == blank or plan_id == wanted_plan
