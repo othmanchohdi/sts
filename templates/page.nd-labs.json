@@ -1,0 +1,343 @@
+{
+  "layout": "starsweat",
+  "sections": {
+    "intro": {
+      "type": "nd-lab-intro",
+      "settings": {}
+    },
+    "chapters": {
+      "type": "nd-chapter-links",
+      "settings": {
+        "label": "Labs chapters"
+      },
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "The questions",
+            "url": "#projects"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Understanding results",
+            "url": "#reading-results"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Published research",
+            "url": "#research"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "What earns an upgrade",
+            "url": "#development"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4"
+      ]
+    },
+    "purpose": {
+      "type": "nd-lab-purpose",
+      "settings": {
+        "link_url": "/pages/the-water#inside-can"
+      }
+    },
+    "agenda": {
+      "type": "nd-project-agenda",
+      "settings": {},
+      "blocks": {
+        "project_1": {
+          "type": "project",
+          "settings": {
+            "anchor": "project-retention",
+            "code": "F-01 / RETENTION",
+            "status": "PROPOSED",
+            "title": "How much is there<br/>when you open it?",
+            "summary": "Measure dissolved hydrogen in sealed cans across time, rather than relying on a reading taken before packaging.",
+            "track": "Fill · Day 1 · Day 7 · Day 30 · Day 90 · Day 180 · Day 365",
+            "focus": "Proposed checkpoints, not elapsed progress or an established shelf life.",
+            "outline_label": "Read the study outline",
+            "outline": "<h4>Why this question matters</h4><p>A fresh reading cannot describe an entire shelf life. The question is what arrives in your hands, after storage and delivery.</p><h4>The proposed approach</h4><p>Use lot-coded, unopened production cans. Define storage conditions, sampling and an independent measurement method. Open different cans at each planned checkpoint.</p><h4>What we want to learn</h4><p>A series of dated measurements tied to the lot, method and conditions. Enough context to understand change over time.</p><a href=\"mailto:info@starsweat.life?subject=Question%20about%20F-01\">Ask about this study ↗</a>"
+          }
+        },
+        "project_2": {
+          "type": "project",
+          "settings": {
+            "anchor": "project-platinum",
+            "code": "F-03 / FORMULATION",
+            "status": "PROPOSED",
+            "title": "What changes<br/>with platinum?",
+            "summary": "Compare matched formulas with and without platinum, holding the rest of the test conditions steady.",
+            "track": "Match → Measure → Compare",
+            "focus": "Focus: the role of platinum in the finished formula.",
+            "outline_label": "Read the study outline",
+            "outline": "<h4>Why this question matters</h4><p>An ingredient should be understood in the finished formulation. A matched comparison is a way to isolate the question.</p><h4>The proposed approach</h4><p>Define the control formula, packaging, handling and measurements before testing. Use the same method across both groups.</p><h4>What we want to learn</h4><p>A clear comparison of the selected measurements, including a finding of no meaningful difference.</p><a href=\"mailto:info@starsweat.life?subject=Question%20about%20F-03\">Ask about this study ↗</a>"
+          }
+        },
+        "project_3": {
+          "type": "project",
+          "settings": {
+            "anchor": "project-heat",
+            "code": "F-02 / STABILITY",
+            "status": "PROPOSED",
+            "title": "What happens<br/>in the heat?",
+            "summary": "Explore defined storage temperatures and delivery conditions, inspired by an Arizona summer.",
+            "track": "Conditions → Exposure → Measurement",
+            "focus": "Focus: storage conditions and product consistency.",
+            "outline_label": "Read the study outline",
+            "outline": "<h4>Why this question matters</h4><p>A package travels through real environments. Knowing how conditions affect it can inform storage guidance and handling.</p><h4>The proposed approach</h4><p>Set temperature ranges, durations and matched controls. Measure the same product characteristics before and after exposure.</p><h4>What we want to learn</h4><p>Results tied to actual conditions and exposure times, not a blanket heat-proof promise.</p><a href=\"mailto:info@starsweat.life?subject=Question%20about%20F-02\">Ask about this study ↗</a>"
+          }
+        },
+        "project_4": {
+          "type": "project",
+          "settings": {
+            "anchor": "project-benchmark",
+            "code": "B-01 / COMPARISON",
+            "status": "PROPOSED",
+            "title": "How do we compare<br/>on equal terms?",
+            "summary": "Compare hydrogen waters using the same lab method and a clearly described sampling approach.",
+            "track": "Same method. Clear context.",
+            "focus": "Focus: comparable measurements with transparent methods.",
+            "outline_label": "Read the study outline",
+            "outline": "<h4>Why this question matters</h4><p>A number on another label may refer to a different test, temperature or point in the product’s life. Useful comparisons need context.</p><h4>The proposed approach</h4><p>Record product age, packaging, storage and handling where known. Apply the same measurement method and disclose remaining differences.</p><h4>What we want to learn</h4><p>A fair view of the tested samples, with limits visible beside the results.</p><a href=\"mailto:info@starsweat.life?subject=Question%20about%20B-01\">Ask about this study ↗</a>"
+          }
+        }
+      },
+      "block_order": [
+        "project_1",
+        "project_2",
+        "project_3",
+        "project_4"
+      ]
+    },
+    "results": {
+      "type": "nd-result-guide",
+      "settings": {},
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "label": "01 / THE SAMPLE",
+            "title": "Source water or finished can?",
+            "body": "A measurement of water before production is different from a test of the sealed product you buy. Look for a product and lot description."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "label": "02 / THE UNIT",
+            "title": "Concentration or amount?",
+            "body": "A concentration describes how much hydrogen is present relative to the water. An amount per serving also depends on serving size. Compare like with like."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "label": "03 / THE CONDITIONS",
+            "title": "When, and under what conditions?",
+            "body": "The test date, product age, storage and handling all help explain a result. A single reading is a snapshot."
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "label": "04 / THE METHOD",
+            "title": "How was the result obtained?",
+            "body": "A report should name the method and the lab, describe the sample, and explain what the measurement covers."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ]
+    },
+    "evidence": {
+      "type": "nd-evidence-guide",
+      "settings": {},
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Laboratory research",
+            "body": "Can explore a reaction or cellular mechanism under controlled conditions. That is a starting point for further questions."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Human ingredient studies",
+            "body": "Examine a defined dose, group and outcome. Look at the comparison group, study size and whether other studies agree."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Finished-product testing",
+            "body": "Measures our own formula. A composition report tells us what is present; a human outcome study asks what happens when people use it."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ]
+    },
+    "library": {
+      "type": "nd-research-library",
+      "settings": {},
+      "blocks": {
+        "study_1": {
+          "type": "study",
+          "settings": {
+            "anchor": "study-recovery",
+            "kind": "SYSTEMATIC REVIEW · 597 PARTICIPANTS",
+            "title": "Exercise fatigue &amp; performance",
+            "body": "A 2024 review of 27 publications found improvements in perceived exertion, blood lactate, and lower-limb explosive power with molecular hydrogen supplementation. It did not find significant overall improvements in endurance or muscular strength. Delivery methods, doses, and protocols varied; this was not a trial of Star Sweat.",
+            "link_url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2024.1387657/full",
+            "link_label": "Read the research review ↗"
+          }
+        },
+        "study_2": {
+          "type": "study",
+          "settings": {
+            "anchor": "study-cellular",
+            "kind": "HUMAN STUDY · FOUR WEEKS",
+            "title": "Cellular stress &amp; inflammatory signaling",
+            "body": "In a study of 38 completers, hydrogen water reduced blood-cell death and altered inflammatory signaling compared with plain water. Several overall oxidative-stress measures did not differ between groups. Participants drank 1.5 liters daily for four weeks. These are biological findings, not proof of disease prevention or a noticeable benefit from Star Sweat.",
+            "link_url": "https://www.nature.com/articles/s41598-020-68930-2",
+            "link_label": "Read the human study ↗"
+          }
+        },
+        "study_3": {
+          "type": "study",
+          "settings": {
+            "anchor": "study-clarity",
+            "kind": "HUMAN PILOT · 16 PARTICIPANTS",
+            "title": "Attention &amp; mental clarity",
+            "body": "A small crossover study found improvements in some attention tests after hydrogen water in habitual coffee drinkers kept awake for 24 hours. The study used water containing 8 ppm hydrogen and assessed acute outcomes. It does not establish an everyday focus boost or a caffeine replacement for everyone.",
+            "link_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441318/",
+            "link_label": "Read the attention study ↗"
+          }
+        },
+        "study_4": {
+          "type": "study",
+          "settings": {
+            "anchor": "study-aging",
+            "kind": "HUMAN PILOT · SIX MONTHS",
+            "title": "Healthy aging &amp; physical function",
+            "body": "Forty adults aged 70+ were assigned hydrogen-rich or control water for six months. Hydrogen water improved some aging-related markers and chair-stand performance; most other outcomes did not differ. The protocol used 0.5 liters daily at 15 ppm. These findings do not establish longer life, age reversal, or equivalent results from Star Sweat.",
+            "link_url": "https://pubmed.ncbi.nlm.nih.gov/34601077/",
+            "link_label": "Read the aging study ↗"
+          }
+        },
+        "study_5": {
+          "type": "study",
+          "settings": {
+            "anchor": "study-magnesium",
+            "kind": "ESTABLISHED NUTRIENT FUNCTIONS",
+            "title": "Energy, muscles &amp; nerves",
+            "body": "Magnesium is required for energy production and helps regulate normal muscle and nerve function. It also contributes to protein synthesis and bone development. Elemental Water contains 30 mg per can, 7% of the 420 mg Daily Value. This contributes to daily intake; it is not evidence of a noticeable energy boost from one can.",
+            "link_url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+            "link_label": "Read the NIH fact sheet ↗"
+          }
+        }
+      },
+      "block_order": [
+        "study_1",
+        "study_2",
+        "study_3",
+        "study_4",
+        "study_5"
+      ]
+    },
+    "upgrade": {
+      "type": "nd-upgrade-standard",
+      "settings": {},
+      "blocks": {
+        "item_1": {
+          "type": "type",
+          "settings": {
+            "title": "Product quality",
+            "body": "Could a change improve hydrogen retention, consistency or stability? Measure the characteristic that is meant to improve."
+          }
+        },
+        "item_2": {
+          "type": "type",
+          "settings": {
+            "title": "Everyday experience",
+            "body": "Could the package, instructions or service work better? Listen to the people who use it and test the change in context."
+          }
+        },
+        "item_3": {
+          "type": "type",
+          "settings": {
+            "title": "Functional performance",
+            "body": "Does the finished formula do something meaningfully different for people? That needs research designed to answer that specific question."
+          }
+        },
+        "item_4": {
+          "type": "step",
+          "settings": {
+            "title": "Ask",
+            "body": "Define a useful question."
+          }
+        },
+        "item_5": {
+          "type": "step",
+          "settings": {
+            "title": "Test",
+            "body": "Choose the right method."
+          }
+        },
+        "item_6": {
+          "type": "step",
+          "settings": {
+            "title": "Learn",
+            "body": "Include unexpected findings."
+          }
+        },
+        "item_7": {
+          "type": "step",
+          "settings": {
+            "title": "Decide",
+            "body": "Explain what changes and why."
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_6",
+        "item_7"
+      ]
+    }
+  },
+  "order": [
+    "intro",
+    "chapters",
+    "purpose",
+    "agenda",
+    "results",
+    "evidence",
+    "library",
+    "upgrade"
+  ]
+}

@@ -1,0 +1,33 @@
+<section aria-labelledby="life-title" class="life-moment" id="lifestyle-moment">
+  <div class="life-heading">
+    <span class="ssland-eyebrow">{{ section.settings.eyebrow }}</span>
+    <h2 id="life-title">{{ section.settings.heading }}</h2>
+  </div>
+  <div class="life-photo">
+    {%- render 'nd-image',
+      image: section.settings.image,
+      fallback: 'nd-lifestyle-03-in-motion-v2.webp',
+      alt: section.settings.image_alt,
+      width: 1536,
+      height: 1024,
+      decoding: 'async',
+      loading: 'lazy'
+    -%}
+  </div>
+  <div class="life-caption"><span>{{ section.settings.caption }}</span></div>
+</section>
+
+{% schema %}
+{
+  "name": "SS · Life in motion",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "LIFE IN MOTION" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "HTML allowed.", "default": "Here’s to a <em>long, full life.</em>" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Two friends climbing coastal steps, with a white Star Sweat can on the stone ledge" },
+    { "type": "text", "id": "caption", "label": "Caption", "default": "Life in motion." }
+  ],
+  "presets": [{ "name": "SS · Life in motion" }]
+}
+{% endschema %}

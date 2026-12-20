@@ -1,0 +1,170 @@
+{
+  "layout": "starsweat",
+  "sections": {
+    "product": {
+      "type": "nd-water-stage",
+      "settings": {}
+    },
+    "chapters": {
+      "type": "nd-chapter-links",
+      "settings": {
+        "label": "Product guide"
+      },
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Inside the can",
+            "url": "#inside-can"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Why aluminum",
+            "url": "#why-can"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Your routine",
+            "url": "#your-routine"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "label": "Your delivery",
+            "url": "#delivery-choice"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4"
+      ]
+    },
+    "can_guide": {
+      "type": "nd-can-guide",
+      "settings": {},
+      "blocks": {
+        "ingredient_1": {
+          "type": "ingredient",
+          "settings": {
+            "symbol": "Mg",
+            "name": "Magnesium",
+            "body": "<strong>30 mg per can · 7% Daily Value</strong><br/>An essential mineral that supports normal energy production and muscle and nerve function."
+          }
+        },
+        "ingredient_2": {
+          "type": "ingredient",
+          "settings": {
+            "symbol": "H₂O",
+            "name": "Ultra-purified water",
+            "body": "The foundation of the formula. A clean, plain-water taste with no added flavor, sugar or caffeine."
+          }
+        },
+        "ingredient_3": {
+          "type": "ingredient",
+          "settings": {
+            "symbol": "Au · Pt",
+            "name": "Trace gold &amp; platinum",
+            "body": "Precious elements chosen for rarity, craft and the origin story behind Star Sweat. Labs is where we examine what each ingredient contributes to the formulation."
+          }
+        }
+      },
+      "block_order": [
+        "ingredient_1",
+        "ingredient_2",
+        "ingredient_3"
+      ]
+    },
+    "molecule": {
+      "type": "nd-molecule",
+      "settings": {}
+    },
+    "packaging": {
+      "type": "nd-packaging",
+      "settings": {},
+      "blocks": {
+        "reason_1": {
+          "type": "reason",
+          "settings": {
+            "title": "Sealed for the journey.",
+            "body": "Hydrogen can leave water over time. We chose a sealed aluminum format with that challenge in mind. The next question is how much remains when you open it."
+          }
+        },
+        "reason_2": {
+          "type": "reason",
+          "settings": {
+            "title": "Opaque. Light. Portable.",
+            "body": "The can blocks light, slips into a bag, and doesn’t break like glass. A ready-to-drink serving without preparation or equipment."
+          }
+        },
+        "reason_3": {
+          "type": "reason",
+          "settings": {
+            "title": "Still means still.",
+            "body": "The can doesn’t mean carbonation. Expect plain water, with no flavor and no fizz."
+          }
+        }
+      },
+      "block_order": [
+        "reason_1",
+        "reason_2",
+        "reason_3"
+      ]
+    },
+    "routine": {
+      "type": "nd-routine",
+      "settings": {},
+      "blocks": {
+        "note_1": {
+          "type": "note",
+          "settings": {
+            "label": "KEEP IT VISIBLE",
+            "title": "Give it a familiar place.",
+            "body": "Put the next can where your routine starts, rather than leaving the whole box out of sight."
+          }
+        },
+        "note_2": {
+          "type": "note",
+          "settings": {
+            "label": "KEEP IT SIMPLE",
+            "title": "Open when you’re ready.",
+            "body": "Drink it directly from the can. No powders to measure, tablets to dissolve or device to charge."
+          }
+        },
+        "note_3": {
+          "type": "note",
+          "settings": {
+            "label": "KEEP IT YOURS",
+            "title": "Consistency over ceremony.",
+            "body": "Our suggested routine is one can daily. Follow the use and storage directions on your can."
+          }
+        }
+      },
+      "block_order": [
+        "note_1",
+        "note_2",
+        "note_3"
+      ]
+    },
+    "delivery": {
+      "type": "nd-delivery-guide",
+      "settings": {}
+    }
+  },
+  "order": [
+    "product",
+    "chapters",
+    "can_guide",
+    "molecule",
+    "packaging",
+    "routine",
+    "delivery"
+  ]
+}

@@ -1,0 +1,42 @@
+{%- comment -%} Home navigation. Static section; visibility is driven by assets/nd-purchase.js. {%- endcomment -%}
+<div aria-label="{{ section.settings.label | escape }}" class="ssland-sticky-bar ssland-ground--ink" inert role="navigation">
+  <div class="ssland-sticky-bar-inner">
+    <a aria-label="{{ shop.name | escape }} home" class="floating-home" href="{{ routes.root_url }}"><img alt="{{ shop.name | escape }}" class="floating-wordmark" height="40" src="{{ 'nd-ed3fe67d7cc2d4.svg' | asset_url }}" width="100"></a>
+    <button aria-controls="site-menu" aria-expanded="false" class="menu-toggle" type="button">{{ section.settings.menu_label }} <span aria-hidden="true">+</span></button>
+    <nav aria-label="Main navigation" class="site-menu-panel original-nav-links" id="site-menu">
+      {%- for block in section.blocks -%}<a href="{{ block.settings.url }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>{%- endfor -%}
+    </nav>
+    <a class="nav-subscribe ssland-sticky-bar-cta" data-select-plan="sub" href="{{ section.settings.cta_url }}">{{ section.settings.cta_label }}</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SS · Home navigation",
+  "tag": "div",
+  "class": "section-ssland-sticky-bar",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Navigation label (screen readers)", "default": "Explore Star Sweat" },
+    { "type": "text", "id": "menu_label", "label": "Mobile menu button", "default": "Menu" },
+    { "type": "text", "id": "cta_label", "label": "Subscribe link", "default": "Subscribe" },
+    { "type": "text", "id": "cta_url", "label": "Subscribe link URL", "default": "#begin" }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "url", "label": "URL" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "link", "settings": { "label": "The Water", "url": "/pages/the-water" } },
+      { "type": "link", "settings": { "label": "Our Story", "url": "/pages/our-story" } },
+      { "type": "link", "settings": { "label": "Labs", "url": "/pages/star-sweat-labs" } }
+    ]
+  }
+}
+{% endschema %}

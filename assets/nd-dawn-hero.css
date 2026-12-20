@@ -1,0 +1,15 @@
+/* First light: ivory, a trace of lavender, and a product photographed in the same scene. */
+#ssland-page .ssland-hero.hero-dawn{--ssl-base:#f1ede6;--ssl-surface:#ebe6e4;--ssl-ink:#25212b;--ssl-ink-muted:#655b6e;--ssl-accent:#725883;--ssl-hairline:#b9aebc55;color:#25212b;background:radial-gradient(ellipse at 82% 20%,#c8b8dc30,transparent 63%),radial-gradient(ellipse at 80% 90%,#edc3cd30,transparent 55%),#f1ede6;}
+#ssland-page .hero-dawn .ssland-hero-headline{color:#25212b!important;}
+#ssland-page .hero-dawn .ssland-eyebrow{color:#705780;}
+#ssland-page .hero-dawn .ssland-hero-subcopy{color:#5c5364;}
+#ssland-page .hero-dawn .ssland-hero-badges{color:#62556b;}
+#ssland-page .hero-dawn .ssland-hero-badges span+span:before{color:#897291;}
+#ssland-page .hero-dawn .ssland-hero-price{color:#25212b;}
+#ssland-page .hero-dawn .ssland-hero-price-percan{color:#62556b;}
+#ssland-page .hero-dawn .hero-offer-value{color:#705180;}
+#ssland-page .hero-dawn .hero-purchase .terms{color:#665d6e;}
+#ssland-page .hero-dawn .hero-purchase .one-time-link{color:#62556b!important;text-decoration-color:#8b7c96;}
+#ssland-page .hero-dawn .ssland-hero-media-main:after{display:none;}
+#ssland-page .hero-dawn .ssland-hero-media-main img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent),linear-gradient(0deg,transparent,#000 12%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent),linear-gradient(0deg,transparent,#000 12%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect;}
+#ssland-page .hero-dawn .primary-purchase:focus-visible{outline:2px solid #f1ede6;outline-offset:3px;box-shadow:0 0 0 6px #725883!important;}

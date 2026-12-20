@@ -1,0 +1,26 @@
+<section class="mission-chapter page-width">
+  <div>
+    <div class="ssland-eyebrow">{{ section.settings.eyebrow }}</div>
+    <h2>{{ section.settings.heading }}</h2>
+  </div>
+  <div>
+    <p class="chapter-lede">{{ section.settings.lede }}</p>
+    {{ section.settings.body }}
+    <p class="mission-context">{{ section.settings.context }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SS · Mission",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE FUTURE WE WANT TO HELP BUILD" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "HTML allowed.", "default": "More healthy years.<br/><em>More room for living.</em>" },
+    { "type": "textarea", "id": "lede", "label": "Lede", "default": "Healthspan means the years we live in good health. That is the ambition behind Star Sweat." },
+    { "type": "richtext", "id": "body", "label": "Text", "default": "<p>More time matters because of what people do with it: learn, create, contribute, connect. We want science and better products to make a fuller life more possible.</p><p>Elemental Water is our first expression of that purpose. Our responsibility is to earn the next step through research, product development and care for the people who choose us.</p>" },
+    { "type": "textarea", "id": "context", "label": "Context note", "default": "Our mission describes the future we’re working toward. It is not a measured outcome of drinking Elemental Water." }
+  ],
+  "presets": [{ "name": "SS · Mission" }]
+}
+{% endschema %}

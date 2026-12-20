@@ -1,0 +1,85 @@
+{%- comment -%} Subscription offer (#offer). Price tokens resolve from Theme settings > Star Sweat new design. {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+-%}
+<section class="ssland-offer ssland-ground--ink" id="offer">
+  <div class="ssland-section-inner">
+    <div class="ssland-offer-head">
+      <div>
+        <div class="ssland-eyebrow">{{ s.eyebrow }}</div>
+        <h2 class="ssland-font-display ssland-offer-heading">{{ s.heading }}</h2>
+      </div>
+      <p class="ssland-offer-subcopy">{% render 'nd-text', text: s.subcopy %}</p>
+    </div>
+    <div aria-label="{{ s.group_label | escape }}" class="ssland-offer-cards" role="radiogroup">
+      <button aria-checked="true" class="ssland-plan-card ssland-offer-card" data-plan="sub" data-ssland-plan-option="sub" role="radio" type="button">
+        <div class="ssland-offer-card-head">
+          <div class="ssland-offer-card-head-left"><span class="ssland-plan-dot"></span><span class="ssland-offer-card-title">{{ s.sub_title }}</span></div>
+          {%- if s.sub_badge != blank -%}<span class="save-label">{% render 'nd-text', text: s.sub_badge %}</span>{%- endif -%}
+        </div>
+        <div class="ssland-offer-price-row"><span class="ssland-offer-price">{% render 'nd-text', text: '[sub]' %}</span><span class="ssland-offer-percan">{% render 'nd-text', text: s.unit %}</span></div>
+        <p class="ssland-offer-note">{% render 'nd-text', text: s.sub_note %}</p>
+        <ul class="offer-list">
+          {%- assign items = s.sub_list | newline_to_br | split: '<br />' -%}
+          {%- for item in items -%}
+            {%- assign item = item | strip -%}
+            {%- if item != blank -%}<li>{% render 'nd-text', text: item %}</li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+        <p class="renewal-note">{% render 'nd-text', text: s.renewal %}</p>
+      </button>
+      <button aria-checked="false" class="ssland-plan-card ssland-offer-card" data-plan="once" data-ssland-plan-option="once" role="radio" type="button">
+        <div class="ssland-offer-card-head">
+          <div class="ssland-offer-card-head-left"><span class="ssland-plan-dot"></span><span class="ssland-offer-card-title">{{ s.once_title }}</span></div>
+        </div>
+        <div class="ssland-offer-price-row"><span class="ssland-offer-price">{% render 'nd-text', text: '[once]' %}</span><span class="ssland-offer-percan">{% render 'nd-text', text: s.unit %}</span></div>
+        <p class="ssland-offer-note">{% render 'nd-text', text: s.once_note %}</p>
+        <p class="once-summary">{{ s.once_summary }}</p>
+      </button>
+    </div>
+    <div class="ssland-offer-footer">
+      <button class="ssland-btn-gold primary-purchase" data-order type="button"><span data-order-label>{% render 'nd-text', text: settings.nd_label_sub %}</span><span aria-hidden="true">↗</span></button>
+      <p class="ssland-offer-disclaimer">{{ s.disclaimer }}</p>
+      <p class="micro" data-nd-status role="status" aria-live="polite"></p>
+    </div>
+    <div class="offer-help">
+      <p><strong>{{ s.help_title }}</strong>{{ s.help_body }}</p>
+      {%- if s.help_link_label != blank -%}
+        <a href="{{ s.help_link_url }}">{{ s.help_link_label }} <span aria-hidden="true">↗</span></a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SS · Subscription offer",
+  "tag": "div",
+  "class": "section-ssland-offer",
+  "settings": [
+    { "type": "paragraph", "content": "Price tokens: [sub], [once], [once_delivered], [shipping], [savings], [percent], [sub_per_can], [once_per_can], [cans]. Button text: Theme settings > Star Sweat new design." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "YOUR SUBSCRIPTION" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "HTML allowed.", "default": "Begin your ritual." },
+    { "type": "text", "id": "subcopy", "label": "Subheading", "default": "Thirty cans, delivered every 30 days." },
+    { "type": "text", "id": "group_label", "label": "Choice label (screen readers)", "default": "Choose your supply" },
+    { "type": "text", "id": "unit", "label": "Price unit", "default": "/ [cans]-pack" },
+    { "type": "header", "content": "Subscription card" },
+    { "type": "text", "id": "sub_title", "label": "Title", "default": "Subscribe &amp; Save" },
+    { "type": "text", "id": "sub_badge", "label": "Badge", "default": "SAVE [percent]%" },
+    { "type": "text", "id": "sub_note", "label": "Note", "default": "[sub_per_can] per can · free shipping" },
+    { "type": "textarea", "id": "sub_list", "label": "List", "info": "One item per line.", "default": "[cans] cans delivered every 30 days\nSave [savings] on the product, plus shipping\nSkip, pause or cancel before renewal\nFormula improvements included when introduced" },
+    { "type": "textarea", "id": "renewal", "label": "Renewal note", "default": "Renews automatically at [sub] every 30 days until canceled." },
+    { "type": "header", "content": "One-time card" },
+    { "type": "text", "id": "once_title", "label": "Title", "default": "One-time purchase" },
+    { "type": "text", "id": "once_note", "label": "Note", "default": "[shipping] shipping · [once_delivered] delivered" },
+    { "type": "text", "id": "once_summary", "label": "Summary", "default": "No recurring deliveries" },
+    { "type": "header", "content": "Below the cards" },
+    { "type": "text", "id": "disclaimer", "label": "Disclaimer", "default": "Cans cannot be returned once shipped." },
+    { "type": "text", "id": "help_title", "label": "Delivery title", "default": "Inside your delivery" },
+    { "type": "textarea", "id": "help_body", "label": "Delivery text", "info": "HTML allowed.", "default": "30 × 12 oz cans of Elemental Water®.<br/>Pure, clean taste. No flavor. No fizz." },
+    { "type": "text", "id": "help_link_label", "label": "Help link", "default": "A question before you begin?" },
+    { "type": "text", "id": "help_link_url", "label": "Help link URL", "default": "mailto:info@starsweat.life" }
+  ],
+  "presets": [{ "name": "SS · Subscription offer" }]
+}
+{% endschema %}

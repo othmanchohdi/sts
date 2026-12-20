@@ -1,0 +1,11 @@
+#ssland-page .brand-world .outlook-story{position:absolute;top:13%;left:max(6%,calc((100% - 1208px)/2));width:48%;max-width:650px;}
+#ssland-page .brand-world .outlook-story .ssland-benefits-head{position:static;width:100%;max-width:none;}
+#ssland-page .brand-world .outlook-copy{max-width:490px!important;margin:28px 0 0!important;color:#eee8df;font-size:18px!important;line-height:1.75;text-shadow:0 1px 15px #07101c80;}
+#ssland-page .brand-world .outlook-copy p{margin:0;color:inherit;font-size:inherit;line-height:inherit;}
+#ssland-page .brand-world .outlook-copy p+p{margin-top:18px;}
+@media(min-width:750px) and (max-width:1100px){#ssland-page .brand-world .outlook-story{width:59%;}#ssland-page .brand-world .outlook-copy{font-size:16px!important;max-width:430px!important;}}
+@media(max-width:749px){
+#ssland-page .brand-world .outlook-story{display:contents;}
+#ssland-page .brand-world .outlook-story .ssland-benefits-head{position:absolute;top:clamp(28px,10vw,55px);left:7%;width:87%;}
+#ssland-page .brand-world .outlook-copy{max-width:none!important;margin:0!important;padding:28px 7% 38px;font-size:17px!important;line-height:1.75;background:#07101c;}
+}

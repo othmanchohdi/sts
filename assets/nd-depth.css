@@ -1,0 +1,151 @@
+/* Editorial depth: distinct chapters, sparse ornament, useful content. */
+#ssland-page .chapter-links{display:flex;flex-wrap:wrap;gap:12px 36px;padding:26px 0;border-bottom:1px solid #b6a8bd60;}
+#ssland-page .chapter-links a{font-size:14px;color:#6c507c;text-decoration:none;padding:8px 0;}
+#ssland-page .section-kicker{display:flex;justify-content:space-between;gap:30px;font-size:11px;letter-spacing:.12em;color:#705780;margin-bottom:30px;}
+#ssland-page .chapter-lede{font-size:23px;line-height:1.5;}
+#ssland-page .can-guide{padding:80px 0;}
+#ssland-page .guide-heading{display:flex;justify-content:space-between;align-items:center;gap:50px;margin-bottom:35px;}
+#ssland-page .guide-heading p{color:#6a5d71;}
+#ssland-page .can-ledger{display:grid;grid-template-columns:1fr 1fr;gap:65px;border-top:1px solid #b6a8bd60;padding-top:35px;}
+#ssland-page .ledger-main{display:flex;align-items:flex-start;gap:30px;}
+#ssland-page .large-element{font-family:var(--ssl-font-serif);font-style:italic;color:#bd347e;font-size:100px;line-height:1;}
+#ssland-page .ledger-main h3{font-size:29px;}
+#ssland-page .can-ledger dl{margin:0;}
+#ssland-page .can-ledger dl>div{border-bottom:1px solid #b6a8bd60;padding:0 0 24px;margin-bottom:24px;}
+#ssland-page .can-ledger dt{font-family:var(--ssl-font-serif);font-size:30px;color:#765785;display:flex;gap:20px;align-items:center;}
+#ssland-page .can-ledger dt span{font-family:var(--ssl-font-body);font-size:17px;color:#302635;}
+#ssland-page .can-ledger dd{margin:12px 0 0;font-size:15px;line-height:1.7;color:#62586a;}
+#ssland-page .can-ledger dd strong{font-weight:500;color:#302635;}
+#ssland-page .molecule-chapter{background:#101017;color:#eae4ef;padding:90px 0;}
+#ssland-page .molecule-chapter>.page-width{display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:center;}
+#ssland-page .molecule-copy em,#ssland-page .molecule-copy .ssland-eyebrow{color:#c9b5de;}
+#ssland-page .molecule-copy p{color:#cbc2d6;}
+#ssland-page .molecule-visual{padding:60px 0 30px;position:relative;display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:70px 20px;}
+#ssland-page .water-molecule,#ssland-page .hydrogen-molecule{display:flex;align-items:center;position:relative;}
+#ssland-page .water-molecule span,#ssland-page .water-molecule b,#ssland-page .hydrogen-molecule span{display:grid;place-items:center;width:58px;height:58px;border:1px solid #b199c88c;border-radius:50%;font-family:var(--ssl-font-serif);font-size:25px;font-weight:400;background:#1d1827;}
+#ssland-page .water-molecule b{width:86px;height:86px;transform:translateY(-24px);margin:0 -5px;z-index:1;}
+#ssland-page .hydrogen-molecule span{border-color:#dd7caf;background:radial-gradient(circle at 35% 30%,#6d365a,#211621);color:#f4cce0;}
+#ssland-page .hydrogen-molecule span+span{margin-left:-5px;}
+#ssland-page .molecule-legend{display:flex;justify-content:space-around;gap:30px;width:100%;font-size:10px;letter-spacing:.08em;color:#c7b3d6;}
+#ssland-page .molecule-visual small{display:block;width:100%;text-align:center;font-size:12px;color:#a99eb5;}
+#ssland-page .packaging-chapter{padding:90px 0;display:grid;grid-template-columns:.8fr 1.2fr;gap:10%;align-items:center;}
+#ssland-page .packaging-chapter figure{text-align:center;background:radial-gradient(ellipse,#e1d6e8,transparent 66%);}
+#ssland-page .packaging-chapter img{display:block;margin-inline:auto;height:560px;max-width:100%;width:auto;object-fit:contain;filter:drop-shadow(0 22px 25px #77627b22);}
+#ssland-page .reason-row{display:flex;gap:25px;padding:22px 0;border-top:1px solid #b6a8bd60;}
+#ssland-page .reason-row>span{font-size:12px;color:#876c98;padding-top:4px;}
+#ssland-page .reason-row h3{font-size:23px;margin:0 0 10px;}
+#ssland-page .reason-row p{margin:0;color:#62586a;}
+#ssland-page .routine-guide{padding:80px 0;background:#e6deeb;}
+#ssland-page .routine-guide>.page-width{display:grid;grid-template-columns:1fr 1fr;gap:12%;}
+#ssland-page .routine-notes{list-style:none;margin:0;padding:0;}
+#ssland-page .routine-notes li{border-top:1px solid #b6a8bd80;padding:20px 0;}
+#ssland-page .routine-notes span{font-size:11px;color:#725582;letter-spacing:.1em;}
+#ssland-page .routine-notes h3{font-family:var(--ssl-font-serif);font-size:29px;margin:12px 0;}
+#ssland-page .routine-notes p{margin:0;}
+#ssland-page .delivery-guide{padding:80px 0;}
+#ssland-page .delivery-comparison{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:40px;}
+#ssland-page .delivery-comparison article{padding-top:25px;border-top:1px solid #b6a8bd80;}
+#ssland-page .delivery-label{font-size:11px;letter-spacing:.1em;color:#725582;}
+#ssland-page .delivery-comparison h3{font-size:34px;}
+#ssland-page .delivery-comparison h3 small{font-size:14px;letter-spacing:0;}
+#ssland-page .delivery-comparison ul{padding-left:18px;font-size:15px;line-height:1.8;margin:24px 0;}
+#ssland-page .delivery-comparison .ssland-btn-gold{display:inline-flex;gap:35px;align-items:center;background:#ff459f;color:#190e19;padding:16px 24px;font-size:14px;text-decoration:none;}
+#ssland-page .founder-cover{background:#e5ddec;padding:75px 0;}
+#ssland-page .founder-cover>.page-width{display:grid;grid-template-columns:1.25fr .75fr;gap:70px;align-items:center;}
+#ssland-page .founder-cover h1{font-size:clamp(54px,5.5vw,80px);}
+#ssland-page .founder-cover figure{max-width:440px;}
+#ssland-page .founder-cover img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;}
+#ssland-page .founder-cover figcaption{font-size:10px;letter-spacing:.12em;margin-top:18px;color:#6f587c;}
+#ssland-page .founder-letter{padding:90px 0;display:grid;grid-template-columns:.85fr 1.15fr;gap:10%;}
+#ssland-page .letter-side h2{font-family:var(--ssl-font-serif);font-size:52px;}
+#ssland-page .letter-body .letter-opening{font-family:var(--ssl-font-serif);font-size:32px;line-height:1.45;color:#49364f;margin-top:0;}
+#ssland-page .letter-body .letter-signature{font-family:var(--ssl-font-serif);font-size:30px;font-style:italic;color:#765785;margin:30px 0 0;}
+#ssland-page .letter-caption{font-size:12px;color:#6a5d71;}
+#ssland-page .name-chapter{background:#101017;color:#eee8f2;padding:90px 0;}
+#ssland-page .name-chapter em,#ssland-page .name-chapter .ssland-eyebrow{color:#c9b5de;}
+#ssland-page .name-pair{display:grid;grid-template-columns:1fr 1fr;gap:10%;margin-top:40px;}
+#ssland-page .name-word{display:block;font-family:var(--ssl-font-serif);font-size:clamp(80px,10vw,140px);line-height:1.05;margin-bottom:35px;}
+#ssland-page .name-pair h3{font-size:25px;}
+#ssland-page .name-pair p{color:#c8bfd2;max-width:460px;}
+#ssland-page .name-closing{font-family:var(--ssl-font-serif);font-size:35px;text-align:center;border-top:1px solid #b6a8bd40;padding-top:45px;margin-top:50px;}
+#ssland-page .mission-chapter{padding:90px 0;display:grid;grid-template-columns:1fr 1fr;gap:10%;}
+#ssland-page .mission-context{font-size:13px;color:#73647b;border-top:1px solid #b6a8bd60;padding-top:20px;}
+#ssland-page .beliefs-chapter{background:#e7e0ec;padding:85px 0;}
+#ssland-page .belief-list{display:grid;grid-template-columns:1fr 1fr;gap:30px 70px;margin-top:45px;}
+#ssland-page .belief-list article{display:flex;gap:24px;border-top:1px solid #b6a8bd80;padding-top:25px;}
+#ssland-page .belief-list article>span{font-size:12px;color:#81648e;padding-top:5px;}
+#ssland-page .belief-list h3{font-family:var(--ssl-font-serif);font-size:30px;margin-top:0;}
+.story-page #ssland-page .story-company{background:#f1eee7;}
+#ssland-page .company-after{max-width:740px;margin:40px auto 0;}
+#ssland-page .lab-purpose{padding:75px 0;display:grid;grid-template-columns:1fr 1fr;gap:10%;position:relative;}
+#ssland-page .anchor-target{position:absolute;top:0;}
+#ssland-page .project-agenda{background:#e7dfec;padding:80px 0;}
+#ssland-page .agenda-intro{max-width:720px;}
+#ssland-page .project-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:45px;align-items:start;}
+#ssland-page .project-card{padding:34px;background:#f6f2f6;border:1px solid #b6a8bd55;}
+#ssland-page .project-top{display:flex;justify-content:space-between;gap:15px;font-size:10px;letter-spacing:.1em;color:#765785;}
+#ssland-page .project-card h3{font-family:var(--ssl-font-serif);font-size:38px;margin:27px 0 20px;}
+#ssland-page .project-card p{font-size:15px;color:#62526b;}
+#ssland-page .project-track{margin:30px 0 15px;padding:18px 0;border-top:1px solid #b6a8bd60;border-bottom:1px solid #b6a8bd60;color:#765785;font-size:13px;line-height:1.8;}
+#ssland-page .project-card small{display:block;color:#75677e;font-size:12px;line-height:1.6;min-height:40px;}
+#ssland-page .project-brief summary{display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;list-style:none;font-size:14px;padding-top:25px;color:#3d2b46;}
+#ssland-page .project-brief summary::-webkit-details-marker{display:none;}
+#ssland-page .project-brief[open] summary span{transform:rotate(45deg);}
+#ssland-page .project-brief>div{padding-top:14px;}
+#ssland-page .project-brief h4{font-weight:500;font-size:16px;margin:20px 0 8px;color:#3d2b46;}
+#ssland-page .project-brief p{margin-top:0;}
+#ssland-page .project-brief a{font-size:13px;color:#765785;}
+#ssland-page .result-guide{padding:85px 0;}
+#ssland-page .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px 70px;margin:40px 0;}
+#ssland-page .result-grid article{border-top:1px solid #b6a8bd70;padding-top:25px;}
+#ssland-page .result-grid span{font-size:11px;letter-spacing:.1em;color:#765785;}
+#ssland-page .result-grid h3{font-size:25px;}
+#ssland-page .product-status{display:flex;gap:20px;background:#e6dfeb;padding:28px 32px;margin-top:45px;}
+#ssland-page .status-dot{width:8px;height:8px;border-radius:50%;background:#a76d99;flex:none;margin-top:11px;}
+#ssland-page .product-status h3{font-size:22px;margin:0 0 12px;}
+#ssland-page .product-status p{margin:0;}
+#ssland-page .evidence-guide{background:#1c1823;color:#e9e0ef;padding:75px 0;}
+#ssland-page .evidence-guide>.page-width{display:grid;grid-template-columns:1fr 1fr;gap:10%;}
+#ssland-page .evidence-guide em,#ssland-page .evidence-guide .ssland-eyebrow{color:#c9b5de;}
+#ssland-page .evidence-steps article{display:flex;gap:25px;border-top:1px solid #c9b5de40;padding:24px 0;}
+#ssland-page .evidence-steps article>span{font-size:12px;color:#c9b5de;}
+#ssland-page .evidence-steps h3{font-size:24px;margin-top:0;}
+#ssland-page .evidence-steps p{color:#c9bfd3;margin-bottom:0;}
+#ssland-page .upgrade-standard{background:#e7dfeb;padding:85px 0;}
+#ssland-page .upgrade-types{display:grid;grid-template-columns:repeat(3,1fr);gap:45px;margin:40px 0;}
+#ssland-page .upgrade-types h3{font-family:var(--ssl-font-serif);font-size:30px;}
+#ssland-page .decision-path{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:25px;padding:30px 0;border-block:1px solid #b6a8bd80;}
+#ssland-page .decision-path b{display:block;font-size:24px;font-weight:400;color:#765785;margin-bottom:12px;}
+#ssland-page .decision-path span{font-size:14px;line-height:1.5;}
+#ssland-page .upgrade-after{max-width:750px;margin-top:40px;}
+@media(max-width:749px){
+ #ssland-page .chapter-links{gap:8px 25px;padding:20px 0;}#ssland-page .chapter-links a{font-size:13px;}
+ #ssland-page .section-kicker{display:block;font-size:10px;line-height:1.8;}#ssland-page .section-kicker span{display:block;}
+ #ssland-page .chapter-lede{font-size:21px;}
+ #ssland-page .can-guide,#ssland-page .packaging-chapter,#ssland-page .delivery-guide,#ssland-page .founder-letter,#ssland-page .mission-chapter,#ssland-page .lab-purpose,#ssland-page .result-guide{padding:55px 0;}
+ #ssland-page .guide-heading{display:block;margin-bottom:25px;}
+ #ssland-page .can-ledger,#ssland-page .molecule-chapter>.page-width,#ssland-page .packaging-chapter,#ssland-page .routine-guide>.page-width,#ssland-page .founder-cover>.page-width,#ssland-page .founder-letter,#ssland-page .mission-chapter,#ssland-page .lab-purpose,#ssland-page .evidence-guide>.page-width{grid-template-columns:1fr;gap:30px;}
+ #ssland-page .ledger-main{display:block;}#ssland-page .large-element{font-size:80px;display:block;margin-bottom:25px;}
+ #ssland-page .molecule-chapter,#ssland-page .routine-guide,#ssland-page .name-chapter,#ssland-page .beliefs-chapter,#ssland-page .project-agenda,#ssland-page .evidence-guide,#ssland-page .upgrade-standard{padding:55px 0;}
+ #ssland-page .molecule-visual{gap:50px 15px;padding:40px 0 10px;}
+ #ssland-page .water-molecule span,#ssland-page .hydrogen-molecule span{width:42px;height:42px;font-size:22px;}
+ #ssland-page .water-molecule b{width:65px;height:65px;transform:translateY(-18px);}
+ #ssland-page .molecule-legend{font-size:9px;gap:15px;}
+ #ssland-page .packaging-chapter img{height:330px;}
+ #ssland-page .delivery-comparison{grid-template-columns:1fr;gap:30px;}
+ #ssland-page .delivery-comparison h3{font-size:31px;}
+ #ssland-page .founder-cover{padding:45px 0;}
+ #ssland-page .founder-cover h1{font-size:48px;}
+ #ssland-page .founder-cover figure{width:80%;margin:10px auto 0;}
+ #ssland-page .letter-side h2{font-size:42px;}
+ #ssland-page .letter-body .letter-opening{font-size:28px;}
+ #ssland-page .name-pair{grid-template-columns:1fr;gap:30px;}
+ #ssland-page .name-word{font-size:95px;margin-bottom:22px;}
+ #ssland-page .name-closing{font-size:28px;}
+ #ssland-page .belief-list,#ssland-page .project-grid,#ssland-page .result-grid,#ssland-page .upgrade-types{grid-template-columns:1fr;gap:25px;}
+ #ssland-page .project-card{padding:26px 22px;}
+ #ssland-page .project-card h3{font-size:34px;}
+ #ssland-page .project-card small{min-height:0;}
+ #ssland-page .product-status{padding:24px 20px;gap:14px;}
+ #ssland-page .decision-path{grid-template-columns:1fr 1fr;gap:30px;}
+}

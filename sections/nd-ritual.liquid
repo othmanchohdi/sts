@@ -1,0 +1,47 @@
+<section class="ssland-ground--dawn">
+  <div class="ssland-section-inner">
+    <div class="campaign-ritual">
+      <figure class="campaign-ritual-image">
+        {%- render 'nd-image',
+          image: section.settings.image,
+          fallback: 'nd-lifestyle-01-first-light-v2.webp',
+          alt: section.settings.image_alt,
+          width: 1536,
+          height: 1024,
+          decoding: 'async',
+          loading: 'lazy'
+        -%}
+      </figure>
+      <div class="campaign-ritual-copy">
+        <div class="ssland-eyebrow">{{ section.settings.eyebrow }}</div>
+        <h2 class="ssland-font-display ssland-ritual-heading">{{ section.settings.heading }}</h2>
+        <p class="campaign-ritual-lede">{{ section.settings.lede }}</p>
+        <p class="ssland-ritual-subcopy">{{ section.settings.subcopy }}</p>
+        <p class="ritual-use-note">{{ section.settings.note }}</p>
+        {%- if section.settings.button_label != blank -%}
+          <a class="ssland-btn-outline primary-purchase" href="{{ section.settings.button_url }}">{{ section.settings.button_label }} <span aria-hidden="true">↗</span></a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SS · Daily ritual",
+  "tag": "div",
+  "class": "section-ssland-ritual",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "A woman opens linen curtains in morning light, with Star Sweat beside her notebook" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE DAILY RITUAL" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "HTML allowed.", "default": "Replenish<br/>Your Star" },
+    { "type": "text", "id": "lede", "label": "Lede", "info": "HTML allowed.", "default": "Before the inbox.<br/>Before the noise." },
+    { "type": "textarea", "id": "subcopy", "label": "Text", "default": "Open a cold can. Take a moment. Make the day yours." },
+    { "type": "textarea", "id": "note", "label": "Use note", "default": "Our suggested routine is one can daily. Follow the use and storage directions on your can." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Subscribe" },
+    { "type": "text", "id": "button_url", "label": "Button URL", "default": "#offer" }
+  ],
+  "presets": [{ "name": "SS · Daily ritual" }]
+}
+{% endschema %}

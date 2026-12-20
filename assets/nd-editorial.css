@@ -1,0 +1,261 @@
+/* December 9 — one visual language: ink, warm paper, metal, first light. */
+#ssland-page{--ssl-paper:#f0eee8;--ssl-ink-muted:#aaa8b2}
+#ssland-page .ssland-section-inner{max-width:1320px;padding:108px 56px}
+#ssland-page h2{font-family:var(--ssl-font-body);text-transform:none;font-weight:400;font-size:clamp(36px,4vw,58px);line-height:1.08;letter-spacing:-.045em;text-wrap:initial}
+#ssland-page p{line-height:1.65}
+#ssland-page .ssland-eyebrow{font-size:10px;letter-spacing:.2em;font-weight:500;margin-bottom:26px}
+#ssland-page h3{font-family:var(--ssl-font-body);font-weight:500;letter-spacing:-.025em}
+#ssland-page .ssland-ground--paper,#ssland-page .ssland-ground--dawn,#ssland-page .ssland-ground--aluminum{--ssl-ink-muted:#625e68;--ssl-accent:#674e7c}
+#ssland-page .ssland-topbar-header{max-width:1320px;margin:auto;padding:25px 56px!important;border-bottom:1px solid #ffffff12}
+#ssland-page .ssland-topbar-cta{border:0!important;padding:10px 0 10px 24px!important}
+#ssland-page .ssland-hero-inner{padding-top:52px;padding-bottom:90px}
+#ssland-page .ssland-hero-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:'copy media' 'purchase media';gap:0 7%;align-items:center}
+#ssland-page .ssland-hero-copy{grid-area:copy;min-width:0}
+#ssland-page .ssland-hero-headline{font-family:var(--ssl-font-display);font-size:clamp(34px,3.3vw,49px)!important;line-height:1.12!important;letter-spacing:-.025em;max-width:none;margin:0 0 25px!important;text-wrap:initial!important}
+#ssland-page .ssland-hero-story{font-size:27px!important;line-height:1.2!important;margin-bottom:25px!important;color:#c6b3dc!important}
+#ssland-page .ssland-hero-subcopy{font-size:14px!important;max-width:440px;color:#c3bfca}
+#ssland-page .ssland-hero-subcopy p+p{margin-top:12px}
+#ssland-page .ssland-hero-badges{font-size:10px;margin-top:22px!important;letter-spacing:.02em}
+.hero-purchase{grid-area:purchase;align-self:start;min-width:0}
+#ssland-page .ssland-hero-priceblock{margin-top:25px!important;padding:20px 0!important;border-color:#ffffff20!important}
+#ssland-page .ssland-hero-price{font-size:32px!important}
+#ssland-page .ssland-hero-ctas{display:flex;flex-direction:row;gap:18px;align-items:center}
+#ssland-page .ssland-hero-ctas .ssland-btn-gold{flex:1;min-width:135px;justify-content:space-between}
+#ssland-page .ssland-hero-ctas .ssland-btn-outline{flex:1;border:0!important;font-size:11px!important;min-width:0;padding:12px 0!important}
+#ssland-page .ssland-hero-media{grid-area:media;min-width:0;display:block;align-self:stretch}
+#ssland-page .ssland-hero-media-main{height:100%!important;min-height:600px;aspect-ratio:auto!important;border:0!important;background:#08090d!important}
+#ssland-page .ssland-hero-media-main img{height:100%!important;position:absolute;inset:0;object-position:center!important}
+#ssland-page .hero-purchase .terms{font-size:10px!important;color:#aaa6b5}
+#ssland-page .hero-purchase .one-time-link{font-size:10px;margin-top:10px}
+#ssland-page .ssland-btn-gold{background:#e9e6dd;color:#15121b;border:1px solid #e9e6dd}
+#ssland-page .ssland-btn-gold:hover{background:#d8c9ee;transform:none}
+/* The sky has room to be immense. */
+#ssland-page .section-ssland-benefits .ssland-section-inner{padding-top:0}
+#ssland-page .brand-world{margin:0 -56px 52px}
+#ssland-page .brand-world .ssland-benefits-head{left:6%;top:15%;width:70%;max-width:600px}
+#ssland-page .brand-world h2{font-family:var(--ssl-font-serif);font-size:clamp(42px,5.5vw,78px)!important;line-height:1.02!important;letter-spacing:-.035em}
+#ssland-page .campaign-benefits+.ssland-benefits-subcopy{max-width:730px;font-size:20px!important;margin:0 0 48px}
+#ssland-page .ssland-benefits-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;background:transparent;border-top:1px solid #cfcad0;border-bottom:1px solid #cfcad0;gap:0}
+#ssland-page .ssland-benefit-card{background:none!important;padding:30px 30px 30px 0!important;border:0!important;min-height:0}
+#ssland-page .ssland-benefit-card+.ssland-benefit-card{padding-left:30px!important;border-left:1px solid #cfcad0!important}
+#ssland-page .ssland-benefit-title{font-size:23px!important;margin-bottom:17px!important}
+#ssland-page .ssland-benefit-body{font-size:14px!important;color:#514c58}
+#ssland-page .card-index{margin-bottom:24px;font-size:9px;letter-spacing:.13em;color:#6d557e}
+.evidence-tag{display:block;font-size:9px;color:#716b78;letter-spacing:.03em;margin-top:26px}
+#ssland-page .section-bottom{margin-top:20px;gap:30px;align-items:center}
+#ssland-page .section-bottom .micro{font-size:10px!important;max-width:550px}
+#ssland-page .section-bottom .text-link{font-size:11px;white-space:nowrap}
+/* One still life, three plainly different formulas. */
+#ssland-page .section-ssland-comparison section{background:#e7e3dc}
+#ssland-page .section-ssland-comparison .ssland-section-inner{padding-top:80px;padding-bottom:80px}
+#ssland-page .ssland-comparison-head{margin-bottom:40px}
+.comparison-still{margin:0;overflow:hidden}
+.comparison-still img{display:block;width:100%;height:auto}
+#ssland-page .ssland-comparison-grid{gap:0!important;border-top:1px solid #aaa3ac}
+#ssland-page .ssland-comparison-card{background:none!important;min-height:0!important;box-shadow:none!important;border:0!important;color:#231e29!important;border-radius:0!important}
+#ssland-page .ssland-comparison-card+.ssland-comparison-card{border-left:1px solid #bdb6bf!important}
+#ssland-page .ssland-comparison-card-content{padding:28px 24px 20px}
+#ssland-page .ssland-comparison-card-title{font-size:21px!important;color:#231e29!important;margin-bottom:18px}
+#ssland-page .comparison-list{color:#615a66;font-size:12px;line-height:1.6}
+#ssland-page .comparison-list li{padding:5px 0}
+#ssland-page .ssland-comparison-footnote{font-size:11px;color:#6d557e;padding-top:24px}
+#ssland-page .comparison-star{background:#f2eee7!important}
+/* Hydrogen leads the ingredient story. */
+#ssland-page .ssland-formula-head{align-items:flex-end;gap:40px;margin-bottom:52px}
+#ssland-page .ssland-formula-subcopy{font-size:25px!important;line-height:1.2;margin:0}
+#ssland-page .ssland-formula-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr!important;grid-template-rows:1fr 1fr;gap:0!important;border-top:1px solid #38313f;border-bottom:1px solid #38313f}
+#ssland-page .ssland-formula-card{padding:28px!important;min-width:0;border:0!important;background:transparent!important;border-left:1px solid #38313f!important}
+#ssland-page .ssland-formula-card:nth-child(n+4){border-top:1px solid #38313f!important}
+#ssland-page .ssland-formula-card--highlight{grid-row:span 2;border-left:0!important;border-top:1px solid #ff4f9e!important;background:radial-gradient(ellipse at 0% 10%,#ff4f9e0c,transparent 80%)!important}
+#ssland-page .ssland-formula-symbol{font-family:var(--ssl-font-serif);font-size:45px!important;line-height:1.1;margin-bottom:14px!important}
+#ssland-page .ssland-formula-card--highlight .ssland-formula-symbol{font-size:105px!important;margin-top:20px;margin-bottom:45px!important}
+#ssland-page .ssland-formula-name{font-size:17px!important}
+#ssland-page .ssland-formula-body{font-size:12px!important;color:#beb8c6;max-width:300px}
+#ssland-page .ssland-formula-body .text-link{font-size:11px;margin:18px 0}
+#ssland-page .ssland-formula-tag{margin-top:22px;font-size:8px!important}
+#ssland-page .formula-note{font-size:10px!important;margin-top:22px;max-width:740px}
+#ssland-page .section-ssland-how-it-works .ssland-section-inner{padding-top:75px;padding-bottom:75px}
+#ssland-page .ssland-howitworks-heading{font-size:40px!important}
+#ssland-page .ssland-howitworks-grid{margin-top:40px;gap:0!important}
+#ssland-page .step-number{font-family:var(--ssl-font-serif);font-size:30px;margin-bottom:22px;color:#8b769e}
+#ssland-page .ssland-howitworks-title{font-size:18px!important}
+#ssland-page .ssland-howitworks-body{font-size:13px!important}
+/* Human moments carry the belief. */
+#ssland-page .section-ssland-ritual section{background:#e8e2d9}
+#ssland-page .section-ssland-ritual .ssland-section-inner{padding-top:0;padding-bottom:0}
+.campaign-ritual{gap:8%;align-items:center}
+.campaign-ritual-image{margin-left:-56px}
+.campaign-ritual-image img{aspect-ratio:4/5;object-position:center}
+#ssland-page .campaign-ritual-copy{padding:55px 0}
+#ssland-page .campaign-ritual-copy h2{font-family:var(--ssl-font-display);font-size:clamp(36px,3.8vw,52px)!important;line-height:1.12!important}
+.campaign-ritual-lede{font-size:27px!important;line-height:1.2!important;color:#4d4052}
+#ssland-page .campaign-ritual-copy .ssland-ritual-subcopy{font-size:14px}
+#ssland-page .campaign-ritual-copy .ssland-btn-outline{font-size:12px}
+#ssland-page .section-ssland-testimonials section{background:#0c0d12;color:#f0eee7}
+.mindset-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:9%;align-items:center}
+#ssland-page .mindset-copy h2{font-size:clamp(40px,4.4vw,64px);margin-bottom:34px}
+.mindset-copy h2 em{font-family:var(--ssl-font-serif);font-weight:400;color:#c8b6ef}
+.mindset-copy p{font-size:14px;color:#bdb7c7;max-width:400px;margin:0 0 20px}
+.mindset-signoff{border-top:1px solid #ffffff28;margin-top:30px;padding-top:22px;letter-spacing:.07em;font-size:10px;color:#c8b6ef;text-transform:uppercase}
+#ssland-page .mindset-layout .shoot-shared-frame{margin:0 -56px 0 0;height:610px}
+#ssland-page .mindset-layout .shoot-shared-frame img{width:100%;height:100%;object-fit:cover;object-position:64% center;aspect-ratio:auto}
+/* Labs reads like an editorial desk, not a collection of promises. */
+#ssland-page .section-ssland-science section{background:#101017}
+#ssland-page .ssland-science-head{display:grid;grid-template-columns:1fr 1fr;gap:0 12%;align-items:end;margin-bottom:42px}
+#ssland-page .ssland-science-head>.ssland-eyebrow{grid-column:1/-1}
+#ssland-page .ssland-science-subcopy{font-size:15px!important;margin:0!important;max-width:420px;color:#bdb6c7}
+#ssland-page .labs-water-study{aspect-ratio:3.4;margin-bottom:20px}
+#ssland-page .research-row .ssland-faq-summary{padding:23px 0!important;font-size:20px!important;font-weight:400}
+.research-row small{display:block;font-size:8px;letter-spacing:.15em;color:#b7a1ce;margin-bottom:8px}
+#ssland-page .research-row .ssland-faq-body{max-width:750px;font-size:14px!important}
+#ssland-page .research-row .text-link{font-size:12px}
+.lab-standard{display:flex;gap:16px;align-items:flex-start;padding:25px 0 0;margin-top:24px;max-width:720px}
+.status-dot{width:5px;height:5px;background:#ff4f9e;border-radius:50%;flex:none;margin-top:9px}
+#ssland-page .lab-standard h3{font-size:14px;margin:0 0 8px}
+.lab-standard p{font-size:12px;color:#aaa2b5;margin:0}
+/* An easy decision, with complete recurring terms. */
+#ssland-page .ssland-offer-head{gap:50px;align-items:end}
+#ssland-page .ssland-offer-subcopy{font-size:26px!important;line-height:1.2}
+#ssland-page .ssland-offer-cards{grid-template-columns:1.15fr 1fr!important;gap:20px!important}
+#ssland-page .ssland-offer-card{border:1px solid #4a414f!important;background:#141019!important;padding:32px!important;box-shadow:none!important}
+#ssland-page .ssland-offer-card[aria-checked=true]{background:#211929!important;border-color:#bca3d8!important}
+#ssland-page .ssland-offer-card[aria-checked=false]{opacity:.78}
+#ssland-page .ssland-offer-price{font-size:44px!important}
+#ssland-page .ssland-offer-price-row{margin-top:28px!important}
+#ssland-page .offer-list{font-size:13px;margin:20px 0}
+#ssland-page .renewal-note{color:#b7a9c5!important;font-size:11px!important}
+#ssland-page .ssland-offer-footer{text-align:left;display:flex;align-items:center;gap:28px}
+#ssland-page .ssland-offer-footer .ssland-btn-gold{min-width:0;min-height:55px;font-size:13px}
+#ssland-page .ssland-offer-disclaimer{font-size:10px!important;max-width:180px;text-align:left}
+#ssland-page .ssland-faq-inner{max-width:1050px!important}
+#ssland-page .ssland-faq-summary{font-size:16px!important;font-weight:500;padding:23px 0!important}
+#ssland-page .ssland-faq-body{font-size:14px!important;max-width:760px}
+#ssland-page .ssland-faq-body a{text-underline-offset:4px}
+#ssland-page .ssland-founder-heading{font-size:clamp(35px,3.5vw,50px)!important}
+#ssland-page .ssland-founder-grid{gap:8%!important}
+#ssland-page .ssland-founder-body{font-size:14px!important;color:#514853!important}
+#ssland-page .bearer-lede{font-family:var(--ssl-font-serif);font-size:27px;line-height:1.2!important;color:#6d527c}
+#ssland-page .ssland-founder-media{min-height:610px!important;background:#dad0c5!important}
+#ssland-page .ssland-founder-signature{font-size:15px!important}
+#ssland-page .ssland-final-cta-heading{font-family:var(--ssl-font-display);font-size:clamp(34px,4.1vw,58px)!important;line-height:1.12}
+#ssland-page .ssland-final-cta-inner{padding:100px 32px!important}
+#ssland-page .ssland-final-cta:before{opacity:.45}
+.footer-links{display:flex;flex-wrap:wrap;gap:25px;margin-bottom:27px;font-size:12px}
+.footer-links a{color:#ded4e9;text-decoration:none}
+#ssland-page .ssland-footer-inner{border-top:1px solid #ffffff15;max-width:1320px;padding:45px 56px!important}
+@media(max-width:1000px){
+#ssland-page .ssland-section-inner{padding:80px 32px}
+#ssland-page .ssland-topbar-header{padding:22px 32px!important}
+#ssland-page .ssland-hero-grid{gap:0 5%}
+#ssland-page .ssland-hero-headline{font-size:35px!important}
+#ssland-page .ssland-hero-media-main{min-height:570px}
+#ssland-page .brand-world{margin-left:-32px;margin-right:-32px}
+#ssland-page .ssland-benefit-card{padding:24px 20px 24px 0!important}
+#ssland-page .ssland-benefit-card+.ssland-benefit-card{padding-left:20px!important}
+#ssland-page .ssland-benefit-title{font-size:20px!important}
+#ssland-page .ssland-formula-grid{grid-template-columns:1.1fr 1fr 1fr!important}
+#ssland-page .ssland-formula-card{padding:22px!important}
+.campaign-ritual-image{margin-left:-32px}
+#ssland-page .mindset-layout .shoot-shared-frame{margin-right:-32px;height:570px}
+#ssland-page .ssland-founder-media{min-height:620px!important}
+}
+@media(max-width:700px){
+#ssland-page .ssland-section-inner{padding:65px 24px}
+#ssland-page h2{font-size:36px;line-height:1.12}
+#ssland-page .ssland-topbar-header{padding:21px 24px!important}
+#ssland-page .ssland-topbar-logo .ssland-wordmark{width:95px!important}
+#ssland-page .ssland-hero-inner{padding-top:35px;padding-bottom:55px}
+#ssland-page .ssland-hero-grid{grid-template-columns:1fr;grid-template-areas:'copy' 'media' 'purchase';gap:28px}
+#ssland-page .ssland-hero-headline{font-size:clamp(30px,8.3vw,42px)!important;line-height:1.13!important;margin-bottom:22px!important}
+#ssland-page .ssland-hero-story{font-size:25px!important;margin-bottom:19px!important}
+#ssland-page .ssland-hero-subcopy{font-size:13px!important}
+#ssland-page .ssland-hero-badges{margin-top:18px!important;font-size:9px}
+#ssland-page .ssland-hero-media-main{height:auto!important;min-height:0;aspect-ratio:4/5!important}
+#ssland-page .ssland-hero-media-main img{position:absolute}
+#ssland-page .ssland-hero-priceblock{margin-top:0!important;padding-top:0!important;justify-content:space-between}
+#ssland-page .ssland-hero-ctas{gap:12px}
+#ssland-page .ssland-hero-ctas .ssland-btn-outline{font-size:10px!important}
+#ssland-page .brand-world{margin:0 -24px 34px}
+#ssland-page .brand-world .ssland-benefits-head{width:87%;left:7%;top:10%;max-width:none}
+#ssland-page .brand-world h2{font-size:43px!important;max-width:310px;line-height:1.02!important}
+#ssland-page .brand-world .ssland-eyebrow{font-size:8px;margin-bottom:19px}
+#ssland-page .campaign-benefits+.ssland-benefits-subcopy{font-size:18px!important;margin-bottom:30px}
+#ssland-page .ssland-benefits-grid{grid-template-columns:1fr!important}
+#ssland-page .ssland-benefit-card,#ssland-page .ssland-benefit-card+.ssland-benefit-card{padding:25px 0!important;border:0!important;border-bottom:1px solid #d2ccd6!important}
+#ssland-page .ssland-benefit-card:last-child{border-bottom:0!important}
+#ssland-page .ssland-benefit-title{font-size:23px!important;margin-bottom:12px!important}
+#ssland-page .card-index{margin-bottom:15px}
+.evidence-tag{margin-top:18px}
+#ssland-page .section-bottom{align-items:flex-start;gap:12px;flex-direction:column}
+#ssland-page .ssland-comparison-head{margin-bottom:28px}
+#ssland-page .section-ssland-comparison .ssland-section-inner{padding:60px 24px}
+.comparison-still{margin:0 -24px}
+#ssland-page .ssland-comparison-grid{grid-template-columns:1fr!important}
+#ssland-page .ssland-comparison-card+.ssland-comparison-card{border-left:0!important;border-top:1px solid #bdb6bf!important}
+#ssland-page .ssland-comparison-card-content{padding:23px 12px}
+#ssland-page .ssland-comparison-card-title{margin-bottom:10px;font-size:21px!important}
+#ssland-page .comparison-list{font-size:13px}
+#ssland-page .ssland-comparison-footnote{padding-top:16px}
+#ssland-page .ssland-formula-head{display:block;margin-bottom:30px}
+#ssland-page .ssland-formula-subcopy{font-size:24px!important;margin-top:22px}
+#ssland-page .ssland-formula-grid{grid-template-columns:1fr 1fr!important;grid-template-rows:auto}
+#ssland-page .ssland-formula-card{padding:25px 15px!important}
+#ssland-page .ssland-formula-card--highlight{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:100px 1fr;gap:0 20px}
+#ssland-page .ssland-formula-card--highlight .ssland-formula-symbol{font-size:75px!important;grid-row:span 3;margin:0!important;align-self:center}
+#ssland-page .ssland-formula-card--highlight .ssland-formula-name{margin-top:0}
+#ssland-page .ssland-formula-card--highlight .ssland-formula-tag{grid-column:2}
+#ssland-page .ssland-formula-card:nth-child(2),#ssland-page .ssland-formula-card:nth-child(4){border-left:0!important}
+#ssland-page .ssland-formula-card:last-child{grid-column:auto;display:block}
+#ssland-page .ssland-formula-card:nth-child(n+2){border-top:1px solid #38313f!important}
+#ssland-page .ssland-formula-name{font-size:15px!important}
+#ssland-page .ssland-formula-body{font-size:12px!important}
+#ssland-page .ssland-howitworks-heading{font-size:34px!important}
+#ssland-page .ssland-howitworks-grid{grid-template-columns:1fr 1fr!important;row-gap:28px!important}
+#ssland-page .ssland-howitworks-title{font-size:16px!important}
+#ssland-page .ssland-howitworks-body{font-size:12px!important}
+.campaign-ritual{display:flex;flex-direction:column;gap:0}
+.campaign-ritual-image{margin:0 -24px;align-self:stretch}
+.campaign-ritual-image img{aspect-ratio:1/1}
+#ssland-page .campaign-ritual-copy{padding:40px 0 55px}
+#ssland-page .campaign-ritual-copy h2{font-size:37px!important;margin:0 0 25px}
+.campaign-ritual-lede{font-size:27px!important}
+.mindset-layout{display:flex;flex-direction:column;gap:32px}
+#ssland-page .mindset-copy h2{font-size:47px;margin-bottom:27px}
+#ssland-page .mindset-layout .shoot-shared-frame{margin:0 -24px;height:auto;align-self:stretch}
+#ssland-page .mindset-layout .shoot-shared-frame img{aspect-ratio:1.15;height:auto;object-position:65% center}
+#ssland-page .ssland-science-head{display:block;margin-bottom:28px}
+#ssland-page .ssland-science-subcopy{font-size:14px!important;margin-top:25px!important}
+#ssland-page .labs-water-study{aspect-ratio:1.7;margin-bottom:15px}
+#ssland-page .research-row .ssland-faq-summary{font-size:17px!important}
+#ssland-page .ssland-offer-head{display:block}
+#ssland-page .ssland-offer-subcopy{font-size:25px!important;margin-top:24px}
+#ssland-page .ssland-offer-cards{grid-template-columns:1fr!important;gap:16px!important}
+#ssland-page .ssland-offer-card{padding:25px!important}
+#ssland-page .ssland-offer-footer{display:block}
+#ssland-page .ssland-offer-footer .ssland-btn-gold{width:100%;font-size:12px;gap:15px}
+#ssland-page .ssland-offer-disclaimer{max-width:none;text-align:center;margin-top:14px}
+#ssland-page .ssland-founder-grid{display:flex!important;flex-direction:column;gap:30px!important}
+#ssland-page .ssland-founder-media{width:100%;min-height:420px!important}
+#ssland-page .ssland-founder-heading{font-size:36px!important}
+#ssland-page .ssland-final-cta-inner{padding:75px 24px!important}
+#ssland-page .ssland-final-cta-heading{font-size:34px!important}
+#ssland-page .ssland-footer-inner{padding:40px 24px 100px!important}
+.footer-links{gap:21px;font-size:11px}
+}
+
+/* Final readability corrections from desktop and phone review. */
+#ssland-page .section-ssland-science section{--ssl-ink:#f2eee6;--ssl-ink-muted:#b7afc1;--ssl-accent:#c8b6ef;color:#f2eee6}
+#ssland-page .section-ssland-science h2,#ssland-page .section-ssland-science .ssland-faq-summary{color:#f2eee6!important}
+#ssland-page .section-ssland-science .ssland-faq-body{color:#c9c2d1!important}
+#ssland-page .ssland-formula-card{justify-content:flex-start;gap:0}
+#ssland-page .ssland-formula-body{font-size:14px!important}
+#ssland-page .ssland-formula-tag{margin-top:24px}
+#ssland-page .ssland-formula-card--highlight .ssland-formula-symbol{margin-bottom:30px!important}
+#ssland-page .ssland-hero-headline,#ssland-page .campaign-ritual-copy h2,#ssland-page .ssland-final-cta-heading{text-transform:uppercase}
+@media(min-width:1001px){#ssland-page .ssland-hero-headline{font-size:43px!important}}
+@media(max-width:700px){#ssland-page .ssland-hero-headline{font-size:30px!important}#ssland-page .ssland-formula-body{font-size:13px!important}}
+
+/* Preserve the complete Water Bearer, vessel and falling water at every width. */
+#ssland-page .ssland-founder-media{min-height:0!important;height:auto!important;aspect-ratio:auto!important;align-self:center}
+#ssland-page .ssland-founder-media img{position:relative!important;display:block;width:100%!important;height:auto!important;object-fit:contain!important;object-position:center!important}
+#ssland-page .ssland-founder-media .bearer-caption{left:auto;right:16px;bottom:16px;font-size:8px;letter-spacing:.1em;padding:8px}

@@ -1,0 +1,24 @@
+<nav aria-label="{{ section.settings.label | escape }}" class="chapter-links page-width">
+  {%- for block in section.blocks -%}<a href="{{ block.settings.url }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>{%- endfor -%}
+</nav>
+
+{% schema %}
+{
+  "name": "SS · Chapter links",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Navigation label (screen readers)", "default": "Product guide" }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "url", "label": "Anchor or URL", "default": "#" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "SS · Chapter links" }]
+}
+{% endschema %}

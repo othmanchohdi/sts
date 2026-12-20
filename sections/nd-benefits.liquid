@@ -1,0 +1,59 @@
+<section class="ssland-benefits ssland-ground--paper">
+  <div class="ssland-section-inner ssland-benefits-inner">
+    <div class="benefits-introduction">
+      <div class="ssland-eyebrow">{{ section.settings.eyebrow }}</div>
+      <h2>{{ section.settings.heading }}</h2>
+    </div>
+    <div class="ssland-benefits-grid" id="health-benefits">
+      {%- for block in section.blocks -%}
+        <article class="ssland-benefit-card" {{ block.shopify_attributes }}>
+          <span class="card-index">{{ block.settings.index }}</span>
+          <h3 class="ssland-benefit-title">{{ block.settings.title }}</h3>
+          <div class="ssland-benefit-body">
+            <p>{{ block.settings.body }}</p>
+            {%- if block.settings.dose != blank -%}<p class="benefit-dose">{{ block.settings.dose }}</p>{%- endif -%}
+          </div>
+          {%- if block.settings.link_label != blank -%}
+            <a class="evidence-tag" href="{{ block.settings.link_url }}">{{ block.settings.link_label }} <span aria-hidden="true">↗</span></a>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+    <div class="section-bottom">
+      <p class="micro">{{ section.settings.note }}</p>
+      {%- if section.settings.link_label != blank -%}
+        <a class="text-link" href="{{ section.settings.link_url }}">{{ section.settings.link_label }} <span aria-hidden="true">↗</span></a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SS · Benefits",
+  "tag": "div",
+  "class": "section-ssland-benefits",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE INGREDIENTS. THE POSSIBILITIES." },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "HTML allowed.", "default": "What’s in it<br/>for you." },
+    { "type": "textarea", "id": "note", "label": "Note", "default": "Hydrogen findings are from ingredient studies, not trials of Star Sweat. Doses and results vary." },
+    { "type": "text", "id": "link_label", "label": "Link", "default": "Explore all five research areas" },
+    { "type": "text", "id": "link_url", "label": "Link URL", "default": "/pages/star-sweat-labs#ingredient-science" }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        { "type": "text", "id": "index", "label": "Label", "default": "Molecular hydrogen · Emerging research" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Exercise." },
+        { "type": "textarea", "id": "body", "label": "Text" },
+        { "type": "text", "id": "dose", "label": "Dose line" },
+        { "type": "text", "id": "link_label", "label": "Link", "default": "Explore the research" },
+        { "type": "text", "id": "link_url", "label": "Link URL" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "SS · Benefits" }]
+}
+{% endschema %}

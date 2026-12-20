@@ -1,0 +1,70 @@
+{% doc %}
+  Image for the new design. Uses the merchant's image when set, otherwise
+  the reference asset bundled with the theme (assets/nd-*).
+
+  @param {object} [image] - image_picker value
+  @param {string} fallback - Asset filename used when no image is set
+  @param {string} alt - Alt text (merchant image alt wins when present)
+  @param {number} width - Reference width
+  @param {number} height - Reference height
+  @param {string} [class] - Class attribute
+  @param {string} [id] - Id attribute
+  @param {string} [loading] - lazy | eager
+  @param {string} [decoding] - async
+  @param {string} [fetchpriority] - high
+  @param {string} [sizes] - sizes attribute for merchant images
+  @param {boolean} [hidden] - Decorative: alt="" aria-hidden="true"
+{% enddoc %}
+{%- liquid
+  assign alt_text = alt
+  if image != blank and image.alt != blank
+    assign alt_text = image.alt
+  endif
+  if hidden
+    assign alt_text = ''
+  endif
+-%}
+<img
+  {% if class != blank %}class="{{ class }}"{% endif %}
+  {% if id != blank %}id="{{ id }}"{% endif %}
+  alt="{{ alt_text | escape }}"
+  {% if hidden %}aria-hidden="true"{% endif %}
+  {% if decoding != blank %}decoding="{{ decoding }}"{% endif %}
+  {% if fetchpriority != blank %}fetchpriority="{{ fetchpriority }}"{% endif %}
+  {% if loading != blank %}loading="{{ loading }}"{% endif %}
+  {%- if image != blank -%}
+    {%- liquid
+      assign max_width = image.width | at_most: 3200
+      assign srcset = ''
+      assign steps = '600,900,1200,1600,2000,2400,3200' | split: ','
+      for step in steps
+        assign w = step | plus: 0
+        if w < max_width
+          capture entry
+            echo image | image_url: width: w
+            echo ' '
+            echo w
+            echo 'w, '
+          endcapture
+          assign srcset = srcset | append: entry
+        endif
+      endfor
+      capture last
+        echo image | image_url: width: max_width
+        echo ' '
+        echo max_width
+        echo 'w'
+      endcapture
+      assign srcset = srcset | append: last
+    -%}
+    src="{{ image | image_url: width: max_width }}"
+    srcset="{{ srcset }}"
+    sizes="{{ sizes | default: '100vw' }}"
+    width="{{ image.width }}"
+    height="{{ image.height }}"
+  {%- else -%}
+    src="{{ fallback | asset_url }}"
+    width="{{ width }}"
+    height="{{ height }}"
+  {%- endif -%}
+>

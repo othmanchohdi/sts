@@ -1,0 +1,90 @@
+/* A compact view of product improvement, with research on demand. */
+#ssland-page .labs-visual-heading{max-width:760px;margin:0 auto 32px;text-align:center;}
+#ssland-page .labs-visual-heading h2{font-family:var(--ssl-font-body);font-size:clamp(30px,3.1vw,43px);font-weight:400;line-height:1.18;letter-spacing:-.03em;margin:0;}
+#ssland-page .labs-visual-heading h2 em{font-family:var(--ssl-font-serif);font-size:1.18em;font-weight:400;color:#cdbadf;}
+#ssland-page .labs-visual-heading>p{font-size:14px;line-height:1.7;color:#bfb8c9;max-width:530px;margin:20px auto 0;}
+#ssland-page .labs-evolution{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:34px;max-width:840px;margin:0 auto 35px;position:relative;}
+#ssland-page .labs-current{margin:0;text-align:center;}
+#ssland-page .labs-current img{display:block;height:230px;width:auto;max-width:100%;object-fit:contain;margin:0 auto 14px;filter:drop-shadow(0 12px 20px #0008);}
+#ssland-page .labs-current figcaption{font-size:11px;color:#bfb8c9;}
+#ssland-page .labs-loop{text-align:center;position:relative;}
+#ssland-page .labs-loop::before,#ssland-page .labs-loop::after{content:'→';position:absolute;top:48%;color:#8e718f;font-size:20px;}
+#ssland-page .labs-loop::before{left:-35px;}#ssland-page .labs-loop::after{right:-35px;}
+#ssland-page .labs-loop-label{font-size:9px;letter-spacing:.18em;color:#c9b0ce;}
+#ssland-page .labs-loop-orbit{position:relative;border:1px solid #bb92ca66;border-radius:50%;width:120px;height:120px;margin:18px auto;display:grid;place-items:center;background:radial-gradient(circle,#6e356128,transparent 70%);}
+#ssland-page .labs-loop-orbit span{font-family:var(--ssl-font-body);font-size:14px;line-height:1.55;color:#e3cbe9;}
+#ssland-page .labs-loop-orbit i{position:absolute;width:6px;height:6px;background:#e1b6d0;border-radius:50%;top:-3px;left:calc(50% - 3px);}
+#ssland-page .labs-loop-orbit i:nth-child(2){top:75%;left:3%;background:#ac9bd0;}#ssland-page .labs-loop-orbit i:nth-child(3){top:75%;left:92%;background:#918ec9;}
+#ssland-page .labs-loop p{font-size:11px;color:#bfb8c9;margin:0;}
+#ssland-page .labs-next-version{text-align:center;}
+#ssland-page .labs-next-spark{display:block;font-size:40px;line-height:1;color:#c9b2e2;margin-bottom:18px;}
+#ssland-page .labs-next-version p{font-family:var(--ssl-font-serif);font-size:30px;line-height:1.1;color:#eee8f1;margin:0 0 15px;}
+#ssland-page .labs-next-version small{font-size:10px;color:#b4a5bf;}
+#ssland-page .labs-questions{border-top:1px solid #ffffff20;border-bottom:1px solid #ffffff20;}
+#ssland-page .labs-question-label{font-size:8px;letter-spacing:.15em;color:#b6a4bf;padding:18px 0 14px;}
+#ssland-page .labs-question-buttons{display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:18px;}
+#ssland-page .labs-question-buttons button{appearance:none;border:0;border-left:1px solid #ffffff20;background:none;color:#ded2e6;display:flex;align-items:center;gap:14px;text-align:left;font-family:var(--ssl-font-body);font-size:12px;line-height:1.4;padding:4px 24px;min-height:48px;cursor:pointer;}
+#ssland-page .labs-question-buttons button:first-child{border-left:0;padding-left:0;}
+#ssland-page .labs-question-symbol{font-family:var(--ssl-font-serif);font-style:italic;font-size:32px;min-width:40px;color:#cdbadf;}
+#ssland-page .labs-question-plus{margin-left:auto;color:#e2a6c6;}
+#ssland-page .labs-question-buttons button[aria-expanded=true] .labs-question-symbol{color:#ff79b2;}
+#ssland-page .labs-question-answer{border-top:1px solid #ffffff16;padding:22px 0;max-width:720px;}
+#ssland-page .labs-question-answer>span{font-size:8px;letter-spacing:.1em;color:#d7aac4;}
+#ssland-page .labs-question-answer h3{font-family:var(--ssl-font-serif);font-weight:400;font-size:26px;margin:12px 0;color:#eee8f1;}
+#ssland-page .labs-question-answer p{font-size:13px;line-height:1.7;color:#bfb8c9;margin:0;}
+#ssland-page .labs-visual-close{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:24px 0;}
+#ssland-page .labs-visual-close p{font-size:14px;line-height:1.65;color:#d9d0e0;max-width:530px;margin:0;}
+#ssland-page .labs-visual-close a{white-space:nowrap;font-size:12px;}
+#ssland-page .labs-evidence{border-top:1px solid #ffffff20;border-bottom:1px solid #ffffff20;scroll-margin-top:90px;}
+#ssland-page .labs-evidence>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-size:16px;color:#ddd0e7;}
+#ssland-page .labs-evidence>summary::-webkit-details-marker{display:none;}
+#ssland-page .labs-evidence>summary small{display:block;font-size:8px;letter-spacing:.14em;color:#b5a2bd;margin-bottom:9px;}
+#ssland-page .labs-evidence-plus{font-size:24px;color:#d999b8;}
+#ssland-page .labs-evidence[open]>summary .labs-evidence-plus{transform:rotate(45deg);}
+#ssland-page .labs-evidence-intro,#ssland-page .labs-testing-note{font-size:12px;line-height:1.7;color:#b5adbf;max-width:730px;margin:0 0 24px;}
+#ssland-page .labs-testing-note{margin:24px 0;}
+
+@media(max-width:749px){
+#ssland-page .section-ssland-science .ssland-section-inner{padding-top:48px;padding-bottom:48px;}
+#ssland-page .labs-visual-heading{margin-bottom:28px;}
+#ssland-page .labs-visual-heading h2{font-size:29px;}
+#ssland-page .labs-visual-heading>p{font-size:13px;margin-top:16px;}
+#ssland-page .labs-evolution{grid-template-columns:86px 1fr 1fr;gap:14px;margin-bottom:28px;}
+#ssland-page .labs-current img{height:164px;margin-bottom:10px;}
+#ssland-page .labs-current figcaption{font-size:9px;}
+#ssland-page .labs-loop::before,#ssland-page .labs-loop::after{font-size:13px;top:51%;}
+#ssland-page .labs-loop::before{left:-10px;}#ssland-page .labs-loop::after{right:-12px;}
+#ssland-page .labs-loop-label{font-size:7px;letter-spacing:.1em;}
+#ssland-page .labs-loop-orbit{width:66px;height:66px;margin:13px auto;}
+#ssland-page .labs-loop-orbit span{font-size:28px;}
+#ssland-page .labs-loop p{font-size:9px;line-height:1.5;}
+#ssland-page .labs-next-spark{font-size:27px;margin-bottom:12px;}
+#ssland-page .labs-next-version p{font-size:21px;line-height:1.1;margin-bottom:10px;}
+#ssland-page .labs-next-version small{font-size:8px;line-height:1.4;display:block;}
+#ssland-page .labs-question-buttons button{flex-direction:column;align-items:flex-start;gap:6px;position:relative;padding:4px 12px;font-size:10px;}
+#ssland-page .labs-question-buttons button:last-child{padding-right:0;}
+#ssland-page .labs-question-symbol{font-size:29px;}
+#ssland-page .labs-question-plus{position:absolute;right:10px;top:10px;font-size:14px;}
+#ssland-page .labs-visual-close{display:block;padding:20px 0;}
+#ssland-page .labs-visual-close p{font-size:13px;}
+#ssland-page .labs-visual-close a{margin-top:14px;}
+#ssland-page .labs-evidence>summary{padding:18px 0;font-size:14px;}
+}
+
+/* Keep the process diagram readable, including on narrow phones. */
+#ssland-page .labs-evolution>*{min-width:0;}
+#ssland-page .labs-loop-orbit{margin-top:0;}
+#ssland-page .labs-next-version p{font-size:28px;}
+@media(max-width:749px){
+#ssland-page .labs-evolution{grid-template-columns:1fr 1fr 1fr;gap:18px;}
+#ssland-page .labs-current img{height:154px;}
+#ssland-page .labs-current figcaption,#ssland-page .labs-loop p{font-size:11px;line-height:1.5;}
+#ssland-page .labs-loop-orbit{width:80px;height:80px;margin:0 auto 12px;}
+#ssland-page .labs-loop-orbit span{font-size:11px;line-height:1.5;}
+#ssland-page .labs-loop::before,#ssland-page .labs-loop::after{top:36%;}
+#ssland-page .labs-next-version p{font-size:21px;line-height:1.15;margin-bottom:0;}
+#ssland-page .labs-next-spark{font-size:32px;}
+#ssland-page .labs-question-label{font-size:9px;letter-spacing:.1em;}
+#ssland-page .labs-question-buttons button{font-size:11px;}
+}
+@media(max-width:374px){#ssland-page .labs-evolution{gap:12px;}#ssland-page .labs-loop-orbit{width:70px;height:70px;}#ssland-page .labs-next-version p{font-size:19px;}}

@@ -1,0 +1,69 @@
+{%- comment -%} The Water Bearer. The pour intentionally spans into the next section. {%- endcomment -%}
+<section class="ssland-founder ssland-ground--dawn pour-moment" id="water-bearer-moment">
+  <div class="ssland-section-inner ssland-founder-inner">
+    <div class="ssland-founder-grid">
+      <div class="founder-story">
+        <div class="ssland-eyebrow">{{ section.settings.eyebrow }}</div>
+        <h2 class="ssland-font-display ssland-founder-heading">{{ section.settings.heading }}</h2>
+        <div class="ssland-founder-body">
+          <p class="bearer-lede">{{ section.settings.lede }}</p>
+          {{ section.settings.body }}
+        </div>
+        <div class="founder-person">
+          {%- render 'nd-image',
+            image: section.settings.portrait,
+            fallback: 'nd-founder-mark.jpg',
+            alt: section.settings.portrait_alt,
+            width: 1122,
+            height: 1402,
+            decoding: 'async',
+            loading: 'lazy',
+            sizes: '160px'
+          -%}
+          <div>
+            <blockquote>{{ section.settings.quote }}</blockquote>
+            <p>{{ section.settings.name }} <span>{{ section.settings.role }}</span></p>
+          </div>
+        </div>
+        {%- if section.settings.link_label != blank -%}
+          <a class="text-link story-entry" href="{{ section.settings.link_url }}">{{ section.settings.link_label }} <span aria-hidden="true">↗</span></a>
+        {%- endif -%}
+      </div>
+      <figure class="water-bearer-art" id="water-pour">
+        {%- render 'nd-image',
+          image: section.settings.art,
+          fallback: 'nd-water-bearer-pour-isolated-v3.webp',
+          alt: section.settings.art_alt,
+          width: 1024,
+          height: 1536,
+          decoding: 'async',
+          loading: 'lazy'
+        -%}
+      </figure>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SS · Water Bearer",
+  "tag": "div",
+  "class": "section-ssland-founder",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE WATER BEARER" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "HTML allowed.", "default": "The future<br/>belongs to us all." },
+    { "type": "text", "id": "lede", "label": "Lede", "info": "HTML allowed.", "default": "We look to the Age of Aquarius <br/>with optimism." },
+    { "type": "richtext", "id": "body", "label": "Text", "default": "<p>Water poured for everyone. A symbol of discovery, shared knowledge, and human progress.</p><p><strong>Water is technology.</strong> Elemental Water is our first expression of that belief.</p>" },
+    { "type": "image_picker", "id": "portrait", "label": "Founder portrait" },
+    { "type": "text", "id": "portrait_alt", "label": "Portrait alt text", "default": "Mark Ragno, founder of Star Sweat" },
+    { "type": "textarea", "id": "quote", "label": "Quote", "default": "“I believe our best days are ahead, and I want to help bring that future into everyday life.”" },
+    { "type": "text", "id": "name", "label": "Name", "default": "Mark Ragno" },
+    { "type": "text", "id": "role", "label": "Role", "default": "Founder, Star Sweat" },
+    { "type": "text", "id": "link_label", "label": "Link", "default": "Meet the founder. Explore our story." },
+    { "type": "text", "id": "link_url", "label": "Link URL", "default": "/pages/our-story" },
+    { "type": "image_picker", "id": "art", "label": "Water Bearer artwork", "info": "Transparent artwork. The pour continues into the next section." },
+    { "type": "text", "id": "art_alt", "label": "Artwork alt text", "default": "The Water Bearer pours a fine stream beyond the marble statue into the next section" }
+  ],
+  "presets": [{ "name": "SS · Water Bearer" }]
+}
+{% endschema %}

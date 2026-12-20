@@ -1,0 +1,81 @@
+/* A comparison edition. Shared original files are not modified. */
+#ssland-page .origin-invitation{position:absolute;left:24px;right:24px;bottom:9%;text-align:center;z-index:2;}
+#ssland-page .origin-invitation p{font-size:12px;letter-spacing:.07em;line-height:1.6;color:#d2c9dd;margin:0 0 10px;}
+#ssland-page .origin-invitation a{display:inline-flex;align-items:center;gap:18px;min-height:44px;font-size:14px;color:#f2e6f4;text-decoration:none;border-bottom:1px solid #c786ac80;}
+#ssland-page .origin-invitation a:hover{color:#ff8ec3;border-color:#ff8ec3;}
+#ssland-page .origin-invitation a:focus-visible{outline:2px solid #ff8ec3;outline-offset:6px;}
+#ssland-page .quick-plans{border:0;padding:0;margin:28px 0 20px;max-width:440px;}
+#ssland-page .quick-plans legend{font-size:12px;letter-spacing:.025em;padding:0;margin-bottom:12px;color:#5e5167;}
+#ssland-page .quick-plans label{display:flex;align-items:center;gap:12px;padding:16px 14px;border:1px solid #77628540;cursor:pointer;min-height:72px;box-sizing:border-box;}
+#ssland-page .quick-plans label+label{margin-top:8px;}
+#ssland-page .quick-plans label:has(input:checked){background:#e4d9e99c;border-color:#816291;}
+#ssland-page .quick-plans input{appearance:auto;accent-color:#7a4e93;width:16px;height:16px;flex:none;margin:0;}
+#ssland-page .quick-plans strong{display:block;font-size:14px;font-weight:500;color:#292330;line-height:1.4;}
+#ssland-page .quick-plans small{display:block;font-size:12px;color:#63536c;margin-top:4px;line-height:1.5;}
+#ssland-page .quick-plans b{margin-left:auto;font-size:18px;font-weight:500;white-space:nowrap;color:#292330;}
+#ssland-page .quick-buy{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:440px;width:100%;border:0;cursor:pointer;min-height:56px;font-size:14px;}
+#ssland-page .hero-purchase .terms{max-width:440px;font-size:12px!important;}
+#ssland-page .pour-moment .founder-story{padding-top:22px;}
+#ssland-page .pour-moment .ssland-founder-inner{padding-top:65px;padding-bottom:55px;}
+#ssland-page .pour-moment .ssland-founder-grid{grid-template-columns:1.1fr 1fr;gap:7%;}
+#ssland-page .pour-moment .founder-person{margin-top:24px;padding-top:20px;}
+#ssland-page .pour-moment .founder-person img{width:78px;height:100px;object-fit:cover;}
+#ssland-page .pour-moment .founder-person blockquote{font-size:22px;line-height:1.4;}
+#ssland-page .pour-moment .water-bearer-art{width:100%;max-width:500px;justify-self:center;}
+#ssland-page .receives-pour{padding-top:130px;}
+#ssland-page #labs .ssland-science-inner{padding-top:72px;padding-bottom:64px;}
+#ssland-page #labs .labs-evolution{margin-top:32px;margin-bottom:24px;}
+#ssland-page #labs .labs-current img{height:180px;width:auto;}
+#ssland-page .labs-page-link{text-align:center;margin-top:30px;}
+#ssland-page .labs-page-link a{display:inline-flex;gap:28px;min-height:44px;align-items:center;}
+#ssland-page #questions .ssland-faq-inner{padding-top:70px;padding-bottom:70px;}
+#ssland-page .ssland-sticky-bar-cta[hidden]{display:none!important;}
+.labs-page{background:#e5deec;}
+#ssland-page .labs-header{display:flex;justify-content:space-between;align-items:center;padding:22px max(24px,calc((100vw - 1200px)/2));background:#0c0d12;gap:24px;}
+#ssland-page .labs-header img{display:block;width:100px;height:auto;}
+#ssland-page .labs-header nav{display:flex;gap:30px;align-items:center;}
+#ssland-page .labs-header a{font-size:14px;color:#e9deff;text-decoration:none;}
+#ssland-page .labs-header nav a:last-child{color:#ff66ad;}
+.labs-page #ssland-page #labs h1{font-family:var(--ssl-font-serif);font-size:clamp(48px,6vw,80px);font-weight:400;line-height:1.06;letter-spacing:-.035em;color:#292330;margin:24px 0;}
+.labs-page #ssland-page #labs h1 em{color:#715584;}
+.labs-page #ssland-page .labs-evidence-content{padding-top:26px;}
+.labs-page #ssland-page #ingredient-science,.labs-page #ssland-page .research-row{scroll-margin-top:24px;}
+#ssland-page .labs-return{text-align:center;background:#e5deec;padding:0 24px 80px;}
+#ssland-page .labs-return p{font-family:var(--ssl-font-serif);font-size:30px;color:#292330;}
+#ssland-page .labs-return a{display:inline-flex;gap:28px;align-items:center;}
+@media(max-width:749px){
+ #ssland-page .origin-invitation{bottom:9%;left:20px;right:20px;}
+ #ssland-page .origin-invitation p{font-size:12px;letter-spacing:.015em;}
+ #ssland-page .origin-invitation a{font-size:13px;}
+ #ssland-page .quick-plans{max-width:none;margin-top:24px;}
+ #ssland-page .quick-plans label{padding:14px 10px;gap:9px;}
+ #ssland-page .quick-plans strong{font-size:13px;}
+ #ssland-page .quick-plans small{font-size:11px;}
+ #ssland-page .quick-plans b{font-size:17px;}
+ #ssland-page .quick-buy{max-width:none;font-size:13px;}
+ #ssland-page .pour-moment .founder-story{padding-top:0;}
+ #ssland-page .pour-moment .ssland-founder-inner{padding-top:54px;padding-bottom:42px;}
+ #ssland-page .pour-moment .water-bearer-art{width:90%;max-width:370px;align-self:center;}
+ #ssland-page .pour-moment .founder-person blockquote{font-size:20px;}
+ #ssland-page .receives-pour{padding-top:110px;}
+ #ssland-page #labs .ssland-science-inner{padding-top:56px;padding-bottom:48px;}
+ #ssland-page #labs .labs-current img{height:146px;}
+ #ssland-page .labs-header{padding:18px 22px;}
+ #ssland-page .labs-header img{width:78px;}
+ #ssland-page .labs-header nav{gap:18px;}
+ #ssland-page .labs-header a{font-size:12px;}
+}
+@media(max-height:650px){#ssland-page .origin-invitation{bottom:4%;}}
+
+@media(max-width:749px){#ssland-page .bearer-lede br{display:none;}}
+
+/* Keep the invitation with the headline, with one unmistakable brand-pink action. */
+#ssland-page .origin-message{position:absolute;top:55%;left:50%;transform:translateX(-50%);width:min(1000px,90%);text-align:center;z-index:2;}
+#ssland-page .origin-message h1{position:static!important;transform:none;left:auto;top:auto!important;width:100%!important;}
+#ssland-page .origin-message .origin-invitation{position:static;margin-top:64px;text-align:center;}
+#ssland-page .origin-message .origin-invitation a{display:inline-flex;justify-content:space-between;align-items:center;gap:36px;box-sizing:border-box;min-height:54px;padding:16px 25px;background:#ff459f;color:#160d18;font-size:15px;font-weight:500;line-height:1.4;border:0;border-radius:2px;transition:background .2s ease;}
+#ssland-page .origin-message .origin-invitation a:hover{background:#ff72b6;color:#160d18;}
+#ssland-page .origin-message .origin-invitation a:focus-visible{outline:2px solid #fff;outline-offset:5px;}
+@media(max-width:749px){#ssland-page .origin-message .origin-invitation{margin-top:52px;}#ssland-page .origin-message .origin-invitation a{min-height:52px;font-size:14px;padding:15px 23px;gap:30px;}}
+@media(max-height:600px) and (min-width:750px){#ssland-page .origin-message h1{font-size:clamp(30px,4vw,46px);}#ssland-page .origin-message .origin-invitation{margin-top:32px;}}
+@media(prefers-reduced-motion:reduce){#ssland-page .origin-message .origin-invitation a{transition:none;}}

@@ -1,0 +1,102 @@
+{
+  "layout": "starsweat",
+  "sections": {
+    "cover": {
+      "type": "nd-founder-cover",
+      "settings": {}
+    },
+    "letter": {
+      "type": "nd-founder-letter",
+      "settings": {}
+    },
+    "name": {
+      "type": "nd-name-chapter",
+      "settings": {},
+      "blocks": {
+        "word_1": {
+          "type": "word",
+          "settings": {
+            "word": "Star",
+            "title": "Where we come from.",
+            "body": "A poetic connection to our origins and to something larger than ourselves. The name carries wonder, possibility and the urge to look beyond what we already know."
+          }
+        },
+        "word_2": {
+          "type": "word",
+          "settings": {
+            "word": "<em>Sweat</em>",
+            "title": "What we put into it.",
+            "body": "The effort we earn. Learning, creating, training, showing up. The work it takes to turn possibility into something real."
+          }
+        }
+      },
+      "block_order": [
+        "word_1",
+        "word_2"
+      ]
+    },
+    "mission": {
+      "type": "nd-mission",
+      "settings": {}
+    },
+    "beliefs": {
+      "type": "nd-beliefs",
+      "settings": {},
+      "blocks": {
+        "belief_1": {
+          "type": "belief",
+          "settings": {
+            "title": "Progress should serve people.",
+            "body": "A new idea matters because of what it lets someone do, understand or enjoy. Novelty alone doesn’t earn a place in the can."
+          }
+        },
+        "belief_2": {
+          "type": "belief",
+          "settings": {
+            "title": "Good questions are welcome.",
+            "body": "You don’t have to take our enthusiasm on faith. Ask what was studied, what was found, and how it relates to the actual product."
+          }
+        },
+        "belief_3": {
+          "type": "belief",
+          "settings": {
+            "title": "Premium is a responsibility.",
+            "body": "Thoughtful design matters. So do clear information, dependable service and a product experience that respects your time."
+          }
+        },
+        "belief_4": {
+          "type": "belief",
+          "settings": {
+            "title": "Improvement is ongoing work.",
+            "body": "We want to keep learning about the formula, the package and the everyday experience. Useful feedback can change the questions we ask next."
+          }
+        }
+      },
+      "block_order": [
+        "belief_1",
+        "belief_2",
+        "belief_3",
+        "belief_4"
+      ]
+    },
+    "company": {
+      "type": "nd-story-company",
+      "settings": {}
+    },
+    "invitation": {
+      "type": "nd-page-invitation",
+      "settings": {
+        "button_url": "/pages/star-sweat-labs"
+      }
+    }
+  },
+  "order": [
+    "cover",
+    "letter",
+    "name",
+    "mission",
+    "beliefs",
+    "company",
+    "invitation"
+  ]
+}

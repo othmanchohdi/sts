@@ -1,0 +1,65 @@
+<section class="ssland-ground--aluminum" id="different">
+  <div class="ssland-section-inner">
+    <div class="ssland-comparison-head">
+      <div class="ssland-eyebrow">{{ section.settings.eyebrow }}</div>
+      <h2 class="ssland-font-display ssland-comparison-heading">{{ section.settings.heading }}</h2>
+      <p class="comparison-practical">{{ section.settings.practical }}</p>
+    </div>
+    <figure class="comparison-still">
+      {%- render 'nd-image',
+        image: section.settings.image,
+        fallback: 'nd-comparison-hydrogen-bottle-v6.webp',
+        alt: section.settings.image_alt,
+        width: 2172,
+        height: 724,
+        decoding: 'async',
+        loading: 'lazy'
+      -%}
+    </figure>
+    <div class="ssland-comparison-grid">
+      {%- for block in section.blocks -%}
+        <article class="ssland-comparison-card{% if block.settings.highlight %} comparison-star{% endif %}" {{ block.shopify_attributes }}>
+          <div class="ssland-comparison-card-content">
+            <h3 class="ssland-comparison-card-title">{{ block.settings.title }}</h3>
+            <ul class="comparison-list">
+              {%- assign items = block.settings.items | newline_to_br | split: '<br />' -%}
+              {%- for item in items -%}
+                {%- assign item = item | strip -%}
+                {%- if item != blank -%}<li>{{ item }}</li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+            <div class="ssland-comparison-footnote">{{ block.settings.footnote }}</div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SS · Comparison",
+  "tag": "div",
+  "class": "section-ssland-comparison",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE DIFFERENCE" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "HTML allowed.", "default": "Looks like water.<br/>Look a little closer." },
+    { "type": "text", "id": "practical", "label": "Line", "default": "Molecular hydrogen, ready to drink in a 12 oz can." },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Bottled water, a bottle labeled hydrogen water, and a slim white Star Sweat can" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "items", "label": "List", "info": "One item per line." },
+        { "type": "text", "id": "footnote", "label": "Formula" },
+        { "type": "checkbox", "id": "highlight", "label": "Star Sweat card", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "SS · Comparison" }]
+}
+{% endschema %}

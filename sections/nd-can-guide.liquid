@@ -1,0 +1,62 @@
+<section class="can-guide page-width" id="{{ section.settings.anchor }}">
+  <div class="section-kicker"><span>{{ section.settings.kicker_left }}</span><span>{{ section.settings.kicker_right }}</span></div>
+  <div class="guide-heading">
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.intro }}</p>
+  </div>
+  <div class="can-ledger">
+    <div class="ledger-main">
+      <span class="large-element">{{ section.settings.main_symbol }}</span>
+      <div>
+        <div class="ssland-eyebrow">{{ section.settings.main_eyebrow }}</div>
+        <h3>{{ section.settings.main_title }}</h3>
+        <p>{{ section.settings.main_body }}</p>
+        {%- if section.settings.main_link_label != blank -%}
+          <a class="text-link" href="{{ section.settings.main_link_url }}">{{ section.settings.main_link_label }} <span aria-hidden="true">↗</span></a>
+        {%- endif -%}
+      </div>
+    </div>
+    <dl>
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>
+          <dt>{{ block.settings.symbol }} <span>{{ block.settings.name }}</span></dt>
+          <dd>{{ block.settings.body }}</dd>
+        </div>
+      {%- endfor -%}
+    </dl>
+  </div>
+  <p class="product-safety">{{ section.settings.safety }}</p>
+</section>
+
+{% schema %}
+{
+  "name": "SS · Read the can",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor", "default": "inside-can" },
+    { "type": "text", "id": "kicker_left", "label": "Kicker", "default": "01 / KNOW YOUR WATER" },
+    { "type": "text", "id": "kicker_right", "label": "Kicker, right", "default": "12 FL OZ · 355 mL" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "HTML allowed.", "default": "Read the can.<br/><em>Understand the choice.</em>" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "info": "HTML allowed.", "default": "A few ingredients. Different roles.<br/>Here’s what each contributes to the formula." },
+    { "type": "text", "id": "main_symbol", "label": "Main symbol", "default": "H₂" },
+    { "type": "text", "id": "main_eyebrow", "label": "Main eyebrow", "default": "THE DEFINING INGREDIENT" },
+    { "type": "text", "id": "main_title", "label": "Main title", "default": "Molecular hydrogen." },
+    { "type": "textarea", "id": "main_body", "label": "Main text", "default": "Hydrogen gas dissolved in the water. It has no visible color, and it is distinct from the hydrogen already bound into a water molecule." },
+    { "type": "text", "id": "main_link_label", "label": "Main link", "default": "What we’re measuring" },
+    { "type": "text", "id": "main_link_url", "label": "Main link URL", "default": "/pages/star-sweat-labs#testing" },
+    { "type": "textarea", "id": "safety", "label": "Safety note", "default": "Elemental Water is sold as a dietary supplement. Do not drink it if you are allergic to gold or platinum." }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        { "type": "text", "id": "symbol", "label": "Symbol" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "textarea", "id": "body", "label": "Text", "info": "HTML allowed." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "SS · Read the can" }]
+}
+{% endschema %}

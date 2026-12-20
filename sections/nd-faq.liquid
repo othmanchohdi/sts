@@ -1,0 +1,42 @@
+<section class="ssland-faq-section ssland-ground--paper" id="{{ section.settings.anchor | default: 'questions' }}">
+  <div class="ssland-section-inner ssland-faq-inner">
+    <div class="ssland-eyebrow">{{ section.settings.eyebrow }}</div>
+    <h2 class="ssland-font-display ssland-faq-heading">{{ section.settings.heading }}</h2>
+    {%- for block in section.blocks -%}
+      <details class="ssland-faq-item"{% if block.settings.anchor != blank %} id="{{ block.settings.anchor }}"{% endif %} {{ block.shopify_attributes }}>
+        <summary class="ssland-faq-summary">{{ block.settings.question }}<span aria-hidden="true" class="ssland-faq-icon">+</span></summary>
+        <div class="ssland-faq-body">{% render 'nd-text', text: block.settings.answer %}</div>
+      </details>
+    {%- endfor -%}
+    {%- if section.settings.link_label != blank -%}
+      <a class="text-link help-entry" href="{{ section.settings.link_url }}">{{ section.settings.link_label }} <span aria-hidden="true">↗</span></a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SS · FAQ",
+  "tag": "div",
+  "class": "section-ssland-faq",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor", "default": "questions" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "A LITTLE MORE CLARITY" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "HTML allowed.", "default": "Good questions." },
+    { "type": "text", "id": "link_label", "label": "Link", "default": "Delivery, care &amp; more questions" },
+    { "type": "text", "id": "link_url", "label": "Link URL", "default": "/pages/help" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "info": "Price tokens such as [sub] and [once] are replaced with live prices." },
+        { "type": "text", "id": "anchor", "label": "Anchor", "info": "Optional id for links, e.g. faq-can" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "SS · FAQ" }]
+}
+{% endschema %}

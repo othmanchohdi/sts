@@ -1,0 +1,14 @@
+/* Preserve the full story: people, activity and product share the frame. */
+#ssland-page .campaign-ritual{grid-template-columns:1.2fr 1fr;gap:6%;}
+#ssland-page .campaign-ritual-image img{aspect-ratio:3/2;height:auto;object-fit:cover;object-position:50% 50%;}
+#ssland-page .ritual-lifestyle{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
+#ssland-page .ritual-lifestyle-item:last-child{grid-column:auto;}
+#ssland-page .ritual-lifestyle-item img,#ssland-page .ritual-lifestyle-item:last-child img{aspect-ratio:3/2;height:auto;object-position:50% 50%;}
+@media(max-width:900px){#ssland-page .campaign-ritual{grid-template-columns:1fr;gap:0;}#ssland-page .campaign-ritual-image{margin:0;}#ssland-page .campaign-ritual-copy{max-width:620px;}}
+@media(max-width:749px){
+#ssland-page .campaign-ritual-image{margin:0 -24px;}
+#ssland-page .campaign-ritual-image img{aspect-ratio:3/2;object-position:50% 50%;}
+#ssland-page .ritual-lifestyle{grid-template-columns:1fr;gap:28px;}
+#ssland-page .ritual-lifestyle-item:last-child{grid-column:auto;}
+#ssland-page .ritual-lifestyle-item img,#ssland-page .ritual-lifestyle-item:last-child img{aspect-ratio:3/2;}
+}

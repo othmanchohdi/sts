@@ -1,0 +1,47 @@
+{%- comment -%} Supporting-page header (The Water, Our Story, Labs, Help). Static section. {%- endcomment -%}
+{%- liquid
+  assign on_water = false
+  if template.suffix == 'nd-water'
+    assign on_water = true
+  endif
+-%}
+<header class="subpage-header">
+  <a aria-label="{{ shop.name | escape }} home" class="floating-home" href="{{ routes.root_url }}"><img alt="{{ shop.name | escape }}" class="floating-wordmark" height="40" src="{{ 'nd-ed3fe67d7cc2d4.svg' | asset_url }}" width="100"></a>
+  <button aria-controls="site-menu" aria-expanded="false" class="menu-toggle" type="button">{{ section.settings.menu_label }} <span aria-hidden="true">+</span></button>
+  <nav aria-label="Main navigation" class="site-menu-panel original-nav-links" id="site-menu">
+    {%- for block in section.blocks -%}
+      {%- assign link_path = block.settings.url | split: '#' | first | split: '?' | first -%}
+      <a{% if link_path == request.path %} aria-current="page"{% endif %} href="{{ block.settings.url }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+    {%- endfor -%}
+  </nav>
+  <a class="nav-subscribe ssland-sticky-bar-cta" data-select-plan="sub" href="{% if on_water %}#buy{% else %}{{ section.settings.cta_url }}{% endif %}">{{ section.settings.cta_label }}</a>
+</header>
+
+{% schema %}
+{
+  "name": "SS · Page header",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "menu_label", "label": "Mobile menu button", "default": "Menu" },
+    { "type": "text", "id": "cta_label", "label": "Subscribe link", "default": "Subscribe" },
+    { "type": "text", "id": "cta_url", "label": "Subscribe link URL", "info": "On The Water the link goes to the purchase selector (#buy).", "default": "/pages/the-water?plan=sub#buy" }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "url", "label": "URL" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "link", "settings": { "label": "The Water", "url": "/pages/the-water" } },
+      { "type": "link", "settings": { "label": "Our Story", "url": "/pages/our-story" } },
+      { "type": "link", "settings": { "label": "Labs", "url": "/pages/star-sweat-labs" } }
+    ]
+  }
+}
+{% endschema %}

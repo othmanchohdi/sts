@@ -395,28 +395,28 @@
       }
     ]
   },
-   {
+  {
     "name": "Preloader",
     "settings": [
       {
-        "type":"checkbox",
-        "id":"on_preloader",
+        "type": "checkbox",
+        "id": "on_preloader",
         "label": "Preloader on",
         "default": true
       },
       {
-        "type":"image_picker",
-        "id":"img_preloader",
+        "type": "image_picker",
+        "id": "img_preloader",
         "label": "Image"
       },
       {
-        "type":"image_picker",
-        "id":"img_preloader_icon",
+        "type": "image_picker",
+        "id": "img_preloader_icon",
         "label": "Animation icon"
       },
       {
-        "type":"html",
-        "id":"preloader_show",
+        "type": "html",
+        "id": "preloader_show",
         "label": "Preload show in pages"
       }
     ]
@@ -3060,6 +3060,132 @@
         "label": "Enable subscriptions",
         "info": "Off: the landing page sells single purchases only. Subscribe cards, prices and buttons are hidden, along with any FAQ item or marquee item marked \"Only show when subscriptions are on\".",
         "default": false
+      }
+    ]
+  },
+  {
+    "name": "Star Sweat new design",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Used by the redesigned Home, The Water, Our Story, Labs and Help pages (layout: starsweat)."
+      },
+      {
+        "type": "header",
+        "content": "Product"
+      },
+      {
+        "type": "product",
+        "id": "nd_product",
+        "label": "Product",
+        "info": "Variant, prices and selling plan come from this product."
+      },
+      {
+        "type": "text",
+        "id": "nd_selling_plan_id",
+        "label": "Subscription selling plan ID",
+        "info": "Leave blank to use the first selling plan on the variant."
+      },
+      {
+        "type": "number",
+        "id": "nd_cans",
+        "label": "Cans per box",
+        "default": 30
+      },
+      {
+        "type": "number",
+        "id": "nd_once_shipping",
+        "label": "One-time shipping shown in copy",
+        "default": 10,
+        "info": "Display only. Real shipping is calculated at checkout."
+      },
+      {
+        "type": "select",
+        "id": "nd_after_add",
+        "label": "After adding to cart, go to",
+        "options": [
+          {
+            "value": "cart",
+            "label": "Cart"
+          },
+          {
+            "value": "checkout",
+            "label": "Checkout"
+          }
+        ],
+        "default": "cart"
+      },
+      {
+        "type": "paragraph",
+        "content": "Price tokens for any copy: [sub], [once], [once_delivered], [shipping], [savings], [percent], [sub_per_can], [once_per_can], [cans]."
+      },
+      {
+        "type": "header",
+        "content": "Purchase button and terms"
+      },
+      {
+        "type": "text",
+        "id": "nd_label_sub_quick",
+        "label": "Quick selector button, subscription",
+        "default": "Subscribe · [sub]"
+      },
+      {
+        "type": "text",
+        "id": "nd_label_sub",
+        "label": "Button, subscription",
+        "default": "Start my subscription · [sub]"
+      },
+      {
+        "type": "text",
+        "id": "nd_label_once",
+        "label": "Button, one-time",
+        "default": "Buy one box · [once_delivered]"
+      },
+      {
+        "type": "textarea",
+        "id": "nd_terms_sub",
+        "label": "Terms, subscription",
+        "default": "[cans] cans every 30 days. Renews at [sub] until canceled. Skip, pause or cancel before renewal."
+      },
+      {
+        "type": "textarea",
+        "id": "nd_terms_once",
+        "label": "Terms, one-time",
+        "default": "One 30-pack: [once] + [shipping] shipping. [once_delivered] delivered. No recurring deliveries."
+      },
+      {
+        "type": "header",
+        "content": "Messages"
+      },
+      {
+        "type": "text",
+        "id": "nd_msg_adding",
+        "label": "Adding",
+        "default": "Adding to your cart…"
+      },
+      {
+        "type": "text",
+        "id": "nd_msg_error",
+        "label": "Error",
+        "default": "Something went wrong. Please try again."
+      },
+      {
+        "type": "text",
+        "id": "nd_msg_unavailable",
+        "label": "Unavailable",
+        "default": "This option is not available right now."
+      },
+      {
+        "type": "text",
+        "id": "nd_msg_no_subscription",
+        "label": "No selling plan",
+        "default": "Subscriptions are not available yet. Please choose a one-time purchase."
+      },
+      {
+        "type": "text",
+        "id": "nd_msg_no_product",
+        "label": "No product chosen",
+        "default": "Ordering opens soon."
       }
     ]
   }

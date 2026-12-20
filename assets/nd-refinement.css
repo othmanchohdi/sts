@@ -1,0 +1,15 @@
+/* Discreet navigation. Preserve the original palette, rhythm, and fullscreen opening. */
+#ssland-page .original-nav-links{display:flex;align-items:center;gap:28px;margin-left:auto;}
+#ssland-page .original-nav-links a{font-size:14px;line-height:1.4;color:#e9deff;text-decoration:none;padding:12px 0;}
+#ssland-page .original-nav-links a:hover{color:#ff4f9e;}
+#ssland-page .original-nav-links a:focus-visible{outline:2px solid #ff4f9e;outline-offset:5px;}
+#ssland-page .ssland-sticky-bar-inner{gap:28px;}
+#ssland-page .ssland-sticky-bar:not(.over-content) .original-nav-links{visibility:hidden;}
+#ssland-page #begin,#ssland-page #formula{scroll-margin-top:100px;}
+@media(max-width:749px){
+#ssland-page .original-nav-links{gap:17px;}
+#ssland-page .original-nav-links a{font-size:13px;}
+#ssland-page .ssland-sticky-bar-inner{gap:18px;}
+#ssland-page .floating-wordmark{width:72px;}
+#ssland-page .ssland-sticky-bar-cta{font-size:14px;}
+}

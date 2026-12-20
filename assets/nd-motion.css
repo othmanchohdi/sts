@@ -1,0 +1,23 @@
+/* Motion has a beginning and an end. Content remains visible without JavaScript. */
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .motion-ready #ssland-page .origin h1{animation:origin-arrive 1100ms cubic-bezier(.2,.7,.2,1) both}
+  .motion-ready .quiet-reveal{transition:opacity 600ms cubic-bezier(.2,.7,.2,1),translate 600ms cubic-bezier(.2,.7,.2,1)}
+  .motion-ready .quiet-reveal.is-pending{opacity:0;translate:0 6px}
+  #ssland-page .ssland-sticky-bar{transition:transform 420ms cubic-bezier(.2,.7,.2,1)}
+  #order-preview[open]{animation:dialog-arrive 220ms cubic-bezier(.2,.7,.2,1) both}
+  #order-preview[open]::backdrop{animation:cue-arrive 200ms ease-out both}
+  #ssland-page .ssland-btn-gold,#ssland-page .ssland-btn-outline{transition:background-color 220ms ease,color 220ms ease,border-color 220ms ease,transform 220ms ease}
+  #ssland-page .ssland-btn-gold span[aria-hidden],#ssland-page .text-link span[aria-hidden],#ssland-page .hero-health-link span[aria-hidden]{display:inline-block;transition:translate 240ms ease}
+  @media(hover:hover) and (pointer:fine){
+    #ssland-page .ssland-btn-gold:hover,#ssland-page .ssland-btn-outline:hover{transform:translateY(-1px)}
+    #ssland-page .ssland-btn-gold:hover span[aria-hidden],#ssland-page .text-link:hover span[aria-hidden]{translate:2px -2px}
+    #ssland-page .hero-health-link:hover span[aria-hidden]{translate:0 2px}
+  }
+}
+#ssland-page a:focus-visible,#ssland-page button:focus-visible,#ssland-page summary:focus-visible{outline:2px solid #bda1d9;outline-offset:5px}
+@keyframes origin-arrive{from{opacity:.25}to{opacity:1}}
+@keyframes cue-arrive{from{opacity:0}to{opacity:1}}
+@keyframes dialog-arrive{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.quiet-reveal,.quiet-reveal.is-pending{opacity:1!important;translate:none!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.quiet-reveal,.quiet-reveal.is-pending{opacity:1!important;translate:none!important}}

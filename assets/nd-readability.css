@@ -1,0 +1,53 @@
+/* Readability: preserve the palette and editorial hierarchy, strengthen the information. */
+#ssland-page .ssland-hero-subcopy{font-size:18px!important;line-height:1.65!important;color:#463d4e;}
+#ssland-page .hero-reason{font-size:16px!important;line-height:1.65!important;color:#463d4e;}
+#ssland-page .hero-practical{font-size:16px!important;color:#463d4e;}
+#ssland-page .hero-purchase .terms{font-size:16px!important;line-height:1.6!important;color:#504658!important;max-width:470px;}
+#ssland-page .hero-offer-value,#ssland-page .hero-unit-price,#ssland-page .ssland-hero-price-percan{font-size:15px!important;line-height:1.6!important;font-weight:600;color:#554362;}
+#ssland-page .ssland-hero-badges{font-size:14px!important;color:#504658;}
+#ssland-page .ssland-benefit-body,#ssland-page .ingredient-explanation p{font-size:16px!important;line-height:1.65!important;color:#ddd6e3!important;}
+#ssland-page .benefit-dose{font-size:14px!important;line-height:1.6!important;}
+#ssland-page .comparison-list li{font-size:16px!important;line-height:1.6!important;color:#49414f;}
+#ssland-page .comparison-practical{font-size:17px!important;color:#49414f;}
+#ssland-page .ingredient-explanation h3{font-size:18px!important;line-height:1.35!important;}
+#ssland-page .ingredient-explanation{padding-top:26px;padding-bottom:26px;}
+#ssland-page .ssland-ritual-subcopy{font-size:18px!important;line-height:1.65!important;color:#49414f;}
+#ssland-page .ritual-use-note{font-size:16px!important;line-height:1.65!important;color:#49414f!important;}
+#ssland-page .ssland-founder-body{color:#49414f!important;line-height:1.65!important;}
+#ssland-page .labs-visual-heading>p{font-size:18px!important;line-height:1.65!important;max-width:610px;}
+#ssland-page .labs-visual-close p,#ssland-page .labs-question-answer p,#ssland-page .labs-evidence-intro,#ssland-page .labs-testing-note{font-size:16px!important;line-height:1.65!important;}
+#ssland-page #labs .labs-visual-heading>p,#ssland-page #labs .labs-visual-close p,#ssland-page #labs .labs-question-answer p,#ssland-page #labs .labs-evidence-intro,#ssland-page #labs .labs-testing-note{color:#ddd6e3;}
+.visual-exploration #ssland-page #labs .labs-visual-heading>p,.visual-exploration #ssland-page #labs .labs-visual-close p,.visual-exploration #ssland-page #labs .labs-question-answer p,.visual-exploration #ssland-page #labs .labs-evidence-intro,.visual-exploration #ssland-page #labs .labs-testing-note,.visual-exploration #ssland-page #labs .ssland-faq-body{color:#49414f!important;}
+#ssland-page .labs-current figcaption,#ssland-page .labs-loop p,#ssland-page .labs-question-buttons button{font-size:14px!important;line-height:1.5;}
+#ssland-page .ssland-faq-body{font-size:16px!important;line-height:1.65!important;}
+#ssland-page #questions .ssland-faq-body{color:#49414f!important;}
+#ssland-page .ssland-faq-summary{font-size:18px!important;line-height:1.4!important;}
+#ssland-page .labs-evidence>summary{font-size:17px!important;}
+#ssland-page .offer-list li,#ssland-page .offer-facts p,#ssland-page .offer-facts a,#ssland-page .offer-help p{font-size:16px!important;line-height:1.65!important;color:#ddd6e3;}
+#ssland-page .ssland-offer-note{font-size:16px!important;line-height:1.6!important;font-weight:600;color:#e4dbea;}
+#ssland-page .renewal-note,#ssland-page .once-summary,#ssland-page .ssland-offer-disclaimer,#ssland-page .ssland-final-cta .terms{font-size:16px!important;line-height:1.6!important;color:#d7cedf;}
+#ssland-page .ssland-final-cta-subcopy{font-size:17px!important;line-height:1.6!important;color:#e4dbea;}
+#ssland-page a.text-link,#ssland-page a.evidence-tag,#ssland-page .ingredient-explanation a,#ssland-page a.one-time-link,#ssland-page .footer-links a,#ssland-page .offer-help a{font-size:15px!important;font-weight:500;}
+#ssland-page .primary-purchase,#ssland-page .ssland-final-cta-button{font-size:16px!important;font-weight:600;line-height:1.4;white-space:normal;}
+#ssland-page .ssland-footer-legal,#ssland-page .copyright,#ssland-page .footer-copy>p{font-size:14px!important;line-height:1.7!important;color:#bfb6c9;}
+#ssland-page .formula-note,#ssland-page .section-bottom .micro{font-size:14px!important;line-height:1.65!important;color:#beb5c8;}
+@media(max-width:749px){
+#ssland-page .ssland-hero-subcopy{font-size:17px!important;}
+#ssland-page .labs-visual-heading>p{font-size:17px!important;}
+#ssland-page .labs-visual-close{gap:22px;}
+#ssland-page .labs-evolution{grid-template-columns:82px minmax(0,1fr) minmax(0,1fr);gap:12px;}
+#ssland-page .labs-loop-orbit{width:76px;height:76px;}
+#ssland-page .labs-loop p{font-size:13px!important;}
+#ssland-page .labs-current figcaption{font-size:13px!important;}
+#ssland-page .labs-question-buttons button{padding-left:10px;padding-right:10px;min-height:90px;}
+#ssland-page .labs-question-buttons button:first-child{padding-left:0;}
+#ssland-page .offer-facts>div{grid-template-columns:1fr 1.5fr;gap:7px 16px;}
+#ssland-page .ssland-offer-footer .primary-purchase{padding-left:20px!important;padding-right:20px!important;}
+}
+
+/* Resolve older, more-specific section rules for essential reading copy. */
+#ssland-page .section-ssland-benefits .ssland-benefit-body{font-size:16px!important;color:#ddd6e3!important;}
+#ssland-page .research-row .ssland-faq-body,#ssland-page .ssland-faq-body p{font-size:16px!important;line-height:1.65!important;}
+#ssland-page .ssland-offer-card .renewal-note{font-size:16px!important;color:#d7cedf!important;}
+#ssland-page .ssland-offer-card .ssland-offer-note{color:#e4dbea!important;}
+#ssland-page .ssland-hero-subcopy,#ssland-page .hero-reason,#ssland-page .hero-practical{color:#463d4e!important;}

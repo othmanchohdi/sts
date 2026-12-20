@@ -1,0 +1,18 @@
+/* Temporary visual cover only; the original full-screen opening stays in the page. */
+#ssland-page .origin.opening-fade-cover {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  z-index: 10000 !important;
+  pointer-events: none;
+  overflow: hidden;
+  will-change: opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  #ssland-page .origin.opening-fade-cover { display: none; }
+}
+/* Do not restart the headline's entrance animation in the fading visual copy. */
+#ssland-page .origin.opening-fade-cover h1 { animation: none !important; opacity: 1; }

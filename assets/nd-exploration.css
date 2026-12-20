@@ -1,0 +1,125 @@
+/* Selected editorial gestures. All existing purchase mechanics are retained. */
+#ssland-page .life-moment{background:#e9e5dc;color:#25212b;padding-top:42px;position:relative;isolation:isolate;scroll-margin-top:100px;}
+#ssland-page .life-heading{max-width:1320px;margin:auto;padding:0 6%;position:relative;z-index:2;}
+#ssland-page .life-heading .ssland-eyebrow{margin-bottom:25px;color:#705780;}
+#ssland-page .life-heading h2{font-family:var(--ssl-font-serif);font-size:clamp(90px,14vw,200px)!important;line-height:.95!important;letter-spacing:-.065em;font-weight:400;margin:0 0 -.11em!important;color:#f1ede6;mix-blend-mode:difference;}
+#ssland-page .life-heading em{font-weight:400;}
+#ssland-page .life-photo{overflow:hidden;}
+#ssland-page .life-photo img{display:block;width:100%;height:auto;max-height:880px;object-fit:cover;object-position:50% 20%;}
+#ssland-page .life-caption{max-width:1208px;margin:auto;padding:22px 32px 16px;display:flex;justify-content:space-between;gap:24px;align-items:baseline;}
+#ssland-page .life-caption span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+#ssland-page .life-caption p{font-family:var(--ssl-font-serif);font-size:26px;line-height:1.25;margin:0;}
+#ssland-page .shared-moment{background:linear-gradient(120deg,#e5ddec 0%,#eee5eb 100%);display:grid;grid-template-columns:1fr 1.35fr;gap:8%;align-items:center;padding:64px max(6%,calc((100% - 1208px)/2)) 64px;}
+#ssland-page .shared-copy h3{font-family:var(--ssl-font-serif);font-size:clamp(32px,3.4vw,52px);font-weight:400;line-height:1.12;margin:20px 0;color:#25212b;}
+#ssland-page .shared-copy em{color:#766087;}
+#ssland-page .shared-moment .ritual-lifestyle{display:block;margin:0;padding:0;}
+#ssland-page .shared-moment figcaption{display:none;}
+/* The stream passes through the section boundary; no alteration to the astronaut mark. */
+#ssland-page .pour-moment{overflow:visible;position:relative;z-index:2;}
+#ssland-page .pour-moment .ssland-founder-inner{padding-bottom:0;}
+#ssland-page .pour-moment .ssland-founder-grid{align-items:start;grid-template-columns:1fr 1.12fr;gap:6%;}
+#ssland-page .pour-moment .founder-story{padding-top:60px;}
+#ssland-page .pour-moment .water-bearer-art{position:relative;align-self:start;height:auto;aspect-ratio:5/6;overflow:visible;}
+#ssland-page .pour-moment .water-bearer-art>img{position:absolute;top:0;left:0;width:100%;height:auto;display:block;max-width:none;}
+#ssland-page .receives-pour{padding-top:215px;}
+@media(max-width:749px){
+#ssland-page .life-moment{padding-top:28px;}
+#ssland-page .life-heading{padding:0 24px;}
+#ssland-page .life-heading h2{font-size:clamp(86px,22vw,150px)!important;}
+#ssland-page .life-photo img{max-height:none;aspect-ratio:3/2;height:auto;object-fit:contain;}
+#ssland-page .life-caption{padding:18px 24px 14px;display:block;}
+#ssland-page .life-caption p{font-size:24px;margin-top:13px;}
+#ssland-page .shared-moment{display:block;padding:38px 24px 42px;}
+#ssland-page .shared-copy{margin-bottom:26px;}
+#ssland-page .pour-moment .ssland-founder-grid{display:flex;flex-direction:column;gap:32px;}
+#ssland-page .pour-moment .founder-story{padding-top:0;}
+#ssland-page .pour-moment .water-bearer-art{width:100%;aspect-ratio:5/6;}
+#ssland-page .receives-pour{padding-top:150px;}
+}
+
+#ssland-page .life-heading h2{mix-blend-mode:normal;background:linear-gradient(to bottom,#25212b 0%,#25212b 88.4%,#f1ede6 88.4%,#f1ede6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+#ssland-page .shared-copy .ssland-eyebrow{color:#705780;}
+@media(min-width:750px){#ssland-page .pour-moment .ssland-founder-inner{padding-bottom:40px;}#ssland-page .receives-pour{padding-top:180px;}}
+
+/* Let the photograph meet the lavender chapter directly. */
+#ssland-page .life-caption{display:none;}
+@media(max-width:749px){#ssland-page .life-heading h2{font-size:clamp(70px,19vw,140px)!important;}}
+
+/* A light lavender research chapter with warm dawn at its lower edge. */
+#ssland-page #labs{background:linear-gradient(145deg,#e3dced 0%,#eae3ed 55%,#f0e6df 100%);color:#292330;}
+#ssland-page #labs .labs-visual-heading h2,#ssland-page #labs .labs-next-version p,#ssland-page #labs .labs-question-answer h3,#ssland-page #labs .labs-evidence>summary,#ssland-page #labs .ssland-faq-summary{color:#292330;}
+#ssland-page #labs .labs-visual-heading h2 em,#ssland-page #labs .ssland-eyebrow,#ssland-page #labs .labs-question-symbol,#ssland-page #labs .labs-next-spark,#ssland-page #labs .labs-question-plus,#ssland-page #labs .labs-evidence-plus{color:#715584;}
+#ssland-page #labs p,#ssland-page #labs figcaption,#ssland-page #labs small,#ssland-page #labs .labs-question-label,#ssland-page #labs .labs-loop-label,#ssland-page #labs .labs-question-answer>span{color:#5d5168;}
+#ssland-page #labs .labs-loop-orbit{border-color:#947aa9;background:radial-gradient(circle,#c6afd735,transparent 72%);}
+#ssland-page #labs .labs-loop-orbit span,#ssland-page #labs .labs-question-buttons button{color:#493953;}
+#ssland-page #labs .labs-loop-orbit i{background:#a85a88;}
+#ssland-page #labs .labs-loop-orbit i:nth-child(2),#ssland-page #labs .labs-loop-orbit i:nth-child(3){background:#85659b;}
+#ssland-page #labs .labs-current img{filter:drop-shadow(0 12px 14px #4c355924);}
+#ssland-page #labs .labs-questions,#ssland-page #labs .labs-question-buttons button,#ssland-page #labs .labs-question-answer,#ssland-page #labs .labs-evidence,#ssland-page #labs .research-row{border-color:#78648e40;}
+#ssland-page #labs a,#ssland-page #labs .ssland-faq-icon{color:#654474;border-color:#947aa9;}
+#ssland-page #labs a:hover,#ssland-page #labs .labs-question-buttons button[aria-expanded=true] .labs-question-symbol{color:#9a3269;}
+#ssland-page #labs :focus-visible{outline:2px solid #785295;outline-offset:5px;}
+/* Override the original ink-section text palette, including expanded research. */
+#ssland-page #labs .labs-visual-heading h2,#ssland-page #labs .ssland-faq-summary,#ssland-page #labs .ssland-faq-summary>span{color:#292330!important;}
+#ssland-page #labs .ssland-faq-summary small{color:#5d5168!important;}
+
+/* A larger human moment, following the coastal scene without a separate card. */
+#ssland-page .shared-moment{grid-template-columns:minmax(0,1fr) minmax(0,2.15fr);gap:5%;padding:64px 3.5% 72px;}
+#ssland-page .shared-copy{padding-left:5%;}
+#ssland-page .shared-copy h3{font-size:clamp(30px,3vw,48px);line-height:1.14;}
+#ssland-page .shared-moment .ritual-lifestyle-item{margin:0;}
+#ssland-page .shared-moment .ritual-lifestyle-item img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;}
+#ssland-page #labs .labs-visual-close{display:block;}
+#ssland-page #labs .labs-visual-close p{max-width:none;}
+@media(max-width:749px){
+#ssland-page .shared-moment{display:block;padding:34px 12px 40px;}
+#ssland-page .shared-copy{padding:0 12px;margin-bottom:24px;}
+#ssland-page .shared-copy h3{font-size:34px;max-width:340px;margin-bottom:0;}
+}
+
+/* Keep the marble base on dawn; only the water crosses into the next chapter. */
+#ssland-page .pour-moment .ssland-founder-inner{padding-bottom:90px;}
+@media(max-width:749px){#ssland-page .pour-moment .ssland-founder-inner{padding-bottom:46px;}}
+
+/* Aquarius in the night sky; original astronaut artwork remains untouched. */
+#ssland-page .discovery-world::after{content:"";position:absolute;inset:32px 5% 38px;pointer-events:none;z-index:0;background:url("nd-aquarius-night.svg") center/contain no-repeat;opacity:.62;transform:translateY(-24px);}
+#ssland-page .discovery-world .discovery-art{z-index:1;}
+@media(max-width:749px){#ssland-page .discovery-world::after{inset:24px 12px 30px;background-position:center 30%;opacity:.56;transform:translateY(-16px);}}
+
+/* A quieter closing brand signature. */
+#ssland-page .footer-signature{min-height:391px;padding:32px 32px 94px;}
+#ssland-page .footer-signature .signature-composition{gap:clamp(18px,3vw,48px);top:-12px;}
+#ssland-page .footer-signature .signature-composition img{width:clamp(105px,14vw,182px);}
+@media(max-width:700px){
+#ssland-page .footer-signature{min-height:247px;padding:30px 18px 78px;}
+#ssland-page .footer-signature .signature-composition{gap:8px;top:-8px;}
+#ssland-page .footer-signature .signature-composition img{width:clamp(52px,16.1vw,98px);}
+}
+
+/* A quiet closing invitation and brand signature, without the sunrise. */
+#ssland-page .footer-signature::before,#ssland-page .footer-signature::after{display:none;}
+#ssland-page .footer-signature{min-height:0;padding:42px 24px 32px;}
+#ssland-page .ssland-final-cta{background:#08090d!important;}
+@media(max-width:700px){#ssland-page .footer-signature{padding:25px 18px 20px;}}
+
+/* Give the human moment a clear purpose and space for the longer line. */
+#ssland-page .life-heading h2{font-size:clamp(64px,7.4vw,112px)!important;line-height:1.04!important;letter-spacing:-.045em;background:none;color:#25212b;margin:0 0 24px!important;}
+#ssland-page .life-heading h2 em{display:inline-block;}
+@media(max-width:749px){#ssland-page .life-heading h2{font-size:clamp(42px,11.6vw,72px)!important;margin-bottom:22px!important;}}
+
+/* A brief glint aligned to the photographed star, once every eight seconds. */
+#ssland-page .origin-sparkle{position:absolute;pointer-events:none;z-index:0;transform:translate(-50%,-50%);width:var(--glint-size,28px);height:var(--glint-size,28px);}
+#ssland-page .origin-sparkle i{position:absolute;inset:0;opacity:0;background:radial-gradient(circle,#fff6ff 0%,#f4c1ee 12%,#da86db88 35%,transparent 70%);animation:origin-star-glint 8s ease-in-out infinite;animation-play-state:paused;}
+#ssland-page .origin-sparkle i::before{content:"";position:absolute;inset:10%;background:linear-gradient(135deg,#ffe8fa,#e3b8ff);clip-path:polygon(50% 0%,56% 41%,100% 50%,56% 57%,50% 100%,43% 57%,0% 50%,43% 42%);}
+#ssland-page .origin-sparkle.is-active i{animation-play-state:running;}
+@keyframes origin-star-glint{0%,70%,90%,100%{opacity:0;transform:scale(.72)}78%{opacity:.7;transform:scale(1.05)}82%{opacity:.22;transform:scale(.9)}}
+@media(prefers-reduced-motion:reduce){#ssland-page .origin-sparkle{display:none}#ssland-page .origin-sparkle i{animation:none}}
+
+/* Highlight only three existing stars; retain the original sky and artwork. */
+#ssland-page .constellation-glints{position:absolute;inset:32px 5% 38px;pointer-events:none;z-index:0;transform:translateY(-24px);opacity:.62;}
+#ssland-page .constellation-glints svg{position:absolute;overflow:visible;}
+#ssland-page .constellation-glint{animation:constellation-soft-glint 18s ease-in-out infinite;animation-play-state:paused;}
+#ssland-page .constellation-glints.is-active .constellation-glint{animation-play-state:running;}
+@keyframes constellation-soft-glint{0%,12%,22%,100%{opacity:0}17%{opacity:.95}}
+@media(max-width:749px){#ssland-page .constellation-glints{inset:24px 12px 30px;opacity:.56;transform:translateY(-16px);}}
+@media(prefers-reduced-motion:reduce){#ssland-page .constellation-glints{display:none}#ssland-page .constellation-glint{animation:none}}

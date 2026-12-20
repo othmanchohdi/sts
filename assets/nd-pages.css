@@ -1,0 +1,207 @@
+/* Supporting pages share the preview's typography and product language. */
+#ssland-page .page-width{width:min(1200px,calc(100% - 96px));margin-inline:auto;}
+.subpage{background:#f1eee7;color:#27232e;}
+.subpage #ssland-page{background:#f1eee7;color:#27232e;}
+.subpage #ssland-page h1,.subpage #ssland-page h2,.subpage #ssland-page h3{font-weight:400;letter-spacing:-.035em;}
+.subpage #ssland-page h1{font-family:var(--ssl-font-serif);font-size:clamp(56px,6.5vw,94px);line-height:1.02;margin:22px 0;}
+.subpage #ssland-page h2{font-size:clamp(36px,4vw,56px);line-height:1.12;margin:20px 0 30px;}
+.subpage #ssland-page h3{font-size:28px;line-height:1.2;margin:14px 0 20px;}
+.subpage #ssland-page em{font-family:var(--ssl-font-serif);font-weight:400;color:#765785;}
+.subpage #ssland-page p{font-size:16px;line-height:1.8;}
+.subpage #ssland-page .ssland-eyebrow{font-size:12px;letter-spacing:.16em;color:#705780;}
+#ssland-page a:focus-visible,#ssland-page button:focus-visible,#ssland-page summary:focus-visible{outline:2px solid #d93791;outline-offset:5px;}
+#ssland-page .text-link{display:inline-flex;gap:24px;align-items:center;min-height:44px;font-size:14px;line-height:1.5;color:inherit;text-decoration:none;border-bottom:1px solid #8b6e9c80;}
+#ssland-page .subpage-header,#ssland-page .ssland-sticky-bar-inner{display:flex;align-items:center;gap:36px;}
+#ssland-page .subpage-header{position:sticky;top:0;z-index:30;background:#0c0d12f2;padding:18px max(24px,calc((100vw - 1200px)/2));backdrop-filter:blur(12px);min-height:76px;box-sizing:border-box;}
+#ssland-page .floating-wordmark{width:90px;height:auto;display:block;}
+#ssland-page .floating-home{flex-shrink:0;}
+#ssland-page .site-menu-panel{display:flex!important;align-items:center;justify-content:flex-end;gap:32px;margin-left:auto;}
+#ssland-page .site-menu-panel a,#ssland-page .nav-subscribe{font-size:14px;text-decoration:none;white-space:nowrap;}
+#ssland-page .site-menu-panel a{color:#ddd4e5;min-height:40px;display:flex;align-items:center;}
+#ssland-page .site-menu-panel a:hover,#ssland-page .site-menu-panel a[aria-current]{color:#fff;}
+#ssland-page .site-menu-panel a[aria-current]{text-decoration:underline;text-underline-offset:7px;text-decoration-color:#b198c3;}
+#ssland-page .nav-subscribe{color:#ff62b0!important;background:none!important;border:0!important;padding:10px 0!important;}
+#ssland-page .menu-toggle{display:none;}
+#ssland-page .story-entry,#ssland-page .help-entry{margin-top:24px;}
+#ssland-page .product-details-link{display:inline-block;color:#6d527d;font-size:14px;margin-top:18px;text-underline-offset:5px;}
+.subpage #ssland-page [id]{scroll-margin-top:100px;}
+.subpage #ssland-page figure{margin:0;}
+.subpage #ssland-page .product-stage{background:radial-gradient(ellipse at 20% 55%,#e7dfeb00,#f1ece6 70%),#eee7e9;}
+#ssland-page .product-layout{width:min(1280px,calc(100% - 96px));margin:auto;display:grid;grid-template-columns:1.1fr 1fr;grid-template-areas:'image heading' 'image buy';gap:0 7%;padding:60px 0 70px;align-items:start;}
+#ssland-page .product-heading{grid-area:heading;}
+#ssland-page .product-heading h1{font-size:clamp(56px,5vw,80px);}
+#ssland-page .product-heading sup{font-family:var(--ssl-font-sans);font-size:18px;vertical-align:top;position:relative;top:10px;}
+#ssland-page .product-heading p{max-width:460px;margin-bottom:18px;}
+#ssland-page .product-badges{display:flex;gap:22px;font-size:13px;color:#60526b;}
+#ssland-page .product-visual{grid-area:image;align-self:center;}
+#ssland-page .product-visual img{width:100%;height:auto;display:block;mix-blend-mode:multiply;}
+#ssland-page .product-purchase{grid-area:buy;padding:0!important;margin-top:5px!important;border:0!important;}
+#ssland-page .product-purchase .quick-plans{margin-top:24px;}
+#ssland-page .product-purchase .purchase-care{font-size:12px;line-height:1.6;color:#62566c;max-width:440px;margin-top:14px;}
+#ssland-page .purchase-care a{color:inherit;}
+#ssland-page .product-facts{display:grid;grid-template-columns:repeat(3,1fr);padding:42px 0;gap:30px;}
+#ssland-page .product-facts span,#ssland-page .lab-reading span,#ssland-page .research-label{font-size:11px;letter-spacing:.12em;color:#705780;}
+#ssland-page .product-facts p{font-size:21px;margin:10px 0 0;}
+#ssland-page .product-formula{display:grid;grid-template-columns:1fr 1fr;gap:10%;padding:90px 0;}
+#ssland-page .product-formula dl{margin:0;}
+#ssland-page .product-formula dl>div{border-top:1px solid #c9c0cb;padding:20px 0;}
+#ssland-page .product-formula dt{font-family:var(--ssl-font-serif);color:#765785;font-size:30px;display:flex;align-items:center;gap:24px;}
+#ssland-page .product-formula dt span{font-family:var(--ssl-font-sans);font-size:17px;color:#27232e;letter-spacing:0;}
+#ssland-page .product-formula dd{font-size:15px;line-height:1.7;color:#62596a;margin:12px 0 0;}
+#ssland-page .product-questions{padding:90px 0;max-width:850px;}
+#ssland-page .product-safety{font-size:13px;line-height:1.7;color:#655a6f;margin-top:30px;}
+#ssland-page .product-safety a{color:#705780;}
+#ssland-page .page-invitation{padding:76px 24px 86px;text-align:center;background:#e4dce9;color:#27232e;}
+#ssland-page .page-invitation h2{font-family:var(--ssl-font-serif);font-size:clamp(44px,5vw,66px);}
+#ssland-page .page-invitation .ssland-btn-gold{display:inline-flex;justify-content:space-between;gap:50px;align-items:center;background:#ff459f;color:#190e19;min-height:54px;padding:15px 24px;text-decoration:none;font-size:15px;}
+#ssland-page .story-hero{position:relative;min-height:min(820px,calc(100svh - 76px));background:#0c1523;display:flex;align-items:flex-start;isolation:isolate;}
+#ssland-page .story-hero picture{position:absolute;inset:0;z-index:-2;}
+#ssland-page .story-hero img{height:100%;width:100%;object-fit:cover;object-position:50% 65%;}
+#ssland-page .story-hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#07101e90,transparent 75%);}
+#ssland-page .story-hero-copy{width:min(1200px,calc(100% - 96px));margin:90px auto 200px;color:#f1eee7;}
+#ssland-page .story-hero-copy em{color:#e2d4ed;}
+#ssland-page .story-hero-copy .ssland-eyebrow{color:#c7b4df;}
+#ssland-page .story-hero-copy p{margin-top:30px;}
+#ssland-page .story-belief{padding:100px 0;display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:start;}
+#ssland-page .story-belief h2{font-family:var(--ssl-font-serif);font-size:64px;}
+#ssland-page .story-belief .story-lede{font-size:25px;line-height:1.5;}
+#ssland-page .story-company{background:#e7deec;padding:90px 0;}
+#ssland-page .company-intro{display:flex;justify-content:space-between;align-items:center;gap:50px;margin-bottom:34px;}
+#ssland-page .company-intro h2{font-family:var(--ssl-font-serif);}
+#ssland-page .story-company figure img{width:100%;aspect-ratio:1.85;object-fit:cover;object-position:50% 40%;display:block;}
+#ssland-page .story-company figcaption{font-size:13px;margin-top:18px;color:#6a576e;}
+#ssland-page .story-principles{padding:90px 0;}
+#ssland-page .story-principles>div{display:grid;grid-template-columns:repeat(3,1fr);gap:60px;margin-bottom:30px;}
+#ssland-page .story-principles span{font-size:12px;color:#816790;}
+#ssland-page .story-principles h3{font-family:var(--ssl-font-serif);font-size:36px;}
+#ssland-page .lab-intro{background:#0c0d12;color:#f1eee7;padding:90px 0;overflow:hidden;}
+#ssland-page .lab-intro-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;}
+#ssland-page .lab-intro h1{font-size:clamp(58px,6vw,84px);}
+#ssland-page .lab-intro em,#ssland-page .lab-intro .ssland-eyebrow{color:#cbb7de;}
+#ssland-page .lab-intro figure{width:130%;margin-left:-5%;}
+#ssland-page .lab-intro img{width:100%;mix-blend-mode:screen;mask-image:linear-gradient(to right,transparent,black 15%,black 85%,transparent);}
+#ssland-page .lab-reading{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:40px 0;border-bottom:1px solid #cabfce;}
+#ssland-page .lab-reading p{margin-bottom:0;}
+#ssland-page .lab-ingredients{padding:85px 0;}
+#ssland-page .element-nav{display:flex;gap:45px;flex-wrap:wrap;border-bottom:1px solid #cbbfd0;padding:10px 0 30px;}
+#ssland-page .element-nav a{display:flex;align-items:center;gap:12px;text-decoration:none;color:#705780;font-family:var(--ssl-font-serif);font-size:28px;}
+#ssland-page .element-nav span{font-size:13px;font-family:var(--ssl-font-sans);}
+#ssland-page .element-detail{display:grid;grid-template-columns:1fr 2fr;gap:10%;padding:60px 0;border-bottom:1px solid #cbbfd0;}
+#ssland-page .element-mark{font-family:var(--ssl-font-serif);font-style:italic;font-size:clamp(70px,8vw,120px);line-height:1.1;color:#80618f;}
+#ssland-page .element-detail:first-of-type .element-mark{color:#c82b83;}
+#ssland-page .element-detail h3{font-family:var(--ssl-font-serif);font-size:36px;}
+#ssland-page .element-detail p{max-width:650px;}
+#ssland-page .research-library{background:#101017;color:#eae4ef;padding:90px 0;}
+#ssland-page .research-library em,#ssland-page .research-library .ssland-eyebrow{color:#ccb6dc;}
+#ssland-page .library-intro{max-width:650px;color:#ccc2d2;}
+#ssland-page .research-library #ingredient-science{border:0;margin-top:40px;}
+#ssland-page .research-library .labs-evidence-content{padding:0;}
+#ssland-page .research-library .research-row{background:none;border-color:#55455e;}
+#ssland-page .research-library .research-row summary{color:#f0e9f4;}
+#ssland-page .research-library .research-row p,#ssland-page .research-library .research-row li,#ssland-page .research-library .research-row a,#ssland-page .research-library .research-row strong{color:#d4c9dd;}
+#ssland-page .lab-development{background:linear-gradient(120deg,#e5dcec,#efe5e3);padding:90px 0;}
+#ssland-page .lab-development>.page-width>.ssland-eyebrow,#ssland-page .lab-development>.page-width>h2,#ssland-page .development-lede{text-align:center;}
+#ssland-page .development-lede{max-width:680px;margin:0 auto;}
+#ssland-page .lab-development .labs-evolution{margin:55px auto;max-width:900px;}
+#ssland-page .lab-development .labs-current img{height:230px;width:auto;}
+#ssland-page .lab-development .labs-evolution,#ssland-page .lab-development .labs-evolution p,#ssland-page .lab-development .labs-question,#ssland-page .lab-development .labs-question span{color:#66506e;}
+#ssland-page .lab-development .labs-next-copy{color:#35293b;}
+#ssland-page .testing-status{border-top:1px solid #bca9c7;padding-top:50px;max-width:750px;margin-top:60px;}
+#ssland-page .testing-status h3{font-size:38px;font-family:var(--ssl-font-serif);}
+#ssland-page .development-note{max-width:750px;margin-top:40px;}
+#ssland-page .help-intro{padding:80px 0 70px;}
+#ssland-page .help-layout{display:grid;grid-template-columns:240px 1fr;gap:70px;padding-bottom:90px;}
+#ssland-page .help-topics{position:sticky;top:110px;align-self:start;display:flex;flex-direction:column;gap:8px;}
+#ssland-page .help-topics a{font-size:15px;color:#725880;text-decoration:none;line-height:1.5;padding:10px 0;}
+#ssland-page .help-chapter{padding-bottom:60px;}
+#ssland-page .help-chapter h2{font-size:34px;margin-top:0;}
+#ssland-page .help-content details,#ssland-page .product-faqs details{border:0;border-top:1px solid #c8bfcc;background:transparent;padding:0;margin:0;}
+#ssland-page .help-content summary,#ssland-page .product-faqs summary{display:flex;justify-content:space-between;align-items:center;gap:25px;list-style:none;padding:23px 0;font-size:17px;line-height:1.5;color:#302635;cursor:pointer;}
+#ssland-page .help-content summary::-webkit-details-marker,#ssland-page .product-faqs summary::-webkit-details-marker{display:none;}
+#ssland-page .help-content .ssland-faq-body,#ssland-page .product-faqs .ssland-faq-body{padding:0 30px 20px 0;color:#62576b;font-size:16px;}
+#ssland-page .help-content a,#ssland-page .product-faqs a{color:#705780;}
+#ssland-page .contact-chapter{border-top:1px solid #c8bfcc;padding-top:45px;}
+.subpage #ssland-page footer{background:#090a0e;color:#cbc2d6;}
+.subpage #ssland-page footer p{font-size:13px;}
+@media(max-width:749px){
+ #ssland-page .page-width{width:calc(100% - 40px);}
+ .subpage #ssland-page h1{font-size:54px;}.subpage #ssland-page h2{font-size:36px;}.subpage #ssland-page p{font-size:16px;}
+ #ssland-page .subpage-header{padding:16px 20px;min-height:70px;gap:24px;}
+ #ssland-page .floating-wordmark{width:76px;}
+ #ssland-page .ssland-sticky-bar-inner{gap:22px;}
+ #ssland-page .menu-toggle{display:inline-flex;gap:10px;align-items:center;margin-left:auto;background:transparent;border:0;padding:10px 0;color:#e9deff;font:inherit;font-size:13px;}
+ #ssland-page .site-menu-panel{display:none!important;position:absolute;top:100%;left:0;right:0;background:#101017fa;padding:20px 24px 26px;border-top:1px solid #ffffff18;flex-direction:column;align-items:flex-start;gap:8px;margin:0;}
+ #ssland-page .site-menu-panel.is-open{display:flex!important;}
+ #ssland-page .site-menu-panel a{font-size:18px;width:100%;}
+ #ssland-page .nav-subscribe{font-size:13px;}
+ #ssland-page .product-layout{width:100%;padding:40px 0 50px;grid-template-columns:1fr;grid-template-areas:'heading' 'image' 'buy';gap:0;}
+ #ssland-page .product-heading,#ssland-page .product-purchase{margin-inline:20px!important;}
+ #ssland-page .product-heading h1{font-size:57px;}
+ #ssland-page .product-heading .ssland-eyebrow{font-size:10px;letter-spacing:.11em;}
+ #ssland-page .product-badges{font-size:12px;gap:22px;}
+ #ssland-page .product-visual{height:390px;margin:12px 0!important;}
+ #ssland-page .product-visual img{width:100%;height:100%;object-fit:contain;}
+ #ssland-page .product-purchase .quick-plans{max-width:none;}
+ #ssland-page .product-facts{grid-template-columns:1fr;gap:20px;padding:35px 0;}
+ #ssland-page .product-facts>div{display:flex;justify-content:space-between;align-items:center;gap:15px;}
+ #ssland-page .product-facts p{font-size:17px;margin:0;}
+ #ssland-page .product-formula{grid-template-columns:1fr;gap:35px;padding:55px 0;}
+ #ssland-page .product-questions{padding:55px 0;}
+ #ssland-page .page-invitation{padding:55px 20px;}
+ #ssland-page .page-invitation h2{font-size:46px;}
+ #ssland-page .story-hero{min-height:720px;}
+ #ssland-page .story-hero-copy{width:calc(100% - 40px);margin:55px auto 350px;}
+ #ssland-page .story-hero-copy h1{font-size:50px;}
+ #ssland-page .story-hero img{object-position:50% 60%;}
+ #ssland-page .story-belief{padding:55px 0;grid-template-columns:1fr;gap:10px;}
+ #ssland-page .story-belief h2{font-size:52px;}
+ #ssland-page .story-belief .story-lede{font-size:23px;}
+ #ssland-page .story-company{padding:55px 0;}
+ #ssland-page .company-intro{display:block;margin-bottom:25px;}
+ #ssland-page .story-company figure img{aspect-ratio:4/5;object-position:53% 50%;}
+ #ssland-page .story-principles{padding:55px 0;}
+ #ssland-page .story-principles>div{grid-template-columns:1fr;gap:25px;}
+ #ssland-page .lab-intro{padding:55px 0 35px;}
+ #ssland-page .lab-intro-grid{grid-template-columns:1fr;gap:35px;}
+ #ssland-page .lab-intro h1{font-size:56px;}
+ #ssland-page .lab-intro figure{width:115%;margin-left:-8%;}
+ #ssland-page .lab-reading{grid-template-columns:1fr;gap:20px;padding:35px 0;}
+ #ssland-page .lab-reading p{margin-top:5px;}
+ #ssland-page .lab-ingredients{padding:55px 0;}
+ #ssland-page .element-nav{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+ #ssland-page .element-nav a{font-size:27px;gap:8px;}
+ #ssland-page .element-nav span{font-size:12px;}
+ #ssland-page .element-detail{grid-template-columns:1fr;gap:25px;padding:40px 0;}
+ #ssland-page .element-mark{font-size:70px;}
+ #ssland-page .element-mark br{display:none;}
+ #ssland-page .element-detail h3{font-size:32px;}
+ #ssland-page .research-library,#ssland-page .lab-development{padding:55px 0;}
+ #ssland-page .lab-development .labs-current img{height:150px;}
+ #ssland-page .help-intro{padding:50px 0 35px;}
+ #ssland-page .help-layout{grid-template-columns:1fr;gap:35px;padding-bottom:40px;}
+ #ssland-page .help-topics{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 22px;border-top:1px solid #c8bfcc;border-bottom:1px solid #c8bfcc;padding:15px 0;}
+ #ssland-page .help-topics a{font-size:14px;padding:6px 0;}
+ #ssland-page .help-chapter{padding-bottom:40px;}
+ #ssland-page .help-chapter h2{font-size:30px;}
+}
+/* Contrast and sizing for the light Labs presentation. */
+body.labs-page #ssland-page .lab-development .labs-current figcaption,
+body.labs-page #ssland-page .lab-development .labs-loop-orbit span,
+body.labs-page #ssland-page .lab-development .labs-question-label,
+body.labs-page #ssland-page .lab-development .labs-question-buttons button span,
+body.labs-page #ssland-page .lab-development .labs-question-answer p{color:#66506e;}
+body.labs-page #ssland-page .lab-development .labs-question-answer h3{color:#302635;}
+body.labs-page #ssland-page .lab-development .labs-question-answer>span{color:#835577;}
+body.labs-page #ssland-page .lab-development .labs-next-version p{font-size:30px;line-height:1.2;color:#302635;}
+body.labs-page #ssland-page .lab-development .labs-current img{filter:drop-shadow(0 12px 16px #44304628);}
+body.labs-page #ssland-page .lab-development .labs-questions,
+body.labs-page #ssland-page .lab-development .labs-question-buttons button,
+body.labs-page #ssland-page .lab-development .labs-question-answer{border-color:#81608f40;}
+body.labs-page #ssland-page .lab-development .labs-question-symbol{color:#805893;}
+body.labs-page #ssland-page .lab-development button[aria-expanded=true] .labs-question-symbol{color:#b52872;}
+@media(max-width:749px){
+ #ssland-page .product-purchase{width:auto!important;min-width:0;}
+ #ssland-page .product-heading{min-width:0;}
+ body.labs-page #ssland-page .lab-development .labs-next-version p{font-size:23px;}
+}
+#ssland-page .site-menu-panel{visibility:visible!important;pointer-events:auto!important;}

@@ -1,0 +1,155 @@
+{% comment %}
+  Star Sweat new design (1o8 handoff, December 11, 2026).
+  Standalone layout for the five redesigned pages. It loads the reference
+  stylesheet chain in its exact order (assets/nd-*.css) and none of the
+  theme's global CSS, so the cascade matches the frozen reference.
+
+  Page type comes from the template:
+    index                  -> Home
+    page.nd-water          -> The Water
+    page.nd-story          -> Our Story
+    page.nd-labs           -> Star Sweat Labs
+    page.nd-help           -> Help
+{% endcomment %}
+{%- liquid
+  assign nd_page = 'home'
+  if template.name == 'page'
+    case template.suffix
+      when 'nd-water'
+        assign nd_page = 'water'
+      when 'nd-story'
+        assign nd_page = 'story'
+      when 'nd-labs'
+        assign nd_page = 'labs'
+      when 'nd-help'
+        assign nd_page = 'help'
+    endcase
+  endif
+
+  assign nd_body_class = 'template-page visual-exploration agency-review'
+  if nd_page != 'home'
+    assign nd_body_class = nd_body_class | append: ' subpage ' | append: nd_page | append: '-page'
+  endif
+-%}
+<!doctype html>
+<html
+  {% if nd_page == 'home' %}
+    class="js" data-edition="starlight-and-motion" data-review-version="B" data-ssland-plan="sub" data-ssland-subs="on"
+  {% endif %}
+  lang="{{ request.locale.iso_code }}"
+>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%- if canonical_url != blank -%}
+      <link rel="canonical" href="{{ canonical_url }}">
+    {%- endif -%}
+    <title>{% render 'seo-title' %}</title>
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+    {% render 'social-meta-tags' %}
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" href="{{ settings.favicon | image_url: width: 64, height: 64 }}" type="image/png">
+    {%- else -%}
+      <link rel="icon" href="{{ 'nd-star.svg' | asset_url }}" type="image/svg+xml">
+    {%- endif -%}
+
+    <link rel="preload" href="{{ 'nd-30ae5f7ad07d22.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+    {{ 'nd-review-fonts.css' | asset_url | stylesheet_tag }}
+    <style>
+      @font-face {
+        font-family: 'Raitor';
+        src: url("{{ 'nd-30ae5f7ad07d22.woff2' | asset_url }}") format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+    </style>
+    {% render 'nd-theme-vars' %}
+
+    {%- comment -%} Inherited base layers. Load attributes match the reference. {%- endcomment -%}
+    <link href="{{ 'nd-5ec9f97fbce188.css' | asset_url }}" media="all" rel="stylesheet" type="text/css">
+    <link href="{{ 'nd-d6f4f3713c2261.css' | asset_url }}" media="print" onload="this.media='all'" rel="stylesheet">
+    <noscript><link href="{{ 'nd-d6f4f3713c2261.css' | asset_url }}" rel="stylesheet"></noscript>
+    <link href="{{ 'nd-f8d56e7a587a90.css' | asset_url }}" media="all" rel="stylesheet" type="text/css">
+    <link href="{{ 'nd-review-base.css' | asset_url }}" rel="stylesheet">
+    <link href="{{ 'nd-1cdb5c01ed28f7.css' | asset_url }}" rel="stylesheet">
+    <link href="{{ 'nd-919bbf5e680824.css' | asset_url }}" rel="stylesheet">
+    <link href="{{ 'nd-10a0c5ebc72667.css' | asset_url }}" media="screen" rel="stylesheet">
+
+    {%- comment -%} Design layers, in reference order (docs/LOAD-ORDER.json). {%- endcomment -%}
+    {%- liquid
+      assign nd_layers = 'premium,editorial,benefits,labs-program,motion,product-introduction,footer-signature,benchmark-refinement,status-refinement,hero-simplification,comparison-correction,ingredient-refinement,dawn-hero,outlook-refinement,flow-refinement,selected-lifestyle,story-refinement,review-refinement,exploration,readability,refinement,agency,pages' | split: ','
+      for layer in nd_layers
+        assign layer_file = 'nd-' | append: layer | append: '.css'
+        echo layer_file | asset_url | stylesheet_tag
+      endfor
+      case nd_page
+        when 'home'
+          echo 'nd-opening-transition.css' | asset_url | stylesheet_tag
+        when 'water', 'story', 'labs'
+          echo 'nd-depth.css' | asset_url | stylesheet_tag
+          echo 'nd-imagery.css' | asset_url | stylesheet_tag
+      endcase
+    -%}
+    <style>
+      /* Shopify integration only: purchase status line and busy state. */
+      #ssland-page [data-nd-status]:empty { display: none; }
+      #ssland-page [data-nd-status] { margin-top: 10px; }
+      #ssland-page [data-order][aria-busy='true'] { opacity: .7; cursor: progress; }
+    </style>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="{{ nd_body_class }}" id="lp">
+    {%- if nd_page == 'home' -%}
+      <a class="preview-skip-link" href="#begin">Skip to product</a>
+    {%- else -%}
+      <a class="preview-skip-link" href="#page-content">Skip to content</a>
+    {%- endif -%}
+
+    <main
+      id="ssland-page"
+      {% if nd_page == 'home' %}
+        aria-label="Star Sweat Elemental Water"
+      {% endif %}
+    >
+      {%- if nd_page == 'home' -%}
+        {{ content_for_layout }}
+        {% section 'nd-footer' %}
+        {% section 'nd-sticky-bar' %}
+      {%- else -%}
+        {% section 'nd-header' %}
+        <div id="page-content">
+          {{ content_for_layout }}
+        </div>
+        {% section 'nd-footer' %}
+      {%- endif -%}
+    </main>
+
+    {%- if nd_page == 'home' or nd_page == 'water' -%}
+      {% render 'nd-purchase-data' %}
+    {%- endif -%}
+
+    {%- case nd_page -%}
+      {%- when 'home' -%}
+        <script defer src="{{ 'nd-purchase.js' | asset_url }}"></script>
+        <script defer src="{{ 'nd-benefits.js' | asset_url }}"></script>
+        <script defer src="{{ 'nd-labs-program.js' | asset_url }}"></script>
+        <script defer src="{{ 'nd-motion.js' | asset_url }}"></script>
+        <script defer src="{{ 'nd-review-refinement.js' | asset_url }}"></script>
+        <script defer src="{{ 'nd-exploration.js' | asset_url }}"></script>
+        <script defer src="{{ 'nd-navigation.js' | asset_url }}"></script>
+        <script defer src="{{ 'nd-opening-transition.js' | asset_url }}"></script>
+      {%- when 'water' -%}
+        <script defer src="{{ 'nd-navigation.js' | asset_url }}"></script>
+        <script defer src="{{ 'nd-review-refinement.js' | asset_url }}"></script>
+        <script defer src="{{ 'nd-purchase.js' | asset_url }}"></script>
+      {%- else -%}
+        <script defer src="{{ 'nd-navigation.js' | asset_url }}"></script>
+        <script defer src="{{ 'nd-review-refinement.js' | asset_url }}"></script>
+    {%- endcase -%}
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<section class="founder-letter page-width" id="{{ section.settings.anchor }}">
+  <div class="letter-side">
+    <span class="ssland-eyebrow">{{ section.settings.eyebrow }}</span>
+    <h2>{{ section.settings.heading }}</h2>
+  </div>
+  <div class="letter-body">
+    <p class="letter-opening">{{ section.settings.opening }}</p>
+    {{ section.settings.body }}
+    <p class="letter-signature">{{ section.settings.signature }}</p>
+    <span class="letter-caption">{{ section.settings.signature_caption }}</span>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SS · Founder letter",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor", "default": "founder-note" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE STARTING QUESTION" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "HTML allowed.", "default": "What could<br/><em>water become?</em>" },
+    { "type": "textarea", "id": "opening", "label": "Opening quote", "default": "“I kept coming back to one thought: you’re already drinking water every day. What could that familiar choice become?”" },
+    { "type": "richtext", "id": "body", "label": "Letter", "default": "<p>That question became Star Sweat. I believe our best days are ahead, and I want to help bring that future into everyday life.</p><p>Star Sweat starts with water. The ambition reaches further: to keep learning, keep improving, and build something worth being part of. I’d love for you to join me, share your experience, and help shape what comes next.</p>" },
+    { "type": "text", "id": "signature", "label": "Signature", "default": "Mark Ragno" },
+    { "type": "text", "id": "signature_caption", "label": "Signature caption", "default": "Founder, Star Sweat" }
+  ],
+  "presets": [{ "name": "SS · Founder letter" }]
+}
+{% endschema %}

@@ -1,0 +1,58 @@
+<section class="ssland-ground--ink" id="labs">
+  <div class="ssland-section-inner ssland-science-inner">
+    <div class="labs-visual-heading">
+      <div class="ssland-eyebrow">{{ section.settings.eyebrow }}</div>
+      <h2>{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.body }}</p>
+    </div>
+    <div aria-label="{{ section.settings.diagram_label | escape }}" class="labs-evolution">
+      <figure class="labs-current">
+        {%- render 'nd-image',
+          image: section.settings.can,
+          fallback: 'nd-can-upright-v2-clean.webp',
+          alt: section.settings.can_alt,
+          width: 775,
+          height: 2030,
+          decoding: 'async',
+          loading: 'lazy',
+          sizes: '200px'
+        -%}
+        <figcaption>{{ section.settings.current_label }}</figcaption>
+      </figure>
+      <div class="labs-loop">
+        <div class="labs-loop-orbit"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>{{ section.settings.loop }}</span></div>
+        <p>{{ section.settings.loop_label }}</p>
+      </div>
+      <div class="labs-next-version">
+        <span aria-hidden="true" class="labs-next-spark">✦</span>
+        <p>{{ section.settings.next_label }}</p>
+      </div>
+    </div>
+    {%- if section.settings.link_label != blank -%}
+      <div class="labs-page-link"><a class="text-link" href="{{ section.settings.link_url }}">{{ section.settings.link_label }} <span aria-hidden="true">↗</span></a></div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SS · Labs teaser",
+  "tag": "div",
+  "class": "section-ssland-science",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "STAR SWEAT LABS" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "HTML allowed.", "default": "We don’t upsell you.<br/><em>We upgrade you.</em>" },
+    { "type": "textarea", "id": "body", "label": "Text", "default": "As the science advances, worthwhile formula improvements become part of your regular subscription." },
+    { "type": "text", "id": "diagram_label", "label": "Diagram label (screen readers)", "default": "Today's formula, research, then the next improvement" },
+    { "type": "image_picker", "id": "can", "label": "Can image" },
+    { "type": "text", "id": "can_alt", "label": "Can alt text", "default": "White Star Sweat Elemental Water can" },
+    { "type": "text", "id": "current_label", "label": "Can caption", "default": "Today’s formula" },
+    { "type": "text", "id": "loop", "label": "Loop text", "info": "HTML allowed.", "default": "Test.<br/>Learn.<br/>Improve." },
+    { "type": "text", "id": "loop_label", "label": "Loop caption", "default": "Research &amp; development" },
+    { "type": "text", "id": "next_label", "label": "Next caption", "info": "HTML allowed.", "default": "The next<br/><em>improvement.</em>" },
+    { "type": "text", "id": "link_label", "label": "Link", "default": "Inside Star Sweat Labs" },
+    { "type": "text", "id": "link_url", "label": "Link URL", "default": "/pages/star-sweat-labs" }
+  ],
+  "presets": [{ "name": "SS · Labs teaser" }]
+}
+{% endschema %}

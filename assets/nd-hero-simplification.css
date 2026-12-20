@@ -1,0 +1,49 @@
+/* A single product statement, a single primary action, and one continuous scene. */
+#ssland-page .ssland-hero{position:relative;isolation:isolate;overflow:hidden;background:#0c0d12;}
+#ssland-page .ssland-hero-inner{position:relative;z-index:1;min-height:690px;padding-top:94px;padding-bottom:90px;pointer-events:none;}
+#ssland-page .ssland-hero-grid{grid-template-columns:1fr 1fr;grid-template-areas:'intro .' 'copy .' 'purchase .';gap:0 7%;align-items:start;}
+#ssland-page .hero-introduction,#ssland-page .ssland-hero-copy,#ssland-page .hero-purchase{pointer-events:auto;}
+#ssland-page .ssland-hero-media{position:absolute;z-index:0;top:0;bottom:0;right:max(0px,calc((100% - 1540px)/2));width:min(60%,900px);display:block;pointer-events:none;}
+#ssland-page .ssland-hero-media-main{height:100%!important;min-height:0!important;aspect-ratio:auto!important;border:0!important;background:transparent!important;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 83%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 83%,transparent);}
+#ssland-page .ssland-hero-media-main img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:contain!important;object-position:center!important;}
+#ssland-page .ssland-hero-media-main:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0c0d12,transparent 17%,transparent 87%,#0c0d12);pointer-events:none;}
+#ssland-page .ssland-hero-subcopy{font-size:17px!important;line-height:1.65;max-width:410px;color:#c9c4d0;}
+#ssland-page .ssland-hero-badges{font-size:11px!important;margin:18px 0 0!important;letter-spacing:.025em;}
+#ssland-page .ssland-hero-priceblock{display:block;margin:34px 0 24px!important;padding:0!important;border:0!important;}
+#ssland-page .ssland-hero-price-row{display:flex;align-items:baseline;gap:10px!important;}
+#ssland-page .ssland-hero-price{font-size:36px!important;}
+#ssland-page .ssland-hero-price-percan{font-size:13px!important;color:#c1b9cc;}
+#ssland-page .hero-offer-value{font-size:12px;color:#cfbadc;margin:9px 0 0;}
+#ssland-page .hero-offer-value span{margin:0 8px;color:#897291;}
+#ssland-page .ssland-hero-ctas{display:block;}
+#ssland-page .ssland-hero-ctas .primary-purchase{display:flex;width:min(100%,300px);min-height:52px;align-items:center;justify-content:space-between;}
+#ssland-page .hero-purchase .terms{max-width:340px;font-size:11px!important;line-height:1.7;margin:17px 0 0;}
+#ssland-page .hero-purchase .one-time-link{display:inline-block;font-size:11px;margin-top:16px;padding:4px 0;}
+@media(min-width:750px) and (max-width:1000px){
+#ssland-page .ssland-hero-inner{padding-top:75px;padding-bottom:70px;min-height:640px;}
+#ssland-page .ssland-hero-grid{grid-template-columns:1.1fr 1fr;gap:0 4%;}
+#ssland-page .ssland-hero-subcopy{font-size:15px!important;}
+#ssland-page .ssland-hero-media{width:55%;right:-5%;}
+}
+@media(max-width:749px){
+#ssland-page .ssland-hero{display:flex;flex-direction:column;}
+#ssland-page .ssland-hero-inner{display:contents;}
+#ssland-page .ssland-hero-grid{display:contents;}
+#ssland-page .hero-introduction{order:0;position:relative;z-index:1;padding:52px 24px 0;}
+#ssland-page .hero-introduction .ssland-eyebrow{font-size:9px;margin-bottom:24px;}
+#ssland-page .hero-introduction .ssland-hero-headline{margin:0!important;}
+#ssland-page .ssland-hero-media{order:1;position:relative;inset:auto;z-index:0;width:100%;height:340px;margin:8px 0 0;flex:none;}
+#ssland-page .ssland-hero-media-main{height:340px!important;min-height:0!important;}
+#ssland-page .ssland-hero-media-main img{object-fit:contain!important;object-position:center!important;}
+#ssland-page .ssland-hero-copy{order:2;position:relative;z-index:1;padding:12px 24px 0;}
+#ssland-page .ssland-hero-subcopy{font-size:16px!important;max-width:440px;}
+#ssland-page .ssland-hero-badges{font-size:10px!important;margin-top:16px!important;}
+#ssland-page .hero-purchase{order:3;position:relative;z-index:1;width:100%;padding:0 24px 56px;box-sizing:border-box;}
+#ssland-page .ssland-hero-priceblock{margin:28px 0 22px!important;}
+#ssland-page .ssland-hero-price{font-size:33px!important;}
+#ssland-page .ssland-hero-ctas .primary-purchase{width:100%;}
+#ssland-page .hero-purchase .terms{font-size:11px!important;max-width:340px;}
+}
+/* Fade the photograph itself, including its intrinsic edges, rather than its container. */
+#ssland-page .ssland-hero-media-main{-webkit-mask-image:none;mask-image:none;}
+#ssland-page .ssland-hero-media-main img{inset:0 auto auto 50%!important;width:auto!important;max-width:none!important;height:100%!important;transform:translateX(-50%);object-fit:fill!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);}

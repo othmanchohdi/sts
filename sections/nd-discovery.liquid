@@ -1,0 +1,30 @@
+{%- comment -%} Astronaut statement. The astronaut artwork is a locked brand mark: do not replace. {%- endcomment -%}
+<section class="ssland-testimonials ssland-ground--ink">
+  <div class="ssland-section-inner">
+    <div class="discovery-world receives-pour">
+      <div class="discovery-copy">
+        <h2><span>{{ section.settings.line_1 }}</span><em>{{ section.settings.line_2 }}</em></h2>
+      </div>
+      <figure class="discovery-art">
+        <svg aria-labelledby="explorer-title-{{ section.id }}" role="img" viewBox="0 560 2834 633">
+          <title id="explorer-title-{{ section.id }}">{{ section.settings.art_title | escape }}</title>
+          <image height="1193.081" href="{{ 'nd-astronaut-original-delivery.webp' | asset_url }}" width="2834"/>
+        </svg>
+      </figure>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SS · Astronaut",
+  "tag": "div",
+  "class": "section-ssland-testimonials",
+  "settings": [
+    { "type": "text", "id": "line_1", "label": "First line", "info": "HTML allowed.", "default": "The stars gave us<br/>our beginning." },
+    { "type": "text", "id": "line_2", "label": "Second line (italic)", "info": "HTML allowed.", "default": "What comes next<br/>is ours to create." },
+    { "type": "text", "id": "art_title", "label": "Artwork description", "default": "Star Sweat’s original astronaut looking out across a distant horizon" }
+  ],
+  "presets": [{ "name": "SS · Astronaut" }]
+}
+{% endschema %}

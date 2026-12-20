@@ -1,0 +1,30 @@
+/* New page-specific imagery. Images are intentionally not shared across chapters. */
+#ssland-page .depth-photo img{display:block;width:100%;height:auto;object-fit:cover;}
+#ssland-page .depth-photo figcaption{font-size:12px;line-height:1.6;letter-spacing:.02em;margin-top:15px;}
+#ssland-page .packaging-chapter{grid-template-columns:1fr 1.1fr;gap:8%;}
+#ssland-page .packaging-chapter .packaging-detail{align-self:stretch;display:flex;align-items:center;background:none;}
+#ssland-page .packaging-chapter .packaging-detail img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:52% 48%;filter:none;}
+#ssland-page .routine-guide>.page-width{gap:8%;align-items:start;}
+#ssland-page .routine-photo{margin-top:32px;}
+#ssland-page .routine-photo img{aspect-ratio:3/2;object-position:50% 48%;}
+#ssland-page .craft-photo{margin-top:48px;}
+#ssland-page .craft-photo img{aspect-ratio:2.15;object-position:50% 61%;}
+#ssland-page .craft-photo figcaption{color:#c9b5de;}
+#ssland-page .name-closing{margin-top:38px;}
+#ssland-page .story-company .discovery-photo img{aspect-ratio:1.65;object-position:50% 49%;}
+#ssland-page .depth-lab-hero .lab-glass-photo{width:100%;margin:0;}
+#ssland-page .depth-lab-hero .lab-glass-photo img{aspect-ratio:1.2;object-position:50% 50%;mix-blend-mode:normal;mask-image:none;}
+#ssland-page .result-opener{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;margin-bottom:48px;}
+#ssland-page .lab-drop-photo img{aspect-ratio:4/3;object-position:50% 47%;}
+#ssland-page .lab-drop-photo figcaption{color:#75677e;}
+@media(max-width:749px){
+ #ssland-page .packaging-chapter{grid-template-columns:1fr;gap:35px;}
+ #ssland-page .packaging-chapter .packaging-detail img{aspect-ratio:4/3;object-position:50% 40%;}
+ #ssland-page .routine-guide>.page-width{gap:40px;}
+ #ssland-page .routine-photo img{aspect-ratio:4/3;object-position:50% 50%;}
+ #ssland-page .craft-photo img{aspect-ratio:4/3;object-position:50% 60%;}
+ #ssland-page .story-company .discovery-photo img{aspect-ratio:4/3;object-position:43% 50%;}
+ #ssland-page .depth-lab-hero .lab-glass-photo{width:100%;margin:0;}
+ #ssland-page .depth-lab-hero .lab-glass-photo img{aspect-ratio:3/2;}
+ #ssland-page .result-opener{grid-template-columns:1fr;gap:25px;margin-bottom:32px;}
+}

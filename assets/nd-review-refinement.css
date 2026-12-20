@@ -1,0 +1,83 @@
+/* Review pass: preserve the design, remove friction and fragile intermediate layouts. */
+#ssland-page .origin{height:100vh;height:100dvh;min-height:0;max-height:none;}
+#ssland-page .hero-purchase .terms,#ssland-page .renewal-note,#ssland-page .ssland-offer-disclaimer,#ssland-page .ssland-final-cta .terms{font-size:14px!important;line-height:1.65!important;}
+#ssland-page .hero-purchase .terms{max-width:430px;}
+#ssland-page .hero-offer-value,#ssland-page .hero-unit-price,#ssland-page .ssland-hero-badges{font-size:13px!important;}
+#ssland-page .ssland-footer-legal,#ssland-page .copyright{color:#bcb3c5!important;}
+#ssland-page .ritual-use-note,#ssland-page .founder-person p span,#ssland-page .ssland-founder-body{color:#5e5069!important;}
+#ssland-page .ssland-eyebrow,#ssland-page .labs-question-label,#ssland-page .labs-evidence small,#ssland-page .research-row small,#ssland-page .founder-person p span,#ssland-page .water-bearer-caption span,#ssland-page .save-label{font-size:12px!important;line-height:1.5;}
+#ssland-page .micro,#ssland-page .formula-note,#ssland-page .ritual-use-note,#ssland-page .labs-evidence-intro,#ssland-page .labs-testing-note,#ssland-page .ssland-hero-price-percan,#ssland-page .once-summary{font-size:13px!important;line-height:1.65;}
+#ssland-page a.text-link,#ssland-page a.evidence-tag,#ssland-page .ingredient-explanation a,#ssland-page a.one-time-link,#ssland-page .footer-links a,#ssland-page .offer-help a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding-top:10px;padding-bottom:10px;font-size:14px!important;}
+#ssland-page .footer-links{display:flex;flex-wrap:wrap;gap:4px 24px;}
+#ssland-page .ssland-benefit-card .card-index{font-size:14px;min-height:44px;margin-bottom:14px;}
+#ssland-page .ingredient-explanation{grid-template-columns:80px minmax(0,1fr);}
+#ssland-page .ingredient-symbol{white-space:nowrap;}
+#ssland-page .offer-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;padding:24px 0 28px;margin:0 0 28px;border-top:1px solid #c9b8df40;border-bottom:1px solid #c9b8df40;}
+#ssland-page .offer-facts span{font-size:12px;color:#c9b8df;letter-spacing:.06em;}
+#ssland-page .offer-facts strong{display:block;font-weight:500;font-size:18px;color:#eee8ef;margin:10px 0;}
+#ssland-page .offer-facts p,#ssland-page .offer-facts a{font-size:14px;color:#c8bfce;margin:0;line-height:1.6;}
+#ssland-page .offer-facts a{display:inline-flex;align-items:center;min-height:44px;gap:12px;text-underline-offset:5px;}
+#ssland-page .ssland-offer-footer{display:flex;flex-direction:column;align-items:center;gap:14px;}
+#ssland-page .ssland-offer-disclaimer{text-align:center;margin:0;max-width:none;}
+#ssland-page .water-bearer-art{height:auto;min-height:0;}
+#ssland-page .water-bearer-art>img{height:auto;}
+#ssland-page .life-heading{max-width:1208px;padding:0;margin-left:auto;margin-right:auto;}
+#ssland-page .life-heading .ssland-eyebrow{margin-bottom:20px;}
+#ssland-page .life-heading h2{letter-spacing:-.055em;}
+@media(min-width:750px) and (max-width:1050px){
+#ssland-page .ssland-hero-inner{min-height:0;padding:62px 40px 54px;}
+#ssland-page .ssland-hero-grid{display:grid!important;grid-template-columns:1.15fr 1fr!important;grid-template-areas:'intro media' 'copy media' 'purchase purchase'!important;gap:24px 28px!important;}
+#ssland-page .hero-introduction{grid-area:intro;padding:0;}
+#ssland-page .ssland-hero-headline{font-size:clamp(30px,4.1vw,43px)!important;}
+#ssland-page .ssland-hero-copy{grid-area:copy;padding:0;}
+#ssland-page .ssland-hero-media{position:absolute;top:62px;bottom:auto;right:40px;width:40%;height:420px;margin:0;}
+#ssland-page .ssland-hero-media-main{height:420px!important;overflow:visible;}
+#ssland-page .ssland-hero-media-main img{width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important;}
+#ssland-page .hero-purchase{grid-area:purchase;max-width:580px;width:100%;margin:0 auto;}
+#ssland-page .ssland-comparison-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+#ssland-page .ssland-comparison-card{padding:22px 16px!important;}
+#ssland-page .ssland-comparison-card-title{font-size:20px!important;}
+#ssland-page .ingredient-editorial{grid-template-columns:1fr;gap:28px;}
+#ssland-page .ingredient-water-study{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;gap:30px;}
+#ssland-page .ingredient-water-study figcaption{padding:0;max-width:none;}
+}
+@media(max-width:1320px){#ssland-page .life-heading{margin-left:6%;margin-right:6%;}}
+@media(max-width:749px){
+
+#ssland-page .hero-introduction{padding-top:34px;}
+#ssland-page .hero-introduction .ssland-hero-headline{font-size:clamp(30px,8.6vw,42px)!important;}
+#ssland-page .ssland-hero-media,#ssland-page .ssland-hero-media-main{height:230px!important;}
+#ssland-page .ssland-hero-copy{padding-top:4px;}
+#ssland-page .ssland-hero-subcopy,#ssland-page .hero-reason{font-size:15px!important;line-height:1.6;}
+#ssland-page .hero-practical{margin:14px 0 0;}
+#ssland-page .hero-purchase .terms{max-width:none;}
+#ssland-page .hero-purchase{padding-bottom:40px;}
+#ssland-page .ingredient-explanation{grid-template-columns:64px minmax(0,1fr);gap:18px;}
+#ssland-page .ingredient-symbol{font-size:30px;}
+#ssland-page .offer-facts{grid-template-columns:1fr;gap:20px;}
+#ssland-page .offer-facts>div{display:grid;grid-template-columns:1fr 1.35fr;gap:5px 20px;align-items:start;}
+#ssland-page .offer-facts strong{margin:0;font-size:16px;}
+#ssland-page .offer-facts p,#ssland-page .offer-facts a{grid-column:2;}
+#ssland-page .labs-evolution{gap:14px;padding:0 4px;}
+#ssland-page .labs-next-version p{font-size:19px;}
+#ssland-page .labs-question-buttons button{font-size:12px;min-height:68px;}
+#ssland-page .life-heading{margin:0;padding:0 24px;}
+#ssland-page .ssland-offer-footer .primary-purchase{width:100%;}
+}
+
+#ssland-page .ssland-faq-body a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;}
+
+/* A flowing water study, integrated into the section rather than framed as a thumbnail. */
+#ssland-page .ssland-formula{overflow:clip;isolation:isolate;}
+#ssland-page .ingredient-water-study{display:block;}
+#ssland-page .ingredient-water-study>img{width:calc(100% + 260px);max-width:none;height:clamp(260px,22vw,330px);margin:0 0 0 -200px;object-fit:cover;object-position:center;opacity:1;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 13%,#000 78%,transparent 100%),linear-gradient(0deg,transparent 0%,#000 20%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 13%,#000 78%,transparent 100%),linear-gradient(0deg,transparent 0%,#000 20%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect;}
+#ssland-page .ingredient-water-study figcaption{padding:32px 0 0;max-width:390px;}
+@media(min-width:750px) and (max-width:1050px){
+#ssland-page .ingredient-water-study>img{width:calc(100% + 80px);margin-left:-40px;height:300px;}
+#ssland-page .ingredient-water-study figcaption{max-width:620px;padding-top:20px;padding-bottom:18px;}
+}
+@media(max-width:749px){
+#ssland-page .ingredient-water-study>img{width:calc(100% + 48px);height:clamp(190px,50vw,240px);margin:0 0 0 -24px;object-position:58% center;}
+#ssland-page .ingredient-water-study figcaption{padding:22px 0 8px;max-width:360px;}
+#ssland-page .ingredient-editorial{gap:36px;}
+}

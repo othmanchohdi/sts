@@ -1,0 +1,32 @@
+/* Health story and original explorer artwork. */
+#ssland-page .hero-health-link{display:inline-flex;gap:24px;color:#e5cbe7;font-size:12px;text-decoration:none;border-bottom:1px solid #ff4f9e80;padding:5px 0;margin-top:9px}
+#ssland-page .benefits-introduction{margin:0 0 32px;max-width:730px}
+#ssland-page .benefits-introduction h2{font-size:clamp(32px,3.2vw,45px);margin:0 0 22px}
+#ssland-page .benefits-introduction p{font-size:16px;color:#625968;max-width:620px}
+#ssland-page .benefits-introduction .ssland-eyebrow{color:#6d557e;margin-bottom:18px}
+#ssland-page .evidence-tag{color:#685076;text-underline-offset:4px;line-height:1.6;font-size:10px}
+#ssland-page #health-benefits,#ssland-page .research-row{scroll-margin-top:35px}
+#ssland-page .section-ssland-testimonials section{background:#08090e}
+#ssland-page .section-ssland-testimonials .ssland-section-inner{max-width:none;padding:0}
+.discovery-world{position:relative;overflow:hidden;padding:88px max(6vw,24px) 38px;background:radial-gradient(ellipse at 72% 15%,#50476620,transparent 48%),#08090e}
+.discovery-world:before{content:'';position:absolute;left:75%;top:16%;width:3px;height:3px;border-radius:50%;background:#ffc9e2;box-shadow:-180px 70px 0 -1px #d8cae8,100px 130px 0 -1px #d8cae8,-450px 200px 0 -1px #d8cae8}
+#ssland-page .discovery-copy{max-width:1120px;margin:auto;position:relative;z-index:1}
+#ssland-page .discovery-copy h2{font-family:var(--ssl-font-serif);font-size:clamp(64px,7.6vw,112px);line-height:.96;letter-spacing:-.045em;margin:0 0 28px;color:#eeebe4}
+#ssland-page .discovery-copy h2 em{font-weight:400;color:#cdbadf}
+#ssland-page .discovery-copy>p{font-size:23px;line-height:1.45;color:#d2cbd9;max-width:440px}
+#ssland-page .discovery-copy .discovery-belief{font-size:14px;color:#aaa3b5;max-width:370px;margin-top:26px}
+#ssland-page .discovery-art{margin:-50px -7vw 0;position:relative;pointer-events:none}
+#ssland-page .discovery-art svg{display:block;width:100%;height:auto;opacity:.84}
+.discovery-signoff{max-width:1120px;margin:26px auto 0;display:flex;justify-content:space-between;gap:20px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#b4a5c2}
+#ssland-page .ssland-offer-subcopy{font-size:23px!important}
+@media(min-width:1000px){#ssland-page .discovery-copy .discovery-belief{position:absolute;right:0;bottom:8px;max-width:280px}.discovery-world{padding-top:100px}}
+@media(max-width:700px){#ssland-page .discovery-copy h2{font-size:64px}#ssland-page .discovery-copy>p{font-size:21px}#ssland-page .discovery-copy .discovery-belief{font-size:14px;max-width:300px}.discovery-world{padding-top:64px;padding-bottom:30px}#ssland-page .discovery-art{margin:12px -45vw 0}.discovery-signoff{font-size:8px;letter-spacing:.08em;gap:18px}#ssland-page .ssland-hero-story{font-size:25px!important}#ssland-page .benefits-introduction p{font-size:15px}}
+
+/* One thought, an open horizon, and our original explorer. */
+#ssland-page .discovery-world{padding:70px max(6vw,24px) 18px;}
+#ssland-page .discovery-copy{text-align:center;max-width:1000px;}
+#ssland-page .discovery-copy h2{font-size:clamp(42px,5.2vw,74px);line-height:1.1;letter-spacing:-.035em;margin:0;}
+#ssland-page .discovery-copy h2 span,#ssland-page .discovery-copy h2 em{display:block;}
+#ssland-page .discovery-copy h2 em{margin-top:20px;}
+#ssland-page .discovery-art{margin:18px -7vw 0;}
+@media(max-width:700px){#ssland-page .discovery-world{padding-top:54px;padding-bottom:16px;}#ssland-page .discovery-copy h2{font-size:39px;}#ssland-page .discovery-copy h2 em{margin-top:18px;}#ssland-page .discovery-art{margin:16px -35vw 0;}}

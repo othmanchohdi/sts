@@ -1,0 +1,209 @@
+{
+  "layout": "starsweat",
+  "sections": {
+    "intro": {
+      "type": "nd-help-intro",
+      "settings": {}
+    },
+    "topics": {
+      "type": "nd-help-topics",
+      "settings": {},
+      "blocks": {
+        "item_1": {
+          "type": "chapter",
+          "settings": {
+            "anchor": "delivery",
+            "nav_label": "Delivery",
+            "heading": "Your delivery."
+          }
+        },
+        "item_2": {
+          "type": "question",
+          "settings": {
+            "question": "What’s in a box?",
+            "answer": "<p>Thirty 12 oz cans of Elemental Water®, ready to drink.</p>"
+          }
+        },
+        "item_3": {
+          "type": "question",
+          "settings": {
+            "question": "What does shipping cost?",
+            "answer": "<p>Shipping is included with the [sub] subscription. A one-time box is [once] plus [shipping] shipping, for [once_delivered] delivered.</p>"
+          }
+        },
+        "item_4": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order arrive?",
+            "answer": "<p>A launch delivery window has not yet been confirmed in this preview. For current availability and delivery timing, <a href=\"mailto:info@starsweat.life?subject=Delivery%20question\">contact us before ordering</a>.</p>"
+          }
+        },
+        "item_5": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you ship?",
+            "answer": "<p>Contact <a href=\"mailto:info@starsweat.life?subject=Shipping%20destination\">info@starsweat.life</a> with your delivery location to confirm availability.</p>"
+          }
+        },
+        "item_6": {
+          "type": "chapter",
+          "settings": {
+            "anchor": "subscription",
+            "nav_label": "Subscription",
+            "heading": "On your terms."
+          }
+        },
+        "item_7": {
+          "type": "question",
+          "settings": {
+            "question": "How does the subscription work?",
+            "answer": "<p>Thirty cans delivered every 30 days for [sub], with free shipping. Save [percent]% on the product compared with the [once] one-time price.</p><p>Renews automatically at [sub] every 30 days until canceled. Skip, pause or cancel before your next renewal.</p>"
+          }
+        },
+        "item_8": {
+          "type": "question",
+          "settings": {
+            "question": "How do I manage my subscription?",
+            "answer": "<p>Account controls will be connected with the Shopify subscription checkout. This preview does not create subscriptions or collect payment.</p><p>For help with an existing order or subscription, <a href=\"mailto:info@starsweat.life?subject=Subscription%20help\">contact Star Sweat</a>.</p>"
+          }
+        },
+        "item_9": {
+          "type": "question",
+          "settings": {
+            "question": "Can I buy without subscribing?",
+            "answer": "<p>Yes. Choose a one-time 30-pack for [once] plus [shipping] shipping. There are no recurring deliveries.</p><p><a href=\"/pages/the-water?plan=once#buy\">Choose one box ↗</a></p>"
+          }
+        },
+        "item_10": {
+          "type": "question",
+          "settings": {
+            "question": "What does “We upgrade you” mean?",
+            "answer": "<p>Worthwhile formula improvements become part of the regular product you receive. There is no separate membership fee. Explore the thinking and planned work in <a href=\"/pages/star-sweat-labs#development\">Star Sweat Labs</a>.</p>"
+          }
+        },
+        "item_11": {
+          "type": "chapter",
+          "settings": {
+            "anchor": "care",
+            "nav_label": "Product &amp; care",
+            "heading": "Your daily ritual."
+          }
+        },
+        "item_12": {
+          "type": "question",
+          "settings": {
+            "question": "What is Elemental Water?",
+            "answer": "<p>Star Sweat’s first product: ultra-purified water with molecular hydrogen, magnesium, and trace gold and platinum. A daily supplement you drink, in a 12 oz can.</p>"
+          }
+        },
+        "item_13": {
+          "type": "question",
+          "settings": {
+            "question": "What does it taste like?",
+            "answer": "<p>Pure, clean water. No flavor. No fizz. Zero sugar. Zero caffeine.</p>"
+          }
+        },
+        "item_14": {
+          "type": "question",
+          "settings": {
+            "question": "Why make it a daily ritual?",
+            "answer": "<p>A simple habit makes caring for yourself easier to keep doing. Each can provides 30 mg of magnesium, which supports normal energy production and muscle and nerve function, alongside molecular hydrogen.</p><p>Several hydrogen-water studies have examined daily use over weeks or months. Our one-can routine is a practical suggestion; those studies used different amounts and do not establish a Star Sweat dose. <a href=\"/pages/star-sweat-labs#study-cellular\">Explore the daily-use research.</a></p>"
+          }
+        },
+        "item_15": {
+          "type": "question",
+          "settings": {
+            "question": "When will I feel a difference?",
+            "answer": "<p>Elemental Water fits into your everyday care, alongside movement, good food and rest. Its magnesium supports normal energy production, without caffeine. There is no established timeline for feeling a difference from Star Sweat.</p>"
+          }
+        },
+        "item_16": {
+          "type": "question",
+          "settings": {
+            "question": "How much hydrogen is in a can?",
+            "answer": "<p>That number needs to come from testing finished Star Sweat cans. We intend to share verified results through Star Sweat Labs, alongside how they were measured.</p>"
+          }
+        },
+        "item_17": {
+          "type": "question",
+          "settings": {
+            "question": "Why is it in a can?",
+            "answer": "<p>To protect what’s inside. Molecular hydrogen can escape from water, so packaging matters. Our sealed aluminum can is designed to help retain it until you open it.</p><p>Ready to drink, wherever your day takes you. <a href=\"https://pubmed.ncbi.nlm.nih.gov/32541131/\" target=\"_blank\">Explore the packaging research.</a></p>"
+          }
+        },
+        "item_18": {
+          "type": "question",
+          "settings": {
+            "question": "How do I use and store it?",
+            "answer": "<p>Enjoy one can daily, served cold, and follow the use and storage directions on the label.</p>"
+          }
+        },
+        "item_19": {
+          "type": "question",
+          "settings": {
+            "question": "Is there an allergy precaution?",
+            "answer": "<p>Do not drink Elemental Water if you are allergic to gold or platinum. Follow the use and storage directions on your can.</p>"
+          }
+        },
+        "item_20": {
+          "type": "chapter",
+          "settings": {
+            "anchor": "returns",
+            "nav_label": "Returns &amp; damaged cans",
+            "heading": "When something isn’t right."
+          }
+        },
+        "item_21": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return my cans?",
+            "answer": "<p>Cans cannot be returned once shipped.</p><p>If your order arrived damaged or something is wrong, contact us so we can help with your specific order.</p>"
+          }
+        },
+        "item_22": {
+          "type": "question",
+          "settings": {
+            "question": "My cans arrived damaged. What should I do?",
+            "answer": "<p>Email <a href=\"mailto:info@starsweat.life?subject=Damaged%20delivery\">info@starsweat.life</a> with your order number, a description of the issue, and photos of the cans and packaging.</p><p>The team will need those details to review the issue. Do not drink from a leaking or visibly compromised can.</p>"
+          }
+        },
+        "item_23": {
+          "type": "contact",
+          "settings": {
+            "anchor": "contact",
+            "nav_label": "Contact"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_6",
+        "item_7",
+        "item_8",
+        "item_9",
+        "item_10",
+        "item_11",
+        "item_12",
+        "item_13",
+        "item_14",
+        "item_15",
+        "item_16",
+        "item_17",
+        "item_18",
+        "item_19",
+        "item_20",
+        "item_21",
+        "item_22",
+        "item_23"
+      ]
+    }
+  },
+  "order": [
+    "intro",
+    "topics"
+  ]
+}

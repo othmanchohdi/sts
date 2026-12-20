@@ -1,0 +1,66 @@
+{%- comment -%} Dawn product scene and quick purchase selector (#begin). {%- endcomment -%}
+<section class="ssland-hero ssland-ground--ink hero-dawn" id="begin">
+  <div class="ssland-hero-media" id="can-moment">
+    <div class="ssland-hero-media-main">
+      {%- render 'nd-image',
+        image: section.settings.image,
+        fallback: 'nd-product-dawn-v2-clean.webp',
+        alt: section.settings.image_alt,
+        width: 1122,
+        height: 1402,
+        class: '',
+        id: 'gallery-main',
+        decoding: 'async',
+        fetchpriority: 'high',
+        sizes: '(min-width: 750px) 60vw, 100vw'
+      -%}
+    </div>
+  </div>
+  <div class="ssland-section-inner ssland-hero-inner">
+    <div class="ssland-hero-grid">
+      <div class="hero-introduction">
+        <div class="ssland-eyebrow">{{ section.settings.eyebrow }}</div>
+        <h2 class="ssland-hero-headline ssland-font-display">{{ section.settings.heading }}</h2>
+      </div>
+      <div class="ssland-hero-copy ssland-animate-rise">
+        <div class="ssland-hero-subcopy">
+          <p>{{ section.settings.subcopy }}</p>
+          {%- if section.settings.reason != blank -%}<p class="hero-reason">{{ section.settings.reason }}</p>{%- endif -%}
+          <div class="ssland-hero-badges">
+            {%- assign badges = section.settings.badges | split: '|' -%}
+            {%- for badge in badges -%}<span>{{ badge | strip }}</span>{%- endfor -%}
+          </div>
+        </div>
+      </div>
+      {% render 'nd-quick-purchase', s: section.settings %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SS · Product hero",
+  "tag": "div",
+  "class": "section-ssland-hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Product scene" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "White slim Star Sweat can standing in rippling water in soft dawn light" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "INTRODUCING PREMIUM ELEMENTAL WATER®" },
+    { "type": "text", "id": "heading", "label": "Headline", "info": "HTML allowed.", "default": "Drink the water<br/>of the future." },
+    { "type": "textarea", "id": "subcopy", "label": "Description", "default": "Ultra-purified water with molecular hydrogen, magnesium, and trace gold and platinum." },
+    { "type": "text", "id": "reason", "label": "Supporting line", "default": "30 mg of magnesium per can, supporting normal energy production." },
+    { "type": "text", "id": "badges", "label": "Badges", "info": "Separate with |", "default": "Zero sugar | Zero caffeine | Zero fizz" },
+    { "type": "header", "content": "Purchase selector" },
+    { "type": "paragraph", "content": "Price tokens: [sub], [once], [shipping], [once_delivered], [percent], [cans]. Product and button text: Theme settings > Star Sweat new design." },
+    { "type": "text", "id": "practical", "label": "Intro line", "default": "A daily supplement. Ready to drink." },
+    { "type": "text", "id": "legend", "label": "Selector title", "default": "Choose your delivery · [cans] cans" },
+    { "type": "text", "id": "sub_title", "label": "Subscription title", "default": "Subscribe &amp; save [percent]%" },
+    { "type": "text", "id": "sub_detail", "label": "Subscription detail", "default": "Every 30 days · Free shipping" },
+    { "type": "text", "id": "once_title", "label": "One-time title", "default": "One-time purchase" },
+    { "type": "text", "id": "once_detail", "label": "One-time detail", "default": "One box · [shipping] shipping" },
+    { "type": "text", "id": "after_link_label", "label": "Link below", "default": "Explore the product details ↗" },
+    { "type": "text", "id": "after_link_url", "label": "Link below URL", "default": "/pages/the-water" }
+  ],
+  "presets": [{ "name": "SS · Product hero" }]
+}
+{% endschema %}

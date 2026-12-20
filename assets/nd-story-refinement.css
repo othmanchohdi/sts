@@ -1,0 +1,92 @@
+/* A clear reason to care, followed by the larger story. */
+#ssland-page .hero-reason{font-size:15px!important;line-height:1.65;margin-top:16px!important;color:#514859;}
+#ssland-page .hero-practical{font-size:13px;line-height:1.6;margin:22px 0 0;color:#514859;}
+#ssland-page .hero-purchase .ssland-hero-priceblock{margin-top:18px!important;}
+#ssland-page .hero-unit-price{display:block;margin:5px 0 0!important;color:#62556b;}
+#ssland-page .hero-purchase .terms,#ssland-page .hero-purchase .one-time-link{font-size:12px!important;}
+#ssland-page .ssland-hero-inner{padding-top:76px;padding-bottom:70px;}
+#ssland-page .ssland-benefits-inner{padding-top:64px;padding-bottom:58px;border-top:1px solid #8c7b9026;}
+#ssland-page .benefits-introduction h2,#ssland-page .ssland-offer-heading{font-family:var(--ssl-font-display)!important;text-transform:uppercase;font-size:clamp(32px,3.2vw,46px)!important;line-height:1.12!important;letter-spacing:-.025em;}
+#ssland-page .card-index{font-size:12px;letter-spacing:.04em;text-transform:none;}
+#ssland-page .ssland-benefit-title{font-size:23px;line-height:1.22;}
+#ssland-page .evidence-tag{font-size:12px;}
+#ssland-page .comparison-practical{font-size:16px;color:#62556b;margin:18px 0 0;max-width:560px;}
+#ssland-page .ingredient-water-study figcaption h3{font-family:var(--ssl-font-serif);font-size:clamp(28px,2.7vw,39px);line-height:1.17;letter-spacing:-.025em;margin:0;}
+#ssland-page .ingredient-water-study figcaption h3 em{display:block;margin-top:16px;}
+#ssland-page .precious-elements .ingredient-symbol{font-size:32px!important;white-space:nowrap;letter-spacing:-.04em;}
+#ssland-page .outlook-section{background:#07101c;color:#eee8df;}
+#ssland-page .campaign-ritual-copy .ssland-ritual-subcopy{max-width:440px;}
+#ssland-page .campaign-ritual-copy .ritual-use-note{font-size:12px;line-height:1.65;max-width:410px;margin:24px 0;}
+#ssland-page .lifestyle-introduction{padding-top:32px;margin-top:46px;margin-bottom:24px;}
+#ssland-page .lifestyle-introduction h3{font-family:var(--ssl-font-serif);font-size:32px;line-height:1.2;margin:0;}
+#ssland-page .ssland-offer-head{margin-bottom:36px!important;}
+#ssland-page .ssland-offer-subcopy{font-family:var(--ssl-font-body);font-size:17px!important;font-style:normal;line-height:1.6;}
+#ssland-page .ssland-offer-cards{margin-top:0;}
+#ssland-page .renewal-note,#ssland-page .ssland-offer-disclaimer,#ssland-page .ssland-final-cta .terms,#ssland-page .micro,#ssland-page .ssland-footer-legal,#ssland-page .copyright{font-size:12px!important;line-height:1.65!important;}
+.preview-skip-link{position:fixed;top:12px;left:-9999px;z-index:9999;padding:12px 18px;background:#f1ece3;color:#15131a;}
+.preview-skip-link:focus{left:16px;}
+@media(max-width:749px){
+#ssland-page .hero-introduction{padding-top:40px;}
+#ssland-page .ssland-hero-media,#ssland-page .ssland-hero-media-main{height:280px!important;}
+#ssland-page .hero-reason{font-size:15px!important;}
+#ssland-page .hero-practical{margin-top:18px;font-size:12px;}
+#ssland-page .ssland-benefits-inner{padding-top:46px;padding-bottom:42px;}
+#ssland-page .ssland-benefit-title{font-size:22px;}
+#ssland-page .comparison-practical{font-size:15px;}
+#ssland-page .lifestyle-introduction{margin-top:30px;padding-top:24px;}
+#ssland-page .lifestyle-introduction h3{font-size:28px;}
+#ssland-page .ssland-offer-subcopy{margin-top:22px!important;font-size:16px!important;}
+#ssland-page .ssland-offer-head{margin-bottom:30px!important;}
+}
+
+#ssland-page .precious-elements .ingredient-symbol{font-size:30px!important;line-height:1.25;}
+@media(max-width:749px){#ssland-page .ingredient-water-study{display:block;}#ssland-page .ingredient-water-study>img{height:100px;margin-bottom:22px;}#ssland-page .ingredient-water-study figcaption h3{font-size:29px;}#ssland-page .ingredient-water-study figcaption h3 em{margin-top:12px;}}
+
+/* Ink benefits chapter: a deliberate pause after the dawn product introduction. */
+#ssland-page .section-ssland-benefits .ssland-benefits{background:#101017;color:#f1ece5;}
+#ssland-page .section-ssland-benefits .ssland-section-inner{padding-top:88px;padding-bottom:76px;border-top:0;}
+#ssland-page .section-ssland-benefits .benefits-introduction{margin-bottom:40px;}
+#ssland-page .section-ssland-benefits h2,#ssland-page .section-ssland-benefits .ssland-benefit-title{color:#f1ece5;}
+#ssland-page .section-ssland-benefits .ssland-eyebrow,#ssland-page .section-ssland-benefits .card-index,#ssland-page .section-ssland-benefits .evidence-tag{color:#c9b8df;}
+#ssland-page .section-ssland-benefits .ssland-benefit-body,#ssland-page .section-ssland-benefits .micro{color:#c4bfcb!important;}
+#ssland-page .section-ssland-benefits .ssland-benefits-grid{border-color:#c9b8df30;}
+#ssland-page .section-ssland-benefits .ssland-benefit-card{border-color:#c9b8df30!important;}
+#ssland-page .section-ssland-benefits .text-link{color:#e0d4ed;border-color:#ff469b66;}
+#ssland-page .section-ssland-benefits a:hover{color:#ff72b0;}
+#ssland-page .ssland-offer-heading{max-width:640px;}
+@media(max-width:749px){
+#ssland-page .section-ssland-benefits .ssland-section-inner{padding-top:60px;padding-bottom:52px;}
+#ssland-page .section-ssland-benefits .benefits-introduction{margin-bottom:30px;}
+}
+
+#ssland-page .section-ssland-benefits .ssland-benefits-grid{border-left:0;border-right:0;}
+
+/* Clear themes and open editorial spacing, without a comparison-table frame. */
+#ssland-page .section-ssland-benefits .ssland-benefits-grid{border:0;gap:52px!important;}
+#ssland-page .section-ssland-benefits .ssland-benefit-card{padding:0!important;border:0!important;display:flex;flex-direction:column;align-items:flex-start;}
+#ssland-page .section-ssland-benefits .ssland-benefit-card::before{content:"";width:24px;height:2px;background:#ff469b;margin:0 0 24px;}
+#ssland-page .section-ssland-benefits .ssland-benefit-title{font-family:var(--ssl-font-serif);font-weight:400!important;font-size:42px!important;line-height:1.12;margin-bottom:14px!important;}
+#ssland-page .section-ssland-benefits .card-index{font-size:12px;line-height:1.6;letter-spacing:0;margin-bottom:22px;}
+#ssland-page .section-ssland-benefits .ssland-benefit-body{font-size:15px!important;line-height:1.7;max-width:350px;margin-bottom:24px;}
+#ssland-page .section-ssland-benefits .benefit-dose{font-size:12px;color:#e0d4ed;margin-top:18px;}
+#ssland-page .section-ssland-benefits .evidence-tag{margin-top:auto;font-size:12px;}
+#ssland-page .section-ssland-benefits .section-bottom{border-top:1px solid #c9b8df30;margin-top:42px;padding-top:24px;}
+#ssland-page .section-ssland-benefits .section-bottom .micro{font-size:12px!important;line-height:1.7!important;}
+@media(max-width:749px){
+#ssland-page .section-ssland-benefits .ssland-benefits-grid{gap:38px!important;}
+#ssland-page .section-ssland-benefits .ssland-benefit-title{font-size:36px!important;}
+#ssland-page .section-ssland-benefits .ssland-benefit-card::before{margin-bottom:18px;}
+#ssland-page .section-ssland-benefits .card-index{margin-bottom:16px;}
+}
+
+/* A quiet return to the water and stars at the close. */
+#ssland-page .footer-signature{position:relative;isolation:isolate;overflow:hidden;max-width:none;min-height:460px;padding:42px 32px 104px;background:#08090d;}
+#ssland-page .footer-signature::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(to bottom,#08090d 0%,rgba(8,9,13,.88) 52%,rgba(8,9,13,.8) 65%,rgba(8,9,13,.55) 72%,transparent 77%,rgba(8,9,13,.4) 81%,#08090d 100%),url('nd-closing-first-light-v2.webp');background-position:center;background-size:100% 100%;background-repeat:no-repeat;opacity:1;filter:hue-rotate(38deg) saturate(1.18) brightness(.63);}
+#ssland-page .footer-signature .signature-composition{max-width:1208px;position:relative;}
+#ssland-page .footer-signature .signature-composition span{text-shadow:0 2px 20px #08090d;}
+@media(max-width:700px){#ssland-page .footer-signature{min-height:290px;padding:40px 18px 88px;}#ssland-page .footer-signature::before{background-position:center;opacity:1;}}
+
+#ssland-page .footer-signature::before{-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,#000 8%,#000 92%,transparent 100%);}
+
+/* Hydrogen-pink edge around the cooler first-light glow. */
+#ssland-page .footer-signature::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 24% 5% at 50% 77.5%,rgba(255,209,232,.12) 0%,rgba(255,94,173,.16) 22%,rgba(239,64,163,.06) 55%,transparent 100%);mix-blend-mode:screen;}

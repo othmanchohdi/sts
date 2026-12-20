@@ -1,0 +1,61 @@
+<section class="upgrade-standard" id="development">
+  <div class="page-width">
+    <div class="ssland-eyebrow">{{ section.settings.eyebrow }}</div>
+    <h2>{{ section.settings.heading }}</h2>
+    <p class="chapter-lede">{{ section.settings.lede }}</p>
+    <div class="upgrade-types">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'type' -%}
+          <article {{ block.shopify_attributes }}><h3>{{ block.settings.title }}</h3><p>{{ block.settings.body }}</p></article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <ol class="decision-path">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'step' -%}
+          <li {{ block.shopify_attributes }}><b>{{ block.settings.title }}</b><span>{{ block.settings.body }}</span></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ol>
+    <div class="upgrade-after">
+      <p>{{ section.settings.after }}</p>
+      {%- if section.settings.link_label != blank -%}
+        <a class="text-link" href="{{ section.settings.link_url }}">{{ section.settings.link_label }} <span aria-hidden="true">↗</span></a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SS · Upgrade standard",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "WHAT EARNS AN UPGRADE" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "HTML allowed.", "default": "New is easy.<br/><em>Better takes work.</em>" },
+    { "type": "textarea", "id": "lede", "label": "Lede", "default": "A new version needs a meaningful reason to exist." },
+    { "type": "textarea", "id": "after", "label": "Closing text", "default": "Sometimes progress is a better can. Sometimes it is a clearer answer, a more useful instruction, or deciding an idea is not worth pursuing." },
+    { "type": "text", "id": "link_label", "label": "Link", "default": "What would you want us to investigate?" },
+    { "type": "text", "id": "link_url", "label": "Link URL", "default": "mailto:info@starsweat.life?subject=A%20question%20for%20Star%20Sweat%20Labs" }
+  ],
+  "blocks": [
+    {
+      "type": "type",
+      "name": "Upgrade type",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "body", "label": "Text" }
+      ]
+    },
+    {
+      "type": "step",
+      "name": "Decision step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Word" },
+        { "type": "text", "id": "body", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "SS · Upgrade standard" }]
+}
+{% endschema %}

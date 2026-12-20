@@ -1,0 +1,68 @@
+<section class="ssland-formula ssland-ground--ink" id="formula">
+  <div class="ssland-section-inner ssland-formula-inner">
+    <div class="ssland-formula-head">
+      <div>
+        <div class="ssland-eyebrow">{{ section.settings.eyebrow }}</div>
+        <h2 class="ssland-formula-heading">{{ section.settings.heading }}</h2>
+      </div>
+    </div>
+    <div class="ingredient-editorial">
+      <figure class="ingredient-water-study">
+        {%- render 'nd-image',
+          image: section.settings.image,
+          fallback: 'nd-labs-water-study.webp',
+          alt: section.settings.image_alt,
+          width: 2172,
+          height: 724,
+          decoding: 'async',
+          loading: 'lazy'
+        -%}
+        <figcaption><h3>{{ section.settings.caption }}</h3></figcaption>
+      </figure>
+      <div class="ingredient-explanations">
+        {%- for block in section.blocks -%}
+          <article aria-labelledby="ingredient-title-{{ forloop.index0 }}" class="ingredient-explanation{% if block.settings.precious %} precious-elements{% endif %}" {{ block.shopify_attributes }}>
+            <span aria-hidden="true" class="ingredient-symbol">{{ block.settings.symbol }}</span>
+            <div>
+              <h3 id="ingredient-title-{{ forloop.index0 }}">{{ block.settings.title }}</h3>
+              <p>{{ block.settings.body }}</p>
+              {%- if block.settings.link_label != blank -%}<a href="{{ block.settings.link_url }}">{{ block.settings.link_label }}</a>{%- endif -%}
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    </div>
+    <p class="micro formula-note">{{ section.settings.note }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SS · Formula",
+  "tag": "div",
+  "class": "section-ssland-formula",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "THE FORMULA" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "HTML allowed.", "default": "Inside Elemental Water<sup>®</sup>" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Conceptual water study with a fine pink reflection" },
+    { "type": "textarea", "id": "caption", "label": "Image caption", "info": "HTML allowed.", "default": "Stars spent billions of years forging the elements.<br/><em>We put a few of them in a can.</em>" },
+    { "type": "textarea", "id": "note", "label": "Note", "default": "Elemental Water is a dietary supplement. Do not drink if you are allergic to gold or platinum." }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        { "type": "text", "id": "symbol", "label": "Symbol", "info": "HTML allowed." },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "body", "label": "Text" },
+        { "type": "text", "id": "link_label", "label": "Link" },
+        { "type": "text", "id": "link_url", "label": "Link URL" },
+        { "type": "checkbox", "id": "precious", "label": "Precious elements style", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "SS · Formula" }]
+}
+{% endschema %}

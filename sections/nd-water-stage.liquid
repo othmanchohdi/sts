@@ -1,0 +1,51 @@
+{%- comment -%} The Water: product introduction and purchase selector (#buy). {%- endcomment -%}
+<section class="product-stage">
+  <div class="product-layout">
+    <div class="product-heading">
+      <div class="ssland-eyebrow">{{ section.settings.eyebrow }}</div>
+      <h1>{{ section.settings.heading }}</h1>
+      <p>{{ section.settings.subcopy }}</p>
+      <div class="product-badges">
+        {%- assign badges = section.settings.badges | split: '|' -%}
+        {%- for badge in badges -%}<span>{{ badge | strip }}</span>{%- endfor -%}
+      </div>
+    </div>
+    <figure class="product-visual">
+      {%- render 'nd-image',
+        image: section.settings.image,
+        fallback: 'nd-product-dawn-v2-clean.webp',
+        alt: section.settings.image_alt,
+        width: 1122,
+        height: 1402,
+        fetchpriority: 'high',
+        sizes: '(min-width: 750px) 40vw, 100vw'
+      -%}
+    </figure>
+    {% render 'nd-quick-purchase', s: section.settings, class: 'product-purchase', id: 'buy' %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SS · Water product",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "MOLECULAR HYDROGEN. READY TO DRINK." },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "HTML allowed.", "default": "Elemental<br/>Water<sup>®</sup>" },
+    { "type": "textarea", "id": "subcopy", "label": "Description", "default": "Ultra-purified water with molecular hydrogen, magnesium, and trace gold and platinum." },
+    { "type": "text", "id": "badges", "label": "Badges", "info": "Separate with |", "default": "Zero sugar | Zero caffeine | Zero fizz" },
+    { "type": "image_picker", "id": "image", "label": "Product image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Star Sweat’s white 12 oz slim can in softly lit water" },
+    { "type": "header", "content": "Purchase selector" },
+    { "type": "paragraph", "content": "Price tokens: [sub], [once], [shipping], [once_delivered], [percent], [cans]. Product and button text: Theme settings > Star Sweat new design." },
+    { "type": "text", "id": "practical", "label": "Intro line", "default": "A daily supplement. Ready to drink." },
+    { "type": "text", "id": "legend", "label": "Selector title", "default": "Choose your delivery · [cans] cans" },
+    { "type": "text", "id": "sub_title", "label": "Subscription title", "default": "Subscribe &amp; save [percent]%" },
+    { "type": "text", "id": "sub_detail", "label": "Subscription detail", "default": "Every 30 days · Free shipping" },
+    { "type": "text", "id": "once_title", "label": "One-time title", "default": "One-time purchase" },
+    { "type": "text", "id": "once_detail", "label": "One-time detail", "default": "One box · [shipping] shipping" },
+    { "type": "text", "id": "care", "label": "Care line", "info": "HTML allowed.", "default": "Cans cannot be returned once shipped. <a href=\"/pages/help#returns\">Order support ↗</a>" }
+  ],
+  "presets": [{ "name": "SS · Water product" }]
+}
+{% endschema %}
