@@ -4,6 +4,7 @@
   so the window is changed in one place.
 
   @param {string} context - product or cart
+  @param {boolean} [icon] - Truck icon layout (.expect-deliveery, styled in custom.css)
   @param {string} [class] - Extra class on the line
 {% enddoc %}
 {%- liquid
@@ -15,12 +16,29 @@
   endif
 -%}
 {%- if show and settings.ship_estimate_text != blank -%}
-  <p class="ship-estimate ship-estimate--{{ context }}{% if class != blank %} {{ class }}{% endif %}">
-    {{- settings.ship_estimate_text | escape -}}
-  </p>
+  {%- if icon -%}
+    <div class="expect-deliveery ship-estimate--icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
+        <path d="M19.3809 4.60059C19.9027 4.60084 20.326 5.024 20.3262 5.5459V6.49121H24.3594C24.7165 6.4913 25.0434 6.69276 25.2041 7.01172L28.04 12.6533H28.0381L29.8018 14.9248C29.9301 15.0904 29.9999 15.2943 30 15.5039V21.6494C29.9997 22.1714 29.5767 22.5947 29.0547 22.5947H26.3096C25.8777 24.2077 24.4048 25.3994 22.6572 25.3994C20.91 25.3993 19.4367 24.2076 19.0049 22.5947H13.3896C12.9578 24.2077 11.4846 25.3994 9.7373 25.3994C7.99 25.3994 6.51684 24.2077 6.08496 22.5947H3.62402C3.102 22.5947 2.67885 22.1715 2.67871 21.6494C2.67871 21.1273 3.10185 20.7041 3.62402 20.7041H6.06836C6.47809 19.0589 7.96711 17.836 9.7373 17.8359C11.5075 17.8359 12.9965 19.0589 13.4062 20.7041H18.9883C19.398 19.059 20.8871 17.8361 22.6572 17.8359C24.4274 17.8359 25.9164 19.059 26.3262 20.7041H28.1094V15.8281L26.7324 14.0547H19.3799C18.858 14.0544 18.4347 13.6313 18.4346 13.1094V6.49121H3.62402C3.10191 6.49119 2.67871 6.06801 2.67871 5.5459C2.67886 5.02391 3.10195 4.60061 3.62402 4.60059H19.3809ZM9.7373 19.7266C8.69474 19.7266 7.84693 20.5747 7.84668 21.6172C7.84668 22.6599 8.69458 23.5088 9.7373 23.5088C10.78 23.5088 11.6279 22.66 11.6279 21.6172C11.6277 20.5747 10.7796 19.7266 9.7373 19.7266ZM22.6572 19.7266C21.6148 19.7267 20.7668 20.5748 20.7666 21.6172C20.7666 22.6598 21.6146 23.5086 22.6572 23.5088C23.7 23.5088 24.5479 22.66 24.5479 21.6172C24.5476 20.5747 23.6998 19.7266 22.6572 19.7266ZM6.83789 15.9141C7.36002 15.9141 7.78326 16.3372 7.7832 16.8594C7.78313 17.3814 7.36003 17.8047 6.83789 17.8047H2.48926C1.96731 17.8045 1.54402 17.3814 1.54395 16.8594C1.54395 16.3373 1.9672 15.9142 2.48926 15.9141H6.83789ZM9.0127 12.1953C9.53479 12.1954 9.95792 12.6186 9.95801 13.1406C9.95801 13.6627 9.53484 14.0859 9.0127 14.0859H0.945312C0.423202 14.0859 0 13.6628 0 13.1406C8.55578e-05 12.6185 0.423254 12.1953 0.945312 12.1953H9.0127ZM20.3262 12.1641H25.6777L23.7764 8.38281H20.3262V12.1641ZM10.5566 8.47656C11.0787 8.47656 11.5018 8.8999 11.502 9.42188C11.502 9.944 11.0788 10.3672 10.5566 10.3672H2.48926C1.96726 10.367 1.54395 9.94397 1.54395 9.42188C1.54413 8.9 1.96732 8.47672 2.48926 8.47656H10.5566Z" fill="url(#ship-estimate-gradient)"/>
+        <defs>
+          <linearGradient id="ship-estimate-gradient" x1="15" y1="4.60059" x2="15" y2="25.3994" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#5B89FF"/>
+            <stop offset="1" stop-color="#D586FF"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span>{{ settings.ship_estimate_text | escape }}</span>
+    </div>
+  {%- else -%}
+    <p class="ship-estimate ship-estimate--{{ context }}{% if class != blank %} {{ class }}{% endif %}">
+      {{- settings.ship_estimate_text | escape -}}
+    </p>
+  {%- endif -%}
 {%- endif -%}
 
 {% stylesheet %}
   .ship-estimate { margin: 10px 0 0; font-size: 13px; line-height: 1.4; opacity: 0.85; }
   .ship-estimate::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: currentColor; vertical-align: middle; }
+  .ship-estimate--icon { margin-top: 16px; }
+  .ship-estimate--icon svg { flex: none; }
 {% endstylesheet %}
