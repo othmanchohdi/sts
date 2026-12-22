@@ -1,0 +1,26 @@
+{% doc %}
+  Shipping estimate line ("Estimated to ship within 4 weeks"). Copy and the
+  product page / cart switches live in Theme settings > Shipping estimate,
+  so the window is changed in one place.
+
+  @param {string} context - product or cart
+  @param {string} [class] - Extra class on the line
+{% enddoc %}
+{%- liquid
+  assign show = false
+  if context == 'product' and settings.ship_estimate_product
+    assign show = true
+  elsif context == 'cart' and settings.ship_estimate_cart
+    assign show = true
+  endif
+-%}
+{%- if show and settings.ship_estimate_text != blank -%}
+  <p class="ship-estimate ship-estimate--{{ context }}{% if class != blank %} {{ class }}{% endif %}">
+    {{- settings.ship_estimate_text | escape -}}
+  </p>
+{%- endif -%}
+
+{% stylesheet %}
+  .ship-estimate { margin: 10px 0 0; font-size: 13px; line-height: 1.4; opacity: 0.85; }
+  .ship-estimate::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: currentColor; vertical-align: middle; }
+{% endstylesheet %}

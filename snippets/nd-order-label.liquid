@@ -1,0 +1,48 @@
+{% doc %}
+  Purchase button text or terms for the current stock state, with price tokens resolved.
+  Pre-order swaps in the pre-order labels; sold out shows the sold-out label.
+
+  @param {string} kind - sub_quick, sub, once, terms_sub or terms_once
+  @param {string} [state] - Output of nd-stock-state (rendered here when omitted)
+  @param {object} [source] - Product chosen on the section (overrides the theme setting)
+  @param {string} [plan] - Selling plan ID chosen on the section (blank = first plan)
+{% enddoc %}
+{%- liquid
+  if state == blank
+    capture state
+      render 'nd-stock-state', source: source
+    endcapture
+  endif
+  assign state = state | strip
+  case kind
+    when 'sub_quick'
+      assign text = settings.nd_label_sub_quick
+      assign pre = settings.nd_label_preorder_sub_quick
+    when 'sub'
+      assign text = settings.nd_label_sub
+      assign pre = settings.nd_label_preorder_sub
+    when 'once'
+      assign text = settings.nd_label_once
+      assign pre = settings.nd_label_preorder_once
+    when 'terms_sub'
+      assign text = settings.nd_terms_sub
+    when 'terms_once'
+      assign text = settings.nd_terms_once
+  endcase
+  assign is_terms = false
+  if kind contains 'terms'
+    assign is_terms = true
+  endif
+  if state == 'preorder'
+    if is_terms
+      if settings.nd_preorder_note != blank
+        assign text = text | append: ' ' | append: settings.nd_preorder_note
+      endif
+    elsif pre != blank
+      assign text = pre
+    endif
+  elsif state == 'soldout' and is_terms == false
+    assign text = settings.nd_label_sold_out | default: text
+  endif
+-%}
+{%- render 'nd-text', text: text, source: source, plan: plan -%}

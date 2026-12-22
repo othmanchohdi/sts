@@ -69,6 +69,7 @@
           {{ 'cart.general.taxes_and_shipping_at_checkout' | t }}
         {%- endif -%}
       </p>
+      {%- render 'nd-ship-estimate', context: 'cart' -%}
     </div>
   </div>
 

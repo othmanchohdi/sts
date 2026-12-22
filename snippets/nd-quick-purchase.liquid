@@ -5,8 +5,11 @@
   @param {object} s - Section settings (product, selling_plan_id, practical, legend, sub_title, sub_detail, once_title, once_detail, after_link_label, after_link_url, care)
   @param {string} [class] - Extra class on the wrapper
   @param {string} [id] - Wrapper id
+  @param {boolean} [ship_estimate] - Show the shipping estimate (Theme settings > Shipping estimate)
 {% enddoc %}
-<div class="hero-purchase{% if class != blank %} {{ class }}{% endif %}"{% if id != blank %} id="{{ id }}"{% endif %} data-nd-purchase-root>
+{%- capture state -%}{% render 'nd-stock-state', source: s.product %}{%- endcapture -%}
+{%- assign state = state | strip -%}
+<div class="hero-purchase{% if class != blank %} {{ class }}{% endif %}"{% if id != blank %} id="{{ id }}"{% endif %} data-nd-purchase-root data-nd-stock="{{ state }}">
   {%- render 'nd-purchase-data', source: s.product, plan: s.selling_plan_id, scoped: true -%}
   <p class="hero-practical">{{ s.practical }}</p>
   <fieldset class="quick-plans">
@@ -26,8 +29,9 @@
       ><b>{% render 'nd-text', text: '[once]', source: s.product, plan: s.selling_plan_id %}</b></label
     >
   </fieldset>
-  <button class="ssland-btn-gold primary-purchase quick-buy" data-order type="button"><span data-order-label>{% render 'nd-text', text: settings.nd_label_sub_quick, source: s.product, plan: s.selling_plan_id %}</span><span aria-hidden="true">↗</span></button>
-  <p class="micro terms" data-quick-terms>{% render 'nd-text', text: settings.nd_terms_sub, source: s.product, plan: s.selling_plan_id %}</p>
+  <button class="ssland-btn-gold primary-purchase quick-buy" data-order type="button"{% if state == 'soldout' %} disabled{% endif %}><span data-order-label>{% render 'nd-order-label', kind: 'sub_quick', state: state, source: s.product, plan: s.selling_plan_id %}</span><span aria-hidden="true">↗</span></button>
+  <p class="micro terms" data-quick-terms>{% render 'nd-order-label', kind: 'terms_sub', state: state, source: s.product, plan: s.selling_plan_id %}</p>
+  {%- if ship_estimate -%}{% render 'nd-ship-estimate', context: 'product', class: 'micro' %}{%- endif -%}
   <p class="micro" data-nd-status role="status" aria-live="polite"></p>
   {%- if s.care != blank -%}
     <p class="purchase-care">{{ s.care }}</p>

@@ -3155,6 +3155,55 @@
       },
       {
         "type": "header",
+        "content": "Pre-order"
+      },
+      {
+        "type": "checkbox",
+        "id": "nd_preorder",
+        "label": "Pre-order when out of stock",
+        "info": "When the variant's tracked stock is 0 or below, buttons switch to the pre-order text below. Customers can only check out if the variant has \"Continue selling when out of stock\" turned on in Products > Inventory; otherwise the button shows the sold out text.",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "nd_label_preorder_sub_quick",
+        "label": "Quick selector button, subscription",
+        "default": "Pre-order · [sub]"
+      },
+      {
+        "type": "text",
+        "id": "nd_label_preorder_sub",
+        "label": "Button, subscription",
+        "default": "Pre-order my subscription · [sub]"
+      },
+      {
+        "type": "text",
+        "id": "nd_label_preorder_once",
+        "label": "Button, one-time",
+        "default": "Pre-order one box · [once_delivered]"
+      },
+      {
+        "type": "textarea",
+        "id": "nd_preorder_note",
+        "label": "Note added to the terms",
+        "default": "Pre-order: ships as soon as the next batch is ready."
+      },
+      {
+        "type": "text",
+        "id": "nd_preorder_property",
+        "label": "Cart and order line label",
+        "info": "Added to the cart line as \"<label>: Yes\" so pre-orders are easy to spot in orders. Leave blank to skip.",
+        "default": "Pre-order"
+      },
+      {
+        "type": "text",
+        "id": "nd_label_sold_out",
+        "label": "Button, sold out",
+        "info": "Used when stock is 0 and the variant can't be sold.",
+        "default": "Sold out"
+      },
+      {
+        "type": "header",
         "content": "Messages"
       },
       {
@@ -3177,6 +3226,12 @@
       },
       {
         "type": "text",
+        "id": "nd_msg_sold_out",
+        "label": "Sold out",
+        "default": "Sold out for now. Check back soon."
+      },
+      {
+        "type": "text",
         "id": "nd_msg_no_subscription",
         "label": "No selling plan",
         "default": "Subscriptions are not available yet. Please choose a one-time purchase."
@@ -3186,6 +3241,33 @@
         "id": "nd_msg_no_product",
         "label": "No product chosen",
         "default": "Ordering opens soon."
+      }
+    ]
+  },
+  {
+    "name": "Shipping estimate",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "One line shown under the buy button on product pages (including The Water) and under the totals in the cart page and cart drawer. Edit the window here and it updates everywhere."
+      },
+      {
+        "type": "text",
+        "id": "ship_estimate_text",
+        "label": "Text",
+        "default": "Estimated to ship within 4 weeks"
+      },
+      {
+        "type": "checkbox",
+        "id": "ship_estimate_product",
+        "label": "Show on product pages",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "ship_estimate_cart",
+        "label": "Show in cart",
+        "default": true
       }
     ]
   }

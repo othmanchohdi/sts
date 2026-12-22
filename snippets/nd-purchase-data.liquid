@@ -1,7 +1,8 @@
 {% doc %}
   Purchase configuration read by assets/nd-purchase.js. Labels and terms
   come from Theme settings > Star Sweat new design, with price tokens
-  resolved from the selected product and selling plan.
+  resolved from the selected product and selling plan. When tracked stock is
+  at 0 but the variant still sells, the pre-order labels are used instead.
 
   @param {object} [source] - Product chosen on the section (overrides the theme setting)
   @param {string} [plan] - Selling plan ID chosen on the section (blank = first plan)
@@ -32,17 +33,21 @@
     endfor
   endif
 -%}
-{%- capture label_sub_quick -%}{% render 'nd-text', text: settings.nd_label_sub_quick, source: source, plan: plan %}{%- endcapture -%}
-{%- capture label_sub -%}{% render 'nd-text', text: settings.nd_label_sub, source: source, plan: plan %}{%- endcapture -%}
-{%- capture label_once -%}{% render 'nd-text', text: settings.nd_label_once, source: source, plan: plan %}{%- endcapture -%}
-{%- capture terms_sub -%}{% render 'nd-text', text: settings.nd_terms_sub, source: source, plan: plan %}{%- endcapture -%}
-{%- capture terms_once -%}{% render 'nd-text', text: settings.nd_terms_once, source: source, plan: plan %}{%- endcapture -%}
+{%- capture state -%}{% render 'nd-stock-state', source: source %}{%- endcapture -%}
+{%- capture label_sub_quick -%}{% render 'nd-order-label', kind: 'sub_quick', state: state, source: source, plan: plan %}{%- endcapture -%}
+{%- capture label_sub -%}{% render 'nd-order-label', kind: 'sub', state: state, source: source, plan: plan %}{%- endcapture -%}
+{%- capture label_once -%}{% render 'nd-order-label', kind: 'once', state: state, source: source, plan: plan %}{%- endcapture -%}
+{%- capture terms_sub -%}{% render 'nd-order-label', kind: 'terms_sub', state: state, source: source, plan: plan %}{%- endcapture -%}
+{%- capture terms_once -%}{% render 'nd-order-label', kind: 'terms_once', state: state, source: source, plan: plan %}{%- endcapture -%}
 <script type="application/json" {% if scoped %}data-nd-purchase{% else %}id="nd-purchase-data"{% endif %}>
   {
     "variantId": {{ variant_id | json }},
     "sellingPlanId": {{ selling_plan_id | json }},
     "available": {{ available | json }},
     "requiresSellingPlan": {{ requires_plan | json }},
+    "stock": {{ state | strip | json }},
+    "preorder": {% if state contains 'preorder' %}true{% else %}false{% endif %},
+    "preorderProperty": {{ settings.nd_preorder_property | strip | json }},
     "cartAddUrl": {{ routes.cart_add_url | append: '.js' | json }},
     "afterAddUrl": {% if settings.nd_after_add == 'checkout' %}"/checkout"{% else %}{{ routes.cart_url | json }}{% endif %},
     "labels": {
@@ -58,6 +63,7 @@
       "adding": {{ settings.nd_msg_adding | json }},
       "error": {{ settings.nd_msg_error | json }},
       "unavailable": {{ settings.nd_msg_unavailable | json }},
+      "soldOut": {{ settings.nd_msg_sold_out | json }},
       "noSubscription": {{ settings.nd_msg_no_subscription | json }},
       "noProduct": {{ settings.nd_msg_no_product | json }}
     }

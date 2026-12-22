@@ -1,0 +1,29 @@
+{% doc %}
+  Outputs the stock state of the purchase variant, one of:
+    none      no product chosen
+    soldout   variant can't be sold (tracked, 0 stock, "Continue selling when out of stock" off)
+    preorder  tracked stock at 0 or below but still sellable, with pre-orders on in theme settings
+    instock   anything else
+
+  Capture it: {% capture state %}{% render 'nd-stock-state', source: s.product %}{% endcapture %}
+
+  @param {object} [source] - Product chosen on the section (overrides the theme setting)
+{% enddoc %}
+{%- liquid
+  assign nd_source = settings.nd_product
+  if source != blank
+    assign nd_source = source
+  endif
+  if nd_source == blank
+    echo 'none'
+  else
+    assign variant = nd_source.selected_or_first_available_variant
+    if variant.available == false
+      echo 'soldout'
+    elsif settings.nd_preorder and variant.inventory_management == 'shopify' and variant.inventory_quantity <= 0
+      echo 'preorder'
+    else
+      echo 'instock'
+    endif
+  endif
+-%}

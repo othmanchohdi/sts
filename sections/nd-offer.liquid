@@ -2,7 +2,9 @@
 {%- liquid
   assign s = section.settings
 -%}
-<section class="ssland-offer ssland-ground--ink" id="offer" data-nd-purchase-root>
+{%- capture state -%}{% render 'nd-stock-state', source: s.product %}{%- endcapture -%}
+{%- assign state = state | strip -%}
+<section class="ssland-offer ssland-ground--ink" id="offer" data-nd-purchase-root data-nd-stock="{{ state }}">
   {%- render 'nd-purchase-data', source: s.product, plan: s.selling_plan_id, scoped: true -%}
   <div class="ssland-section-inner">
     <div class="ssland-offer-head">
@@ -39,7 +41,7 @@
       </button>
     </div>
     <div class="ssland-offer-footer">
-      <button class="ssland-btn-gold primary-purchase" data-order type="button"><span data-order-label>{% render 'nd-text', text: settings.nd_label_sub, source: s.product, plan: s.selling_plan_id %}</span><span aria-hidden="true">↗</span></button>
+      <button class="ssland-btn-gold primary-purchase" data-order type="button"{% if state == 'soldout' %} disabled{% endif %}><span data-order-label>{% render 'nd-order-label', kind: 'sub', state: state, source: s.product, plan: s.selling_plan_id %}</span><span aria-hidden="true">↗</span></button>
       <p class="ssland-offer-disclaimer">{{ s.disclaimer }}</p>
       <p class="micro" data-nd-status role="status" aria-live="polite"></p>
     </div>

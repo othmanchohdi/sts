@@ -5,6 +5,9 @@
   variant, plus its selling plan for subscriptions. Prices and labels come from
   the nearest section config (script[data-nd-purchase]) or the page default
   #nd-purchase-data, both from snippets/nd-purchase-data.liquid.
+  Pre-order (tracked stock at 0, still sellable): the config already carries the
+  pre-order labels, and the cart line gets a visible pre-order property.
+  Sold out: the button stays disabled.
 */
 (()=>{
  const root=document.documentElement;
@@ -33,10 +36,11 @@
   if(busy)return;
   const button=event.currentTarget,data=configFor(button),messages=data.messages||{};
   if(!data.variantId){setStatus(messages.noProduct,button);return;}
-  if(!data.available){setStatus(messages.unavailable,button);return;}
+  if(!data.available){setStatus(messages.soldOut||messages.unavailable,button);return;}
   if(plan==='sub'&&!data.sellingPlanId){setStatus(messages.noSubscription,button);return;}
   if(plan==='once'&&data.requiresSellingPlan){setStatus(messages.unavailable,button);return;}
   const item={id:data.variantId,quantity:1};if(plan==='sub')item.selling_plan=data.sellingPlanId;
+  if(data.preorder&&data.preorderProperty)item.properties={[data.preorderProperty]:'Yes'};
   const buttons=[...document.querySelectorAll('[data-order]')];
   busy=true;buttons.forEach(b=>{b.disabled=true;b.setAttribute('aria-busy','true');});setStatus(messages.adding,button);
   try{
@@ -46,11 +50,12 @@
    location.href=data.afterAddUrl;
   }catch(error){
    setStatus(error.message||messages.error,button);
-   busy=false;buttons.forEach(b=>{b.disabled=false;b.removeAttribute('aria-busy');});
+   busy=false;release();
   }
  }
+ function release(){document.querySelectorAll('[data-order]').forEach(b=>{b.disabled=configFor(b).available===false;b.removeAttribute('aria-busy');});}
  document.querySelectorAll('[data-order]').forEach(button=>button.addEventListener('click',order));
- addEventListener('pageshow',e=>{if(e.persisted){busy=false;document.querySelectorAll('[data-order]').forEach(b=>{b.disabled=false;b.removeAttribute('aria-busy');});setStatus('');}});
+ addEventListener('pageshow',e=>{if(e.persisted){busy=false;release();setStatus('');}});
 
  const sticky=document.querySelector('.ssland-sticky-bar'),origin=document.querySelector('.origin'),offer=document.getElementById('offer'),footer=document.querySelector('footer');
  const cta=sticky?.querySelector('.ssland-sticky-bar-cta');if(cta)cta.addEventListener('click',()=>setPlan(cta.dataset.selectPlan||'sub'));
