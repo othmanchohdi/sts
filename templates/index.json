@@ -1,6 +1,10 @@
 {
   "layout": "starsweat",
   "sections": {
+    "launch": {
+      "type": "nd-launch",
+      "settings": {}
+    },
     "origin": {
       "type": "nd-origin",
       "settings": {}
@@ -246,6 +250,7 @@
     }
   },
   "order": [
+    "launch",
     "origin",
     "hero",
     "benefits",
