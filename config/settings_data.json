@@ -11,7 +11,7 @@
   "current": {
     "nd_terms_sub": "[cans] cans every 30 days at [sub]. You're charged today, and the next charge runs 30 days after your first box ships, not 30 days after you order. Skip or cancel future shipments anytime from your account.",
     "nd_preorder_note": "To cancel a pre-order before it ships, email info@starsweat.life and we'll refund you in full.",
-    "ship_estimate_text": "Pre-order · we'll email your ship date as soon as the batch is ready",
+    "ship_estimate_text": "Pre-order · we'll email your ship date as soon as the batch is ready. Your subscription renews 30 days after your first box ships, not 30 days after you order. To cancel a pre-order before it ships, email info@starsweat.life and we'll refund you in full.",
     "nd_product": "star-sweat-elemental-water",
     "type_header_border": true,
     "type_header_border_size": 3,
