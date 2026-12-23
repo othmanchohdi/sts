@@ -225,6 +225,7 @@
       </cart-item-selling-plan-allocation>
       {{- additional_details -}}
     </cart-item-micro-copy>
+    {%- render 'nd-ship-estimate', context: 'cart', cart_item: cart_item -%}
   </cart-item-details>
 
   <div class="cart-item__qty">

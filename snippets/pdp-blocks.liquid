@@ -268,7 +268,6 @@
           </div>
         {% endform %}
       </product-form>
-      {%- render 'nd-ship-estimate', context: 'product', icon: true -%}
     </div>
 
   {%- when 'callout' -%}
@@ -1507,7 +1506,8 @@
         label_text_color: current_block.settings.price_label_text_discount_color,
         label_border: current_block.settings.show_label_border
       %}
-      <div>
+      </div>
+      {%- render 'nd-ship-estimate', context: 'product', icon: true -%}
     </div>
 
   {%- when 'profile' -%}

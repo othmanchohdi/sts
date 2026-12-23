@@ -3249,13 +3249,21 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "One line shown under the buy button on product pages (including The Water) and under the totals in the cart page and cart drawer. Edit the window here and it updates everywhere."
+        "content": "Shown under the price on product pages (including The Water) and under each item in the cart page and cart drawer. Product pages switch between the two texts as the shopper picks subscription or one-time; cart items use the text matching how they were added."
       },
       {
-        "type": "text",
-        "id": "ship_estimate_text",
-        "label": "Text",
-        "default": "Estimated to ship within 4 weeks"
+        "type": "textarea",
+        "id": "ship_estimate_once_text",
+        "label": "One-time purchase",
+        "info": "Each new line becomes its own paragraph.",
+        "default": "Charged today. Estimated to ship within 4 weeks. Cancel before it ships and we will refund you in full."
+      },
+      {
+        "type": "textarea",
+        "id": "ship_estimate_sub_text",
+        "label": "Subscription",
+        "info": "Each new line becomes its own paragraph.",
+        "default": "Charged today. Your first box is estimated to ship within 4 weeks. Your next charge is 30 days after that first box ships, then every 30 days.\nCancel future shipments any time from your account, and skip any shipment from the second one onward. Changes need to be made before your next charge runs. If you want to cancel your pre-order before it ships, we will refund it in full."
       },
       {
         "type": "checkbox",
