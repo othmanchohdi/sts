@@ -1,26 +1,60 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "layout": "starsweat",
   "sections": {
     "launch": {
       "type": "nd-launch",
-      "settings": {}
+      "settings": {
+        "enabled": true,
+        "launch_at": "2027-01-01T00:00:00-05:00",
+        "image": "shopify://shop_images/Gemini_Generated_Image_de60ea317c9688e6.jpg",
+        "image_alt": "A starry night sky over a calm ocean with a violet glow on the horizon",
+        "heading": "The New Age of Water is Coming",
+        "label_days": "Days",
+        "label_hours": "Hours",
+        "label_minutes": "Minutes",
+        "label_seconds": "Seconds"
+      }
     },
     "origin": {
       "type": "nd-origin",
-      "settings": {}
+      "settings": {
+        "label": "Our origin",
+        "image_alt": "A clear water droplet holding a softly glowing pink-violet star beneath a distant ribbon of stars",
+        "heading": "Every cell in your body<br class=\"origin-break\"> once came from a star…"
+      }
     },
     "hero": {
       "type": "nd-hero",
       "settings": {
-        "after_link_url": "/pages/the-water",
-        "product": "star-sweat-elemental-water"
+        "image_alt": "White slim Star Sweat can standing in rippling water in soft dawn light",
+        "eyebrow": "INTRODUCING PREMIUM ELEMENTAL WATER®",
+        "heading": "Drink the water<br>of the future.",
+        "subcopy": "Ultra-purified water with molecular hydrogen, magnesium, and trace gold and platinum.",
+        "reason": "30 mg of magnesium per can, supporting normal energy production.",
+        "badges": "Zero sugar | Zero caffeine | Zero fizz",
+        "product": "star-sweat-elemental-water",
+        "selling_plan_id": "",
+        "practical": "A daily supplement. Ready to drink.",
+        "legend": "Choose your delivery · [cans] cans",
+        "sub_title": "Subscribe &amp; save [percent]%",
+        "sub_detail": "Every 30 days · Free shipping",
+        "once_title": "One-time purchase",
+        "once_detail": "One box · [shipping] shipping",
+        "after_link_label": "Explore the product details ↗",
+        "after_link_url": "/pages/the-water"
       }
     },
     "benefits": {
       "type": "nd-benefits",
-      "settings": {
-        "link_url": "/pages/star-sweat-labs#ingredient-science"
-      },
       "blocks": {
         "benefit_1": {
           "type": "benefit",
@@ -28,6 +62,7 @@
             "index": "Molecular hydrogen · Emerging research",
             "title": "Exercise.",
             "body": "Human research has reported reduced perceived effort during exercise.",
+            "dose": "",
             "link_label": "Explore the research",
             "link_url": "/pages/star-sweat-labs#study-recovery"
           }
@@ -38,6 +73,7 @@
             "index": "Molecular hydrogen · Emerging research",
             "title": "Healthy aging.",
             "body": "An early human pilot reported improvements in selected aging-related markers. Further research will help clarify what these findings mean.",
+            "dose": "",
             "link_label": "Explore the research",
             "link_url": "/pages/star-sweat-labs#study-aging"
           }
@@ -58,18 +94,25 @@
         "benefit_1",
         "benefit_2",
         "benefit_3"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "THE INGREDIENTS. THE POSSIBILITIES.",
+        "heading": "What’s in it<br>for you.",
+        "note": "Hydrogen findings are from ingredient studies, not trials of Star Sweat. Doses and results vary.",
+        "link_label": "Explore all five research areas",
+        "link_url": "/pages/star-sweat-labs#ingredient-science"
+      }
     },
     "comparison": {
       "type": "nd-comparison",
-      "settings": {},
       "blocks": {
         "card_1": {
           "type": "card",
           "settings": {
             "title": "Bottled water",
             "items": "Everyday hydration\nMinerals vary by source\nPackaging varies by brand",
-            "footnote": "H₂O"
+            "footnote": "H₂O",
+            "highlight": false
           }
         },
         "card_2": {
@@ -77,7 +120,8 @@
           "settings": {
             "title": "Hydrogen water",
             "items": "Water + molecular hydrogen\nDifferent formats and formulas\nHydrogen levels vary by product",
-            "footnote": "H₂O + H₂"
+            "footnote": "H₂O + H₂",
+            "highlight": false
           }
         },
         "card_3": {
@@ -94,11 +138,16 @@
         "card_1",
         "card_2",
         "card_3"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "THE DIFFERENCE",
+        "heading": "Looks like water.<br>Look a little closer.",
+        "practical": "Molecular hydrogen, ready to drink in a 12 oz can.",
+        "image_alt": "Bottled water, a bottle labeled hydrogen water, and a slim white Star Sweat can"
+      }
     },
     "formula": {
       "type": "nd-formula",
-      "settings": {},
       "blocks": {
         "ingredient_1": {
           "type": "ingredient",
@@ -107,7 +156,8 @@
             "title": "Molecular hydrogen",
             "body": "Molecular hydrogen (H₂), dissolved in water.",
             "link_label": "See the ingredient research ↗",
-            "link_url": "/pages/star-sweat-labs#ingredient-science"
+            "link_url": "/pages/star-sweat-labs#ingredient-science",
+            "precious": false
           }
         },
         "ingredient_2": {
@@ -117,7 +167,8 @@
             "title": "Magnesium",
             "body": "30 mg in every 12 oz can · 7% Daily Value.",
             "link_label": "Read the nutrient science ↗",
-            "link_url": "/pages/star-sweat-labs#study-magnesium"
+            "link_url": "/pages/star-sweat-labs#study-magnesium",
+            "precious": false
           }
         },
         "ingredient_3": {
@@ -125,13 +176,16 @@
           "settings": {
             "symbol": "H₂O",
             "title": "Ultra-purified water",
-            "body": "Pure, clean taste. The foundation of Elemental Water."
+            "body": "Pure, clean taste. The foundation of Elemental Water.",
+            "link_label": "",
+            "link_url": "",
+            "precious": false
           }
         },
         "ingredient_4": {
           "type": "ingredient",
           "settings": {
-            "symbol": "Au<br/>Pt",
+            "symbol": "Au<br>Pt",
             "title": "Trace gold &amp; platinum",
             "body": "Precious elements chosen for rarity, craft, and our origin story.",
             "link_label": "Inside Star Sweat Labs ↗",
@@ -145,88 +199,161 @@
         "ingredient_2",
         "ingredient_3",
         "ingredient_4"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "THE FORMULA",
+        "heading": "Inside Elemental Water<sup>®</sup>",
+        "image_alt": "Conceptual water study with a fine pink reflection",
+        "caption": "Stars spent billions of years forging the elements.<br><em>We put a few of them in a can.</em>",
+        "note": "Elemental Water is a dietary supplement. Do not drink if you are allergic to gold or platinum."
+      }
     },
     "outlook": {
       "type": "nd-outlook",
-      "settings": {}
+      "settings": {
+        "label": "Our outlook",
+        "image_alt": "two people walking toward first light, surrounded by water and an immense star-filled sky",
+        "eyebrow": "OUR OUTLOOK",
+        "heading": "More life.<br>More to live for.",
+        "body": "We believe life will be longer. And those years should hold more: more discovery, more connection, more time for what matters."
+      }
     },
     "ritual": {
       "type": "nd-ritual",
-      "settings": {}
+      "settings": {
+        "image_alt": "A woman opens linen curtains in morning light, with Star Sweat beside her notebook",
+        "eyebrow": "THE DAILY RITUAL",
+        "heading": "Replenish<br>Your Star",
+        "lede": "Before the inbox.<br>Before the noise.",
+        "subcopy": "Open a cold can. Take a moment. Make the day yours.",
+        "note": "Our suggested routine is one can daily. Follow the use and storage directions on your can.",
+        "button_label": "Subscribe",
+        "button_url": "#offer"
+      }
     },
     "life": {
       "type": "nd-life",
-      "settings": {}
+      "settings": {
+        "eyebrow": "LIFE IN MOTION",
+        "heading": "Here’s to a <em>long, full life.</em>",
+        "image_alt": "Two friends climbing coastal steps, with a white Star Sweat can on the stone ledge",
+        "caption": "Life in motion."
+      }
     },
     "water_bearer": {
       "type": "nd-founder",
       "settings": {
-        "link_url": "/pages/our-story"
+        "eyebrow": "THE WATER BEARER",
+        "heading": "The future<br>belongs to us all.",
+        "lede": "We look to the Age of Aquarius <br>with optimism.",
+        "body": "<p>Water poured for everyone. A symbol of discovery, shared knowledge, and human progress.</p><p><strong>Water is technology.</strong> Elemental Water is our first expression of that belief.</p>",
+        "portrait_alt": "Mark Ragno, founder of Star Sweat",
+        "quote": "“I believe our best days are ahead, and I want to help bring that future into everyday life.”",
+        "name": "Mark Ragno",
+        "role": "Founder, Star Sweat",
+        "link_label": "Meet the founder. Explore our story.",
+        "link_url": "/pages/our-story",
+        "art_alt": "The Water Bearer pours a fine stream beyond the marble statue into the next section"
       }
     },
     "astronaut": {
       "type": "nd-discovery",
-      "settings": {}
+      "settings": {
+        "line_1": "The stars gave us<br>our beginning.",
+        "line_2": "What comes next<br>is ours to create.",
+        "art_title": "Star Sweat’s original astronaut looking out across a distant horizon"
+      }
     },
     "labs": {
       "type": "nd-labs-teaser",
       "settings": {
+        "eyebrow": "STAR SWEAT LABS",
+        "heading": "We don’t upsell you.<br><em>We upgrade you.</em>",
+        "body": "As the science advances, worthwhile formula improvements become part of your regular subscription.",
+        "diagram_label": "Today's formula, research, then the next improvement",
+        "can_alt": "White Star Sweat Elemental Water can",
+        "current_label": "Today’s formula",
+        "loop": "Test.<br>Learn.<br>Improve.",
+        "loop_label": "Research &amp; development",
+        "next_label": "The next<br><em>improvement.</em>",
+        "link_label": "Inside Star Sweat Labs",
         "link_url": "/pages/star-sweat-labs"
       }
     },
     "offer": {
       "type": "nd-offer",
       "settings": {
-        "product": "star-sweat-elemental-water"
+        "product": "star-sweat-elemental-water",
+        "selling_plan_id": "",
+        "eyebrow": "YOUR SUBSCRIPTION",
+        "heading": "Begin your ritual.",
+        "subcopy": "Thirty cans, delivered every 30 days.",
+        "group_label": "Choose your supply",
+        "unit": "/ [cans]-pack",
+        "sub_title": "Subscribe &amp; Save",
+        "sub_badge": "SAVE [percent]%",
+        "sub_note": "[sub_per_can] per can · free shipping",
+        "sub_list": "[cans] cans delivered every 30 days\nSave [savings] on the product, plus shipping\nSkip, pause or cancel before renewal\nFormula improvements included when introduced",
+        "renewal": "Renews automatically at [sub] every 30 days until canceled.",
+        "once_title": "One-time purchase",
+        "once_note": "[shipping] shipping · [once_delivered] delivered",
+        "once_summary": "No recurring deliveries",
+        "disclaimer": "Cans cannot be returned once shipped.",
+        "help_title": "Inside your delivery",
+        "help_body": "30 × 12 oz cans of Elemental Water®.<br>Pure, clean taste. No flavor. No fizz.",
+        "help_link_label": "A question before you begin?",
+        "help_link_url": "mailto:info@starsweat.life"
       }
     },
     "faq": {
       "type": "nd-faq",
-      "settings": {
-        "link_url": "/pages/help"
-      },
       "blocks": {
         "question_1": {
           "type": "question",
           "settings": {
             "question": "What is Elemental Water?",
-            "answer": "<p>Star Sweat’s first product: ultra-purified water with molecular hydrogen, magnesium, and trace gold and platinum. A daily supplement you drink, in a 12 oz can.</p>"
+            "answer": "<p>Star Sweat’s first product: ultra-purified water with molecular hydrogen, magnesium, and trace gold and platinum. A daily supplement you drink, in a 12 oz can.</p>",
+            "anchor": ""
           }
         },
         "question_2": {
           "type": "question",
           "settings": {
             "question": "How does the subscription work?",
-            "answer": "<p>Receive thirty 12 oz cans every 30 days for [sub], with free shipping and [percent]% product savings compared with the [once] one-time price.</p><p>Renews automatically at [sub] every 30 days until canceled. Skip, pause or cancel through your account before the next renewal. Cans cannot be returned once shipped.</p><p>Worthwhile formula improvements become part of the regular product you receive. There is no separate membership fee.</p><p>A one-time 30-pack is [once] plus [shipping] shipping, with no recurring deliveries.</p>"
+            "answer": "<p>Receive thirty 12 oz cans every 30 days for [sub], with free shipping and [percent]% product savings compared with the [once] one-time price.</p><p>Renews automatically at [sub] every 30 days until canceled. Skip, pause or cancel through your account before the next renewal. Cans cannot be returned once shipped.</p><p>Worthwhile formula improvements become part of the regular product you receive. There is no separate membership fee.</p><p>A one-time 30-pack is [once] plus [shipping] shipping, with no recurring deliveries.</p>",
+            "anchor": ""
           }
         },
         "question_3": {
           "type": "question",
           "settings": {
             "question": "What does it taste like?",
-            "answer": "<p>Pure, clean water. No flavor. No fizz. Zero sugar. Zero caffeine.</p>"
+            "answer": "<p>Pure, clean water. No flavor. No fizz. Zero sugar. Zero caffeine.</p>",
+            "anchor": ""
           }
         },
         "question_4": {
           "type": "question",
           "settings": {
             "question": "Why make it a daily ritual?",
-            "answer": "<p>A simple habit makes caring for yourself easier to keep doing. Each can provides 30 mg of magnesium, which supports normal energy production and muscle and nerve function, alongside molecular hydrogen.</p><p>Several hydrogen-water studies have examined daily use over weeks or months. Our one-can routine is a practical suggestion; those studies used different amounts and do not establish a Star Sweat dose. <a href=\"/pages/star-sweat-labs#study-cellular\">Explore the daily-use research.</a></p><p>Enjoy one can daily, served cold, and follow the use and storage directions on the label.</p>"
+            "answer": "<p>A simple habit makes caring for yourself easier to keep doing. Each can provides 30 mg of magnesium, which supports normal energy production and muscle and nerve function, alongside molecular hydrogen.</p><p>Several hydrogen-water studies have examined daily use over weeks or months. Our one-can routine is a practical suggestion; those studies used different amounts and do not establish a Star Sweat dose. <a href=\"/pages/star-sweat-labs#study-cellular\">Explore the daily-use research.</a></p><p>Enjoy one can daily, served cold, and follow the use and storage directions on the label.</p>",
+            "anchor": ""
           }
         },
         "question_5": {
           "type": "question",
           "settings": {
             "question": "When will I feel a difference?",
-            "answer": "<p>Elemental Water fits into your everyday care, alongside movement, good food and rest. Its magnesium supports normal energy production, without caffeine. There is no established timeline for feeling a difference from Star Sweat.</p>"
+            "answer": "<p>Elemental Water fits into your everyday care, alongside movement, good food and rest. Its magnesium supports normal energy production, without caffeine. There is no established timeline for feeling a difference from Star Sweat.</p>",
+            "anchor": ""
           }
         },
         "question_6": {
           "type": "question",
           "settings": {
             "question": "How much hydrogen is in a can?",
-            "answer": "<p>That number needs to come from testing finished Star Sweat cans. We intend to share verified results through Star Sweat Labs, alongside how they were measured.</p>"
+            "answer": "<p>That number needs to come from testing finished Star Sweat cans. We intend to share verified results through Star Sweat Labs, alongside how they were measured.</p>",
+            "anchor": ""
           }
         },
         "question_7": {
@@ -246,7 +373,14 @@
         "question_5",
         "question_6",
         "question_7"
-      ]
+      ],
+      "settings": {
+        "anchor": "questions",
+        "eyebrow": "A LITTLE MORE CLARITY",
+        "heading": "Good questions.",
+        "link_label": "Delivery, care &amp; more questions",
+        "link_url": "/pages/help"
+      }
     }
   },
   "order": [
