@@ -9,11 +9,6 @@
  */
 {
   "current": {
-    "nd_terms_sub": "[cans] cans every 30 days at [sub]. You're charged today, and the next charge runs 30 days after your first box ships, not 30 days after you order. Skip or cancel future shipments anytime from your account.",
-    "nd_preorder_note": "To cancel a pre-order before it ships, email info@starsweat.life and we'll refund you in full.",
-    "ship_estimate_once_text": "Pre-order · we'll email your ship date as soon as the batch is ready. Your subscription renews 30 days after your first box ships, not 30 days after you order. To cancel a pre-order before it ships, email info@starsweat.life and we'll refund you in full.",
-    "ship_estimate_sub_text": "Pre-order · we'll email your ship date as soon as the batch is ready. Your subscription renews 30 days after your first box ships, not 30 days after you order. To cancel a pre-order before it ships, email info@starsweat.life and we'll refund you in full.",
-    "nd_product": "star-sweat-elemental-water",
     "type_header_border": true,
     "type_header_border_size": 3,
     "design_overlap": false,
@@ -113,7 +108,122 @@
     "social_tiktok_link": "",
     "social_twitter_link": "https://x.com/starsweatlife",
     "favicon": "shopify://shop_images/favicon.svg",
+    "nd_product": "star-sweat-elemental-water",
+    "nd_terms_sub": "[cans] cans every 30 days at [sub]. You're charged today, and the next charge runs 30 days after your first box ships, not 30 days after you order. Skip or cancel future shipments anytime from your account.",
+    "nd_preorder_note": "To cancel a pre-order before it ships, email info@starsweat.life and we'll refund you in full.",
+    "ship_estimate_once_text": "Pre-order · estimated to ship within 30 days of your order. Your subscription renews 30 days after your first box ships, not 30 days after you order. To cancel a pre-order before it ships, email info@starsweat.life and we'll refund you in full.",
+    "ship_estimate_sub_text": "Pre-order · estimated to ship within 30 days of your order. Your subscription renews 30 days after your first box ships, not 30 days after you order. To cancel a pre-order before it ships, email info@starsweat.life and we'll refund you in full.",
     "preload_links": "/,\n/pages/research,\n/pages/about",
+    "sections": {
+      "nd-footer": {
+        "type": "nd-footer",
+        "blocks": {
+          "nd-footer-0": {
+            "type": "link",
+            "settings": {
+              "label": "The Water",
+              "url": "/pages/the-water"
+            }
+          },
+          "nd-footer-1": {
+            "type": "link",
+            "settings": {
+              "label": "Our Story",
+              "url": "/pages/our-story"
+            }
+          },
+          "nd-footer-2": {
+            "type": "link",
+            "settings": {
+              "label": "Star Sweat Labs",
+              "url": "/pages/star-sweat-labs"
+            }
+          },
+          "nd-footer-3": {
+            "type": "link",
+            "settings": {
+              "label": "Help",
+              "url": "/pages/help"
+            }
+          },
+          "nd-footer-4": {
+            "type": "link",
+            "settings": {
+              "label": "Shipping",
+              "url": "/pages/help#delivery"
+            }
+          },
+          "nd-footer-5": {
+            "type": "link",
+            "settings": {
+              "label": "Returns &amp; damaged cans",
+              "url": "/pages/help#returns"
+            }
+          },
+          "nd-footer-6": {
+            "type": "link",
+            "settings": {
+              "label": "Contact",
+              "url": "mailto:info@starsweat.life"
+            }
+          }
+        },
+        "block_order": [
+          "nd-footer-0",
+          "nd-footer-1",
+          "nd-footer-2",
+          "nd-footer-3",
+          "nd-footer-4",
+          "nd-footer-5",
+          "nd-footer-6"
+        ],
+        "settings": {
+          "show_signature": true,
+          "signature_1": "Replenish",
+          "signature_2": "Your Star",
+          "company": "Star Sweat, LLC. Elemental Water is purified water with molecular hydrogen, magnesium, and trace gold and platinum, sold as a dietary supplement.",
+          "legal": "These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
+          "copyright": "© 2026 Star Sweat. Made for what comes next."
+        }
+      },
+      "nd-sticky-bar": {
+        "type": "nd-sticky-bar",
+        "blocks": {
+          "nd-sticky-bar-0": {
+            "type": "link",
+            "settings": {
+              "label": "The Water",
+              "url": "/pages/the-water"
+            }
+          },
+          "nd-sticky-bar-1": {
+            "type": "link",
+            "settings": {
+              "label": "Our Story",
+              "url": "/pages/our-story"
+            }
+          },
+          "nd-sticky-bar-2": {
+            "type": "link",
+            "settings": {
+              "label": "Labs",
+              "url": "/pages/star-sweat-labs"
+            }
+          }
+        },
+        "block_order": [
+          "nd-sticky-bar-0",
+          "nd-sticky-bar-1",
+          "nd-sticky-bar-2"
+        ],
+        "settings": {
+          "label": "Explore Star Sweat",
+          "menu_label": "Menu",
+          "cta_label": "Subscribe",
+          "cta_url": "#begin"
+        }
+      }
+    },
     "content_for_index": [],
     "blocks": {
       "14060646107696862457": {
